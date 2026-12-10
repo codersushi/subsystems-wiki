@@ -19,7 +19,6 @@ theme:
       toggle:
         icon: material/weather-sunny
         name: Switch to dark mode
-        
   features:
     - navigation.instant
     - navigation.instant.progress
@@ -46,6 +45,7 @@ markdown_extensions:
   - pymdownx.inlinehilite
   - pymdownx.snippets
   - pymdownx.superfences
+  - pymdownx.mark
   - pymdownx.arithmatex:
       generic: true
   - pymdownx.highlight:
@@ -54,25 +54,23 @@ markdown_extensions:
       pygments_lang_class: true
   - pymdownx.tabbed:
       alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
 
 extra_javascript:
   - javascripts/mathjax.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 
 extra_css:
-  - stylesheets/extra.css
+  - stylesheets/styles.css
 
 nav:
   - Overview: index.md
-  - Core Concepts:
-      - Gear Ratios (Speed vs. Torque): gear-ratios.md
-      - Wheels & Omni Configurations: wheels-and-omni.md
-      - Friction Reduction & Bracing: friction-and-bracing.md
-  - Drivetrain Types:
-      - Standard Tank Drive: tank-drive.md
 
 plugins:
   - search
+  - meta
   - glightbox:
       touchNavigation: true
       loop: false
