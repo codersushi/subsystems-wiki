@@ -7,9 +7,9 @@
 A free, all-in-one **VEX IQ Robotics Competition (VIQRC)** wiki created so student teams don't have to rely on guesswork and trial and error across **building, coding, CAD, driving, engineering notebooking, and other topics**, this wiki aims to teach teams the engineering principles and unspoken rules and tricks that top teams use!
 
 > [!IMPORTANT]
-> **Currently in Beta:** Guides, CAD renders, code walkthroughs, and interactive diagrams are actively being expanded. Check the **[GitHub Releases](https://github.com/SubWiki/subsystems-wiki/releases)** page for the latest beta version and changelog, or visit **[subsystems-wiki.pages.dev](https://subsystems-wiki.pages.dev)** to read the live wiki.
+> **Currently in Beta:** Guides, CAD renders, code walkthroughs, and interactive diagrams are actively being expanded. Check the **[GitHub Releases](https://github.com/codersushi/subsystems-wiki/releases)** page for the latest beta version and changelog, or visit **[subsystems-wiki.pages.dev](https://subsystems-wiki.pages.dev)** to read the live wiki.
 > 
->[![Current Release](https://img.shields.io/github/v/release/SubWiki/subsystems-wiki?include_prereleases&label=Beta%20Release&color=ff9100&style=flat)](https://github.com/SubWiki/subsystems-wiki/releases) 
+>[![Current Release](https://img.shields.io/github/v/release/codersushi/subsystems-wiki?include_prereleases&label=Beta%20Release&color=ff9100&style=flat)](https://github.com/codersushi/subsystems-wiki/releases) 
 
 ---
 
