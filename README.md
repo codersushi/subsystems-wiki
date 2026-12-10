@@ -1,5 +1,5 @@
 <a href="https://subsystems-wiki.pages.dev">
-  <img width="3840" height="1440" alt="GitHub Banner" src="https://github.com/user-attachments/assets/851dcd1e-682a-4247-9c97-50ced7e425a8" />
+  <img width="3840" height="1440" alt="GitHub Banner (5)" src="https://github.com/user-attachments/assets/141bad60-cab8-47b7-953e-820930f5a875" />
 </a>
 
 # Subsystems Wiki
