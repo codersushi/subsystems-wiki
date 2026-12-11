@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subsystems Wiki — VEX IQ Engineering & Design Guide</title>
+  <meta name="description" content="Open-source VEX IQ engineering documentation covering drivetrains, intakes, lifts, pneumatics, and competition mechanisms." />
+  <link rel="icon" type="image/png" href="/drivetrains/assets/favicon.png" />
+
+  <!-- Inter & JetBrains Mono to match MkDocs Material -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #4051b5;
+      --primary-light: #5c6bc0;
+      --accent: #526cfe;
+      --bg: #14161b;
+      --bg-elevated: #1c1f26;
+      --bg-card: #21252e;
+      --border: #2e3440;
+      --text: #eceff4;
+      --text-muted: #9aa4b8;
+      --header-bg: #3f51b5;
+      --header-text: #ffffff;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    [data-theme="light"] {
+      --bg: #f8f9fc;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --border: #e2e6ef;
+      --text: #1e222b;
+      --text-muted: #5a6478;
+      --header-bg: #4051b5;
+      --header-text: #ffffff;
+      --shadow: 0 6px 20px rgba(20, 25, 40, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* MkDocs Material-Style Top Header & Tabs */
+    .md-header {
+      background-color: var(--header-bg);
+      color: var(--header-text);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .md-header__inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .md-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: var(--header-text);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .md-brand svg {
+      width: 26px;
+      height: 26px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border-radius: 8px;
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .theme-toggle svg {
+      width: 19px;
+      height: 19px;
+      fill: currentColor;
+    }
+
+    /* Navigation Tabs Bar */
+    .md-tabs {
+      background-color: rgba(0, 0, 0, 0.14);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .md-tabs__list {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      list-style: none;
+      display: flex;
+      gap: 1.6rem;
+      overflow-x: auto;
+    }
+
+    .md-tabs__link {
+      display: inline-block;
+      padding: 0.65rem 0.15rem;
+      color: rgba(255, 255, 255, 0.78);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .md-tabs__link:hover {
+      color: #ffffff;
+    }
+
+    .md-tabs__link.active {
+      color: #ffffff;
+      font-weight: 600;
+      border-bottom-color: #ffffff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 4rem;
+    }
+
+    /* Centered Hero */
+    .hero {
+      text-align: center;
+      max-width: 720px;
+      margin: 1rem auto 3.5rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(82, 108, 254, 0.15);
+      color: #7c90ff;
+      border: 1px solid rgba(82, 108, 254, 0.3);
+      margin-bottom: 1rem;
+    }
+
+    [data-theme="light"] .hero-badge {
+      color: #3f51b5;
+      background: rgba(63, 81, 181, 0.1);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #4058e6;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    /* Section Headings */
+    .section {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .stat-value {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .popular-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-top: 0.35rem;
+    }
+
+    .popular-links a {
+      color: #7c90ff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    [data-theme="light"] .popular-links a {
+      color: #3f51b5;
+    }
+
+    .popular-links a:hover {
+      text-decoration: underline;
+    }
+
+    .stats-note {
+      margin-top: 0.9rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .stats-note a {
+      color: #7c90ff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    [data-theme="light"] .stats-note a {
+      color: #3f51b5;
+    }
+
+    /* Hosting Strip inside Stats */
+    .hosting-box {
+      margin-top: 1rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .hosting-box strong {
+      color: var(--text);
+    }
+
+    .hosting-box span {
+      color: var(--text-muted);
+    }
+
+    /* Contribute Card */
+    .contribute-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.85rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .contribute-text {
+      max-width: 600px;
+    }
+
+    .contribute-text h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .contribute-text p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .contribute-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    details.faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+
+    details.faq-item summary {
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.98rem;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
+      color: var(--text-muted);
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-item p {
+      margin-top: 0.75rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MkDocs Material-Style Header (No Search Bar) -->
+  <header class="md-header">
+    <div class="md-header__inner">
+      <a href="/" class="md-brand">
+        <!-- Material Robot Icon (same as MkDocs Material material/robot) -->
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2M7.5 13A2.5 2.5 0 0 0 5 15.5A2.5 2.5 0 0 0 7.5 18a2.5 2.5 0 0 0 2.5-2.5A2.5 2.5 0 0 0 7.5 13m9 0a2.5 2.5 0 0 0-2.5 2.5a2.5 2.5 0 0 0 2.5 2.5a2.5 2.5 0 0 0 2.5-2.5a2.5 2.5 0 0 0-2.5-2.5Z"/>
+        </svg>
+        <span>Subsystems Wiki</span>
+      </a>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle light / dark mode">
+        <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
+          <!-- Sun icon shown in dark mode -->
+          <path d="M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10m0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1m0 17a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1m9-8a1 1 0 0 1-1 1h-2a1 1 0 1 1 0-2h2a1 1 0 0 1 1 1M5 12a1 1 0 0 1-1 1H2a1 1 0 1 1 0-2h2a1 1 0 0 1 1 1m13.36-6.36a1 1 0 0 1 0 1.41l-1.41 1.42a1 1 0 1 1-1.42-1.42l1.42-1.41a1 1 0 0 1 1.41 0M7.05 16.95a1 1 0 0 1 0 1.41l-1.41 1.42a1 1 0 1 1-1.42-1.42l1.42-1.41a1 1 0 0 1 1.41 0m11.31 1.41a1 1 0 0 1-1.41 0l-1.42-1.41a1 1 0 1 1 1.42-1.42l1.41 1.42a1 1 0 0 1 0 1.41M7.05 7.05a1 1 0 0 1-1.41 0L4.22 5.64a1 1 0 1 1 1.42-1.42l1.41 1.42a1 1 0 0 1 0 1.41Z"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="md-tabs" aria-label="Primary navigation">
+      <ul class="md-tabs__list">
+        <li><a href="/" class="md-tabs__link active">Overview</a></li>
+        <li><a href="/about.html" class="md-tabs__link">About Us</a></li>
+        <li><a href="/articles.html" class="md-tabs__link">Articles</a></li>
+        <li><a href="/contributing.html" class="md-tabs__link">Contributing</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Centered Hero Section -->
+    <section class="hero">
+      <span class="hero-badge">VEX IQ Robotics Documentation</span>
+      <h1>Subsystems Wiki</h1>
+      <p>
+        An open, student-built engineering reference designed to break down competition robot mechanisms—from drivetrains and intakes to lifts, pneumatics, and gear ratios—into clear, practical guides for every VEX IQ team.
+      </p>
+      <div class="hero-actions">
+        <a href="/articles.html" class="btn btn-primary">Browse All Articles</a>
+        <a href="/drivetrains/" class="btn btn-secondary">Start with Drivetrains →</a>
+      </div>
+    </section>
+
+    <!-- Wiki Stats & Hosting Section -->
+    <section class="section" aria-labelledby="stats-heading">
+      <div class="section-header">
+        <h2 id="stats-heading">Wiki Stats &amp; Popular Guides</h2>
+        <p>Live reach, featured subsystems, and how we keep this resource free for teams.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Page Views &amp; Requests</div>
+          <div class="stat-value" id="viewCounter">1,240+</div>
+          <div class="stat-sub">Tracked via Cloudflare Analytics &amp; live visits</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Most Popular Articles</div>
+          <div class="popular-links">
+            <a href="/drivetrains/">1. Drivetrains (Standard, H &amp; X)</a>
+            <a href="/articles.html#intakes">2. Intakes &amp; Rollers</a>
+          </div>
+          <div class="stat-sub" style="margin-top: 0.45rem;">Most read by competition builders</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Subsystem Coverage</div>
+          <div class="stat-value">6+ Systems</div>
+          <div class="stat-sub">Drivetrains, Intakes, Lifts, PTOs, Pneumatics &amp; Ratchets</div>
+        </div>
+      </div>
+
+      <p class="stats-note">
+        Looking for every mechanism guide in one place? Head over to the <a href="/articles.html">Articles tab</a> to explore the full library.
+      </p>
+
+      <div class="hosting-box">
+        <div>
+          <strong>How &amp; What We Host:</strong>
+          <span>Static documentation built with <strong>MkDocs Material</strong>, interactive 3D CAD breakdowns, and competition design tables—hosted globally on <strong>Cloudflare Pages</strong> from our open-source <strong>GitHub</strong> repository with zero ads or paywalls.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Contribute / GitHub Promo Section -->
+    <section class="section" aria-labelledby="contribute-heading">
+      <div class="contribute-card">
+        <div class="contribute-text">
+          <h2 id="contribute-heading">Help Grow Subsystems Wiki on GitHub</h2>
+          <p>
+            Subsystems Wiki is built by VEX builders for VEX builders. If our guides helped your team design a cleaner drivetrain or tune an intake, drop a <strong>Star ⭐</strong> on our GitHub repository, open an issue with mechanism ideas, or submit a pull request!
+          </p>
+        </div>
+        <div class="contribute-actions">
+          <a href="https://github.com/codersushi/subwiki-hidden" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            ⭐ Star on GitHub
+          </a>
+          <a href="/contributing.html" class="btn btn-secondary">
+            Contribution Guide
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" aria-labelledby="faq-heading">
+      <div class="section-header">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Who is Subsystems Wiki made for?</summary>
+          <p>
+            Whether you are a rookie VEX IQ team building your first tank drive or an experienced competitor optimizing weight distribution, gear ratios, and pneumatic subsystems, every article is written to explain both <em>how</em> a mechanism works and <em>when</em> to use it in a season.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Are the CAD models and designs free for any team to use?</summary>
+          <p>
+            Yes! All concepts, diagrams, and reference CAD assemblies on Subsystems Wiki are completely free to study, adapt, and build on your own competition robot. Remember to document your own design decisions and testing in your engineering notebook.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How can I suggest a new subsystem article or fix an error?</summary>
+          <p>
+            Visit our GitHub repository to open an issue or submit a Markdown pull request, or check out the <strong>Contributing</strong> tab at the top of the page for formatting guidelines.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why are some subsystem pages marked as coming soon?</summary>
+          <p>
+            We build, test, and CAD each subsystem carefully before publishing so every guide includes accurate pros, cons, and build tips. Drivetrains are live now, with Intakes and additional subsystems rolling out next.
+          </p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Copyright 2026 @ Subsystems Wiki
+  </footer>
+
+  <script>
+    // Light / Dark Mode Toggle (synced with localStorage)
+    const htmlEl = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    const sunPath = 'M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10m0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1m0 17a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1m9-8a1 1 0 0 1-1 1h-2a1 1 0 1 1 0-2h2a1 1 0 0 1 1 1M5 12a1 1 0 0 1-1 1H2a1 1 0 1 1 0-2h2a1 1 0 0 1 1 1m13.36-6.36a1 1 0 0 1 0 1.41l-1.41 1.42a1 1 0 1 1-1.42-1.42l1.42-1.41a1 1 0 0 1 1.41 0M7.05 16.95a1 1 0 0 1 0 1.41l-1.41 1.42a1 1 0 1 1-1.42-1.42l1.42-1.41a1 1 0 0 1 1.41 0m11.31 1.41a1 1 0 0 1-1.41 0l-1.42-1.41a1 1 0 1 1 1.42-1.42l1.41 1.42a1 1 0 0 1 0 1.41M7.05 7.05a1 1 0 0 1-1.41 0L4.22 5.64a1 1 0 1 1 1.42-1.42l1.41 1.42a1 1 0 0 1 0 1.41Z';
+    const moonPath = 'M17.75 4.09L15.22 6.03l.95 3.12l-2.6-1.9l-2.6 1.9l.95-3.12l-2.53-1.94L12.56 4l1.01-3l1.01 3l3.17.09m3.5 6.91l-1.64 1.25l.59 1.98l-1.7-1.17l-1.7 1.17l.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95l2.06.05m-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85c-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14c.4-.4.82-.76 1.27-1.08c.75-.53 1.93.36 1.85 1.19c-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89Z';
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      themeIcon.innerHTML = `<path d="${theme === 'dark' ? sunPath : moonPath}"/>`;
+      localStorage.setItem('subwiki-theme', theme);
+    }
+
+    const savedTheme = localStorage.getItem('subwiki-theme') || 'dark';
+    applyTheme(savedTheme);
+
+    toggleBtn.addEventListener('click', () => {
+      const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    // Live Page View Counter (increments on visit, falls back cleanly if filtered)
+    (async function updateViews() {
+      const counterEl = document.getElementById('viewCounter');
+      try {
+        const res = await fetch('https://api.counterapi.dev/v1/subsystems-wiki/home-views/up');
+        if (res.ok) {
+          const data = await res.json();
+          if (data && typeof data.count === 'number') {
+            counterEl.textContent = data.count.toLocaleString();
+          }
+        }
+      } catch (e) {
+        // Keeps the fallback number if network blocks third-party counter APIs
+      }
+    })();
+  </script>
+</body>
+</html>
