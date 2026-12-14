@@ -7,8 +7,8 @@
   <meta name="description" content="Open-source VEX IQ engineering documentation covering drivetrains, intakes, lifts, pneumatics, and competition mechanisms." />
   <link rel="icon" type="image/png" href="/drivetrains/assets/favicon.png" />
 
-  <!-- fah --!>
-  
+  <!-- Subsystems Wiki Home -->
+
   <!-- Inter & JetBrains Mono to match MkDocs Material -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -625,19 +625,19 @@
       applyTheme(next);
     });
 
-    // Live Page View Counter (increments on visit, falls back cleanly if filtered)
+    // Fetch real Cloudflare page views from our own Pages Function (/api/stats)
     (async function updateViews() {
       const counterEl = document.getElementById('viewCounter');
       try {
-        const res = await fetch('https://api.counterapi.dev/v1/subsystems-wiki/home-views/up');
+        const res = await fetch('/api/stats');
         if (res.ok) {
           const data = await res.json();
-          if (data && typeof data.count === 'number') {
-            counterEl.textContent = data.count.toLocaleString();
+          if (data && data.views) {
+            counterEl.textContent = data.views;
           }
         }
       } catch (e) {
-        // Keeps the fallback number if network blocks third-party counter APIs
+        // Keeps the fallback number if offline
       }
     })();
   </script>
