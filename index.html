@@ -3,13 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Subsystems Wiki — VEX IQ Engineering & Design Guide</title>
-  <meta name="description" content="Open-source VEX IQ engineering documentation covering drivetrains, intakes, lifts, pneumatics, and competition mechanisms." />
-  <link rel="icon" type="image/png" href="/drivetrains/assets/favicon.png" />
+  <title>Subsystems Wiki | VEX IQ Engineering Guide</title>
+  <meta name="description" content="Student-built VEX IQ engineering documentation covering drivetrains, intakes, lifts, pneumatics, and competition mechanisms." />
+  <link rel="icon" type="image/png" href="/error.png" />
 
-  <!-- Subsystems Wiki Home -->
-
-  <!-- Inter & JetBrains Mono to match MkDocs Material -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
@@ -17,29 +14,26 @@
   <style>
     :root {
       --primary: #4051b5;
-      --primary-light: #5c6bc0;
       --accent: #526cfe;
-      --bg: #14161b;
-      --bg-elevated: #1c1f26;
-      --bg-card: #21252e;
-      --border: #2e3440;
+      --bg: #13151a;
+      --bg-elevated: #1a1d24;
+      --bg-card: #1f232c;
+      --border: #2c313d;
       --text: #eceff4;
-      --text-muted: #9aa4b8;
+      --text-muted: #98a2b3;
       --header-bg: #3f51b5;
       --header-text: #ffffff;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
 
     [data-theme="light"] {
-      --bg: #f8f9fc;
+      --bg: #f6f7fb;
       --bg-elevated: #ffffff;
       --bg-card: #ffffff;
-      --border: #e2e6ef;
-      --text: #1e222b;
-      --text-muted: #5a6478;
+      --border: #dfe3ec;
+      --text: #181b22;
+      --text-muted: #576071;
       --header-bg: #4051b5;
       --header-text: #ffffff;
-      --shadow: 0 6px 20px rgba(20, 25, 40, 0.08);
     }
 
     * {
@@ -52,93 +46,71 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      line-height: 1.55;
+      transition: background-color 0.18s ease, color 0.18s ease;
     }
 
-    /* MkDocs Material-Style Top Header & Tabs */
+    /* Condensed Single-Bar Header */
     .md-header {
       background-color: var(--header-bg);
       color: var(--header-text);
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .md-header__inner {
-      max-width: 1140px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 0.7rem 1.25rem;
+      padding: 0 1.25rem;
+      height: 56px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 1rem;
     }
 
     .md-brand {
       display: flex;
       align-items: center;
-      gap: 0.7rem;
+      gap: 0.6rem;
       text-decoration: none;
       color: var(--header-text);
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1rem;
       letter-spacing: -0.01em;
-    }
-
-    .md-brand svg {
-      width: 26px;
-      height: 26px;
-      fill: currentColor;
       flex-shrink: 0;
     }
 
-    .theme-toggle {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      border-radius: 8px;
-      width: 36px;
-      height: 36px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background 0.15s ease;
+    .md-brand img {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      object-fit: cover;
     }
 
-    .theme-toggle:hover {
-      background: rgba(255, 255, 255, 0.24);
-    }
-
-    .theme-toggle svg {
-      width: 19px;
-      height: 19px;
-      fill: currentColor;
-    }
-
-    /* Navigation Tabs Bar */
-    .md-tabs {
-      background-color: rgba(0, 0, 0, 0.14);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .md-tabs__list {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 1.25rem;
-      list-style: none;
+    .md-nav-wrap {
       display: flex;
-      gap: 1.6rem;
+      align-items: center;
+      gap: 1.25rem;
       overflow-x: auto;
     }
 
+    .md-tabs__list {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
     .md-tabs__link {
-      display: inline-block;
-      padding: 0.65rem 0.15rem;
-      color: rgba(255, 255, 255, 0.78);
+      display: inline-flex;
+      align-items: center;
+      height: 56px;
+      color: rgba(255, 255, 255, 0.8);
       text-decoration: none;
-      font-size: 0.875rem;
+      font-size: 0.86rem;
       font-weight: 500;
       border-bottom: 2px solid transparent;
       white-space: nowrap;
@@ -155,73 +127,84 @@
       border-bottom-color: #ffffff;
     }
 
+    .theme-toggle {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border-radius: 7px;
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .theme-toggle svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      display: block;
+    }
+
     /* Main Container */
     .container {
-      max-width: 1040px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 3rem 1.25rem 4rem;
+      padding: 2.25rem 1.25rem 3rem;
     }
 
-    /* Centered Hero */
+    /* Hero */
     .hero {
       text-align: center;
-      max-width: 720px;
-      margin: 1rem auto 3.5rem;
+      max-width: 680px;
+      margin: 0.5rem auto 2.25rem;
     }
 
-    .hero-badge {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
-      background: rgba(82, 108, 254, 0.15);
-      color: #7c90ff;
-      border: 1px solid rgba(82, 108, 254, 0.3);
-      margin-bottom: 1rem;
-    }
-
-    [data-theme="light"] .hero-badge {
-      color: #3f51b5;
-      background: rgba(63, 81, 181, 0.1);
+    .hero-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      margin-bottom: 0.9rem;
+      border: 1px solid var(--border);
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-size: clamp(2rem, 4.5vw, 2.85rem);
       font-weight: 800;
       letter-spacing: -0.03em;
-      margin-bottom: 1rem;
+      margin-bottom: 0.75rem;
       line-height: 1.15;
     }
 
     .hero p {
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       color: var(--text-muted);
-      margin-bottom: 1.75rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      gap: 0.85rem;
-      flex-wrap: wrap;
+      margin-bottom: 1.35rem;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.7rem 1.25rem;
+      gap: 0.45rem;
+      padding: 0.62rem 1.15rem;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       text-decoration: none;
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-1px);
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
     }
 
     .btn-primary {
@@ -234,7 +217,7 @@
     }
 
     .btn-secondary {
-      background: var(--bg-card);
+      background: var(--bg-elevated);
       color: var(--text);
       border: 1px solid var(--border);
     }
@@ -243,75 +226,148 @@
       border-color: var(--accent);
     }
 
-    /* Section Headings */
+    /* Quick VEX IQ Reference Strip (Home-Only Utility) */
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 2.25rem;
+    }
+
+    @media (max-width: 680px) {
+      .spec-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .spec-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.75rem 0.95rem;
+    }
+
+    .spec-pill span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    .spec-pill strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    /* Sections (Tighter Vertical Rhythm) */
     .section {
-      margin-bottom: 3.5rem;
+      margin-bottom: 2.25rem;
     }
 
     .section-header {
-      margin-bottom: 1.25rem;
+      margin-bottom: 0.9rem;
     }
 
     .section-header h2 {
-      font-size: 1.45rem;
+      font-size: 1.3rem;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
 
     .section-header p {
       color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-top: 0.25rem;
+      font-size: 0.9rem;
+      margin-top: 0.15rem;
     }
 
     /* Stats Grid */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1rem;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 760px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .stat-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.35rem;
-      box-shadow: var(--shadow);
+      border-radius: 10px;
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
     }
 
     .stat-label {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--text-muted);
-      margin-bottom: 0.45rem;
-    }
-
-    .stat-value {
-      font-size: 1.85rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
       margin-bottom: 0.35rem;
     }
 
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
     .stat-sub {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    .sparkline-wrap {
+      margin-top: 0.65rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .sparkline-caption {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .sparkline-svg {
+      width: 100%;
+      height: 38px;
+      display: block;
     }
 
     .popular-links {
       display: flex;
       flex-direction: column;
       gap: 0.35rem;
-      margin-top: 0.35rem;
+      margin-top: 0.2rem;
     }
 
     .popular-links a {
       color: #7c90ff;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 1rem;
     }
 
     [data-theme="light"] .popular-links a {
@@ -323,8 +379,8 @@
     }
 
     .stats-note {
-      margin-top: 0.9rem;
-      font-size: 0.9rem;
+      margin-top: 0.7rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
     }
 
@@ -338,19 +394,14 @@
       color: #3f51b5;
     }
 
-    /* Hosting Strip inside Stats */
+    /* Hosting Strip */
     .hosting-box {
-      margin-top: 1rem;
+      margin-top: 0.75rem;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.15rem 1.35rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      font-size: 0.9rem;
+      border-radius: 10px;
+      padding: 0.95rem 1.15rem;
+      font-size: 0.88rem;
     }
 
     .hosting-box strong {
@@ -361,37 +412,91 @@
       color: var(--text-muted);
     }
 
+    /* Recent Updates Feed (Home-Only Element) */
+    .changelog-list {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      divide-y: 1px solid var(--border);
+    }
+
+    .changelog-item {
+      padding: 0.8rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .changelog-item:last-child {
+      border-bottom: none;
+    }
+
+    .changelog-title {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .tag-live {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: 5px;
+      background: rgba(46, 204, 113, 0.15);
+      color: #2ecc71;
+    }
+
+    .tag-wip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: 5px;
+      background: rgba(82, 108, 254, 0.15);
+      color: #7c90ff;
+    }
+
+    .changelog-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
     /* Contribute Card */
     .contribute-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.85rem;
-      box-shadow: var(--shadow);
+      border-radius: 10px;
+      padding: 1.35rem 1.45rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1.5rem;
+      gap: 1.15rem;
     }
 
     .contribute-text {
-      max-width: 600px;
+      max-width: 580px;
     }
 
     .contribute-text h2 {
-      font-size: 1.35rem;
-      margin-bottom: 0.45rem;
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
     }
 
     .contribute-text p {
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
 
     .contribute-actions {
       display: flex;
-      gap: 0.75rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
     }
 
@@ -399,14 +504,14 @@
     .faq-list {
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.55rem;
     }
 
     details.faq-item {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.25rem;
+      border-radius: 9px;
+      padding: 0.85rem 1.1rem;
     }
 
     details.faq-item summary {
@@ -416,7 +521,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
     }
 
     details.faq-item summary::-webkit-details-marker {
@@ -426,115 +531,172 @@
     details.faq-item summary::after {
       content: "+";
       font-family: 'JetBrains Mono', monospace;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       color: var(--text-muted);
     }
 
     details.faq-item[open] summary::after {
-      content: "−";
+      content: "-";
     }
 
     details.faq-item p {
-      margin-top: 0.75rem;
+      margin-top: 0.6rem;
       color: var(--text-muted);
-      font-size: 0.92rem;
-      line-height: 1.6;
+      font-size: 0.89rem;
+      line-height: 1.55;
     }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 1.75rem 1.25rem;
+      padding: 1.35rem 1.25rem;
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 0.84rem;
     }
   </style>
 </head>
 <body>
 
-  <!-- MkDocs Material-Style Header (No Search Bar) -->
+  <!-- Condensed Single-Row Header -->
   <header class="md-header">
     <div class="md-header__inner">
       <a href="/" class="md-brand">
-        <!-- Material Robot Icon (same as MkDocs Material material/robot) -->
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2M7.5 13A2.5 2.5 0 0 0 5 15.5A2.5 2.5 0 0 0 7.5 18a2.5 2.5 0 0 0 2.5-2.5A2.5 2.5 0 0 0 7.5 13m9 0a2.5 2.5 0 0 0-2.5 2.5a2.5 2.5 0 0 0 2.5 2.5a2.5 2.5 0 0 0 2.5-2.5a2.5 2.5 0 0 0-2.5-2.5Z"/>
-        </svg>
+        <img src="/error.png" alt="Subsystems Wiki Logo" />
         <span>Subsystems Wiki</span>
       </a>
 
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle light / dark mode">
-        <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
-          <!-- Sun icon shown in dark mode -->
-          <path d="M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10m0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1m0 17a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1m9-8a1 1 0 0 1-1 1h-2a1 1 0 1 1 0-2h2a1 1 0 0 1 1 1M5 12a1 1 0 0 1-1 1H2a1 1 0 1 1 0-2h2a1 1 0 0 1 1 1m13.36-6.36a1 1 0 0 1 0 1.41l-1.41 1.42a1 1 0 1 1-1.42-1.42l1.42-1.41a1 1 0 0 1 1.41 0M7.05 16.95a1 1 0 0 1 0 1.41l-1.41 1.42a1 1 0 1 1-1.42-1.42l1.42-1.41a1 1 0 0 1 1.41 0m11.31 1.41a1 1 0 0 1-1.41 0l-1.42-1.41a1 1 0 1 1 1.42-1.42l1.41 1.42a1 1 0 0 1 0 1.41M7.05 7.05a1 1 0 0 1-1.41 0L4.22 5.64a1 1 0 1 1 1.42-1.42l1.41 1.42a1 1 0 0 1 0 1.41Z"/>
-        </svg>
-      </button>
-    </div>
+      <div class="md-nav-wrap">
+        <nav aria-label="Primary navigation">
+          <ul class="md-tabs__list">
+            <li><a href="/" class="md-tabs__link active">Overview</a></li>
+            <li><a href="/about.html" class="md-tabs__link">About Us</a></li>
+            <li><a href="/articles.html" class="md-tabs__link">Articles</a></li>
+            <li><a href="/contributing.html" class="md-tabs__link">Contributing</a></li>
+          </ul>
+        </nav>
 
-    <nav class="md-tabs" aria-label="Primary navigation">
-      <ul class="md-tabs__list">
-        <li><a href="/" class="md-tabs__link active">Overview</a></li>
-        <li><a href="/about.html" class="md-tabs__link">About Us</a></li>
-        <li><a href="/articles.html" class="md-tabs__link">Articles</a></li>
-        <li><a href="/contributing.html" class="md-tabs__link">Contributing</a></li>
-      </ul>
-    </nav>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle light / dark mode">
+          <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 8a4 4 0 0 0-4 4a4 4 0 0 0 4 4a4 4 0 0 0 4-4a4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6a6 6 0 0 1 6-6a6 6 0 0 1 6 6a6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69L8.69 4H4v4.69L.69 12L4 15.31V20h4.69L12 23.31L15.31 20H20v-4.69L23.31 12L20 8.69Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
   </header>
 
   <main class="container">
 
-    <!-- Centered Hero Section -->
+    <!-- Hero Section -->
     <section class="hero">
-      <span class="hero-badge">VEX IQ Robotics Documentation</span>
+      <img src="/error.png" alt="Subsystems Wiki Logo" class="hero-logo" />
       <h1>Subsystems Wiki</h1>
       <p>
-        An open, student-built engineering reference designed to break down competition robot mechanisms—from drivetrains and intakes to lifts, pneumatics, and gear ratios—into clear, practical guides for every VEX IQ team.
+        A student-built engineering reference that breaks down VEX IQ competition mechanisms, gear ratios, and build techniques into clear guides for any team.
       </p>
-      <div class="hero-actions">
-        <a href="/articles.html" class="btn btn-primary">Browse All Articles</a>
-        <a href="/drivetrains/" class="btn btn-secondary">Start with Drivetrains →</a>
-      </div>
+      <a href="/articles.html" class="btn btn-primary">Browse All Articles</a>
     </section>
+
+    <!-- Quick VEX IQ Hardware Reference Strip -->
+    <div class="spec-strip" aria-label="Quick VEX IQ hardware specs">
+      <div class="spec-pill">
+        <span>Motor Limit</span>
+        <strong>6 Smart Motors</strong>
+      </div>
+      <div class="spec-pill">
+        <span>Brain Ports</span>
+        <strong>12 Smart Ports</strong>
+      </div>
+      <div class="spec-pill">
+        <span>Beam Grid Pitch</span>
+        <strong>0.5 in (12.7 mm)</strong>
+      </div>
+      <div class="spec-pill">
+        <span>Max Footprint</span>
+        <strong>11" x 20" Base</strong>
+      </div>
+    </div>
 
     <!-- Wiki Stats & Hosting Section -->
     <section class="section" aria-labelledby="stats-heading">
       <div class="section-header">
         <h2 id="stats-heading">Wiki Stats &amp; Popular Guides</h2>
-        <p>Live reach, featured subsystems, and how we keep this resource free for teams.</p>
+        <p>Site traffic, live subsystems, and how we host the wiki.</p>
       </div>
 
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-label">Page Views &amp; Requests</div>
-          <div class="stat-value" id="viewCounter">1,240+</div>
-          <div class="stat-sub">Tracked via Cloudflare Analytics &amp; live visits</div>
-        </div>
-
-        <div class="stat-card">
-          <div class="stat-label">Most Popular Articles</div>
-          <div class="popular-links">
-            <a href="/drivetrains/">1. Drivetrains (Standard, H &amp; X)</a>
-            <a href="/articles.html#intakes">2. Intakes &amp; Rollers</a>
+          <div>
+            <div class="stat-label">Page Views &amp; Requests</div>
+            <div class="stat-value" id="viewCounter">1,240+</div>
+            <div class="stat-sub">Tracked via Cloudflare Analytics</div>
           </div>
-          <div class="stat-sub" style="margin-top: 0.45rem;">Most read by competition builders</div>
+          <div class="sparkline-wrap">
+            <div class="sparkline-caption">
+              <span>Traffic Trend</span>
+              <span id="statsSourceLabel">Cloudflare Edge</span>
+            </div>
+            <svg class="sparkline-svg" viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#526cfe" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="#526cfe" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+              <path id="sparkArea" d="M0,34 L36,29 L72,31 L108,22 L144,18 L180,11 L220,5 L220,40 L0,40 Z" fill="url(#sparkFill)" />
+              <polyline id="sparkLine" fill="none" stroke="#526cfe" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="0,34 36,29 72,31 108,22 144,18 180,11 220,5" />
+            </svg>
+          </div>
         </div>
 
         <div class="stat-card">
-          <div class="stat-label">Subsystem Coverage</div>
-          <div class="stat-value">6+ Systems</div>
-          <div class="stat-sub">Drivetrains, Intakes, Lifts, PTOs, Pneumatics &amp; Ratchets</div>
+          <div>
+            <div class="stat-label">Most Popular Articles</div>
+            <div class="popular-links">
+              <a href="/drivetrains/">1. Drivetrains</a>
+            </div>
+          </div>
+          <div class="stat-sub">More guides added as testing finishes</div>
+        </div>
+
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Current Subsystem Coverage</div>
+            <div class="stat-value">1</div>
+          </div>
+          <div class="stat-sub">Drivetrains live now; Intakes in progress</div>
         </div>
       </div>
 
       <p class="stats-note">
-        Looking for every mechanism guide in one place? Head over to the <a href="/articles.html">Articles tab</a> to explore the full library.
+        Want to see every planned and published subsystem? Check the <a href="/articles.html">Articles tab</a>.
       </p>
 
       <div class="hosting-box">
-        <div>
-          <strong>How &amp; What We Host:</strong>
-          <span>Static documentation built with <strong>MkDocs Material</strong>, interactive 3D CAD breakdowns, and competition design tables—hosted globally on <strong>Cloudflare Pages</strong> from our open-source <strong>GitHub</strong> repository with zero ads or paywalls.</span>
+        <strong>How &amp; What We Host:</strong>
+        <span>Documentation built with <strong>MkDocs Material</strong> and hosted on <strong>Cloudflare Pages</strong> from our <strong>GitHub</strong> repo with no ads or paywalls.</span>
+      </div>
+    </section>
+
+    <!-- Recent Wiki Updates (Home-Only Changelog) -->
+    <section class="section" aria-labelledby="updates-heading">
+      <div class="section-header">
+        <h2 id="updates-heading">Recent Updates</h2>
+      </div>
+      <div class="changelog-list">
+        <div class="changelog-item">
+          <div class="changelog-title">
+            <span class="tag-live">LIVE</span>
+            <span>Drivetrains guide published (Tank, H-Drive, X-Drive, and gear ratios)</span>
+          </div>
+          <span class="changelog-date">v1.0</span>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-title">
+            <span class="tag-wip">NEXT</span>
+            <span>Intakes &amp; rubber band roller geometry guide in CAD review</span>
+          </div>
+          <span class="changelog-date">In Progress</span>
         </div>
       </div>
     </section>
@@ -543,14 +705,17 @@
     <section class="section" aria-labelledby="contribute-heading">
       <div class="contribute-card">
         <div class="contribute-text">
-          <h2 id="contribute-heading">Help Grow Subsystems Wiki on GitHub</h2>
+          <h2 id="contribute-heading">Support Subsystems Wiki on GitHub</h2>
           <p>
-            Subsystems Wiki is built by VEX builders for VEX builders. If our guides helped your team design a cleaner drivetrain or tune an intake, drop a <strong>Star ⭐</strong> on our GitHub repository, open an issue with mechanism ideas, or submit a pull request!
+            If our drivetrain breakdowns or ratio charts helped your team this season, leave a star on our GitHub repository, open an issue with mechanism suggestions, or submit a pull request.
           </p>
         </div>
         <div class="contribute-actions">
           <a href="https://github.com/codersushi/subwiki-hidden" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            ⭐ Star on GitHub
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2L9.19 8.63L2 9.24l5.46 4.73L5.82 21L12 17.27Z"/>
+            </svg>
+            <span>Star on GitHub</span>
           </a>
           <a href="/contributing.html" class="btn btn-secondary">
             Contribution Guide
@@ -569,28 +734,28 @@
         <details class="faq-item">
           <summary>Who is Subsystems Wiki made for?</summary>
           <p>
-            Whether you are a rookie VEX IQ team building your first tank drive or an experienced competitor optimizing weight distribution, gear ratios, and pneumatic subsystems, every article is written to explain both <em>how</em> a mechanism works and <em>when</em> to use it in a season.
+            Both rookie VEX IQ teams learning how to brace a basic chassis and experienced competitors comparing gear ratios, friction trade-offs, and pneumatic setups.
           </p>
         </details>
 
         <details class="faq-item">
-          <summary>Are the CAD models and designs free for any team to use?</summary>
+          <summary>Are the CAD assemblies and designs free for any team to use?</summary>
           <p>
-            Yes! All concepts, diagrams, and reference CAD assemblies on Subsystems Wiki are completely free to study, adapt, and build on your own competition robot. Remember to document your own design decisions and testing in your engineering notebook.
+            Yes. Every diagram and reference CAD assembly on this site is free to study, adapt, and build on your own robot. Make sure to document your own design choices and testing in your engineering notebook.
           </p>
         </details>
 
         <details class="faq-item">
-          <summary>How can I suggest a new subsystem article or fix an error?</summary>
+          <summary>How can I suggest a new subsystem or fix an error?</summary>
           <p>
-            Visit our GitHub repository to open an issue or submit a Markdown pull request, or check out the <strong>Contributing</strong> tab at the top of the page for formatting guidelines.
+            Open an issue or pull request on our GitHub repository, or read the Contributing tab at the top of the page for formatting instructions.
           </p>
         </details>
 
         <details class="faq-item">
-          <summary>Why are some subsystem pages marked as coming soon?</summary>
+          <summary>Why is only Drivetrains listed right now?</summary>
           <p>
-            We build, test, and CAD each subsystem carefully before publishing so every guide includes accurate pros, cons, and build tips. Drivetrains are live now, with Intakes and additional subsystems rolling out next.
+            We build, test, and CAD each subsystem before publishing so every guide has real build tips instead of filler. Intakes and additional mechanisms are next.
           </p>
         </details>
       </div>
@@ -603,13 +768,13 @@
   </footer>
 
   <script>
-    // Light / Dark Mode Toggle (synced with localStorage)
+    // Light / Dark Mode Toggle
     const htmlEl = document.documentElement;
     const toggleBtn = document.getElementById('themeToggle');
     const themeIcon = document.getElementById('themeIcon');
 
-    const sunPath = 'M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10m0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1m0 17a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1m9-8a1 1 0 0 1-1 1h-2a1 1 0 1 1 0-2h2a1 1 0 0 1 1 1M5 12a1 1 0 0 1-1 1H2a1 1 0 1 1 0-2h2a1 1 0 0 1 1 1m13.36-6.36a1 1 0 0 1 0 1.41l-1.41 1.42a1 1 0 1 1-1.42-1.42l1.42-1.41a1 1 0 0 1 1.41 0M7.05 16.95a1 1 0 0 1 0 1.41l-1.41 1.42a1 1 0 1 1-1.42-1.42l1.42-1.41a1 1 0 0 1 1.41 0m11.31 1.41a1 1 0 0 1-1.41 0l-1.42-1.41a1 1 0 1 1 1.42-1.42l1.41 1.42a1 1 0 0 1 0 1.41M7.05 7.05a1 1 0 0 1-1.41 0L4.22 5.64a1 1 0 1 1 1.42-1.42l1.41 1.42a1 1 0 0 1 0 1.41Z';
-    const moonPath = 'M17.75 4.09L15.22 6.03l.95 3.12l-2.6-1.9l-2.6 1.9l.95-3.12l-2.53-1.94L12.56 4l1.01-3l1.01 3l3.17.09m3.5 6.91l-1.64 1.25l.59 1.98l-1.7-1.17l-1.7 1.17l.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95l2.06.05m-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85c-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14c.4-.4.82-.76 1.27-1.08c.75-.53 1.93.36 1.85 1.19c-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89Z';
+    const sunPath = 'M12 8a4 4 0 0 0-4 4a4 4 0 0 0 4 4a4 4 0 0 0 4-4a4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6a6 6 0 0 1 6-6a6 6 0 0 1 6 6a6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69L8.69 4H4v4.69L.69 12L4 15.31V20h4.69L12 23.31L15.31 20H20v-4.69L23.31 12L20 8.69Z';
+    const moonPath = 'M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6a6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69L8.69 4H4v4.69L.69 12L4 15.31V20h4.69L12 23.31L15.31 20H20v-4.69L23.31 12L20 8.69Z';
 
     function applyTheme(theme) {
       htmlEl.setAttribute('data-theme', theme);
@@ -625,9 +790,10 @@
       applyTheme(next);
     });
 
-    // Fetch real Cloudflare page views from our own Pages Function (/api/stats)
+    // Fetch real Cloudflare page views from /api/stats
     (async function updateViews() {
       const counterEl = document.getElementById('viewCounter');
+      const sourceEl = document.getElementById('statsSourceLabel');
       try {
         const res = await fetch('/api/stats');
         if (res.ok) {
@@ -635,9 +801,12 @@
           if (data && data.views) {
             counterEl.textContent = data.views;
           }
+          if (data && data.source === 'cloudflare') {
+            sourceEl.textContent = 'Live Analytics';
+          }
         }
       } catch (e) {
-        // Keeps the fallback number if offline
+        // Keeps fallback values if offline
       }
     })();
   </script>
