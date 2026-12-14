@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Articles | Subsystems Wiki</title>
+  <meta name="description" content="Browse all published, beta, and upcoming VEX IQ subsystem engineering guides on Subsystems Wiki." />
+  <link rel="icon" type="image/svg+xml" href="/drivetrains/assets/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #4051b5;
+      --accent: #526cfe;
+      --bg: #13151a;
+      --bg-elevated: #1a1d24;
+      --bg-card: #1f232c;
+      --bg-card-hover: #272c37;
+      --border: #2c313d;
+      --border-hover: #424a5c;
+      --text: #eceff4;
+      --text-muted: #98a2b3;
+      --header-bg: #3f51b5;
+      --header-text: #ffffff;
+      --grid-line: rgba(200, 206, 218, 0.055);
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f7fb;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f0f3fa;
+      --border: #dfe3ec;
+      --border-hover: #bfc7d8;
+      --text: #181b22;
+      --text-muted: #576071;
+      --header-bg: #4051b5;
+      --header-text: #ffffff;
+      --grid-line: rgba(150, 158, 175, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text);
+      line-height: 1.55;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    /* Condensed Single-Bar Header */
+    .md-header {
+      background-color: var(--header-bg);
+      color: var(--header-text);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .md-header__inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .md-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--header-text);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .md-brand img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .md-nav-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      height: 100%;
+    }
+
+    .md-nav-wrap nav {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    .md-tabs__list {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      height: 100%;
+    }
+
+    .md-tabs__list li {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    .md-tabs__link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+      font-size: 0.87rem;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .md-tabs__link:hover {
+      color: #ffffff;
+    }
+
+    .md-tabs__link.active {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .md-tabs__link.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2.5px;
+      background-color: #ffffff;
+    }
+
+    .theme-toggle {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border-radius: 7px;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .theme-toggle svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      display: block;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 3rem;
+    }
+
+    /* Page Header */
+    .page-header {
+      margin-bottom: 1.85rem;
+    }
+
+    .page-header h1 {
+      font-size: clamp(1.85rem, 4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 660px;
+    }
+
+    /* Search & Filter Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+      max-width: 380px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      fill: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.56rem 0.9rem 0.56rem 2.35rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .filter-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.48rem 0.88rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 2.35rem;
+    }
+
+    .section-header {
+      margin-bottom: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 0.15rem;
+    }
+
+    .section-side-tag {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Articles Grid (Matches Documentation Status Cards) */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      .articles-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .article-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      color: inherit;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .article-card:not(.article-card--locked):hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-hover);
+    }
+
+    .article-card--locked {
+      opacity: 0.56;
+      filter: grayscale(0.45);
+      cursor: not-allowed;
+      user-select: none;
+    }
+
+    .article-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      width: 100%;
+      margin-bottom: 0.45rem;
+    }
+
+    .article-card__title {
+      font-weight: 700;
+      font-size: 1.08rem;
+    }
+
+    .article-card__desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 0.75rem;
+    }
+
+    .topic-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .topic-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 0.16rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .article-card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .doc-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.44rem 0.9rem;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    }
+
+    a.doc-pill-btn:hover {
+      border-color: var(--accent);
+      color: #ffffff;
+      background: var(--bg-card-hover);
+    }
+
+    .doc-pill-btn--disabled {
+      pointer-events: none;
+    }
+
+    .card-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .status-badges-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-left: auto;
+    }
+
+    .lock-icon {
+      width: 15px;
+      height: 15px;
+      fill: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* Blinking Status Dots & Badges */
+    @keyframes blinkPulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.25;
+        transform: scale(0.85);
+      }
+    }
+
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+      animation: blinkPulse 1.5s infinite ease-in-out;
+    }
+
+    .badge-beta {
+      background: rgba(249, 115, 22, 0.16);
+      color: #fb923c;
+      border: 1px solid rgba(249, 115, 22, 0.28);
+    }
+
+    .badge-beta .status-dot {
+      background-color: #f97316;
+      box-shadow: 0 0 6px rgba(249, 115, 22, 0.75);
+    }
+
+    .badge-idle {
+      background: rgba(59, 130, 246, 0.16);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.28);
+    }
+
+    .badge-idle .status-dot {
+      background-color: #3b82f6;
+      box-shadow: 0 0 6px rgba(59, 130, 246, 0.75);
+    }
+
+    /* Empty Search State */
+    .empty-state {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem 1.25rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Suggest a Guide Banner */
+    .suggest-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .suggest-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .suggest-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.58rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #6179ff;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.35rem 1.25rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Condensed Single-Row Header -->
+  <header class="md-header">
+    <div class="md-header__inner">
+      <a href="/" class="md-brand">
+        <img src="/drivetrains/assets/logo.svg" onerror="this.onerror=null;this.src='assets/logo.svg';" alt="Subsystems Wiki Logo" />
+        <span>Subsystems Wiki</span>
+      </a>
+
+      <div class="md-nav-wrap">
+        <nav aria-label="Primary navigation">
+          <ul class="md-tabs__list">
+            <li><a href="/" class="md-tabs__link">Overview</a></li>
+            <li><a href="/about.html" class="md-tabs__link">About Us</a></li>
+            <li><a href="/articles.html" class="md-tabs__link active">Articles</a></li>
+            <li><a href="/contributing.html" class="md-tabs__link">Contributing</a></li>
+          </ul>
+        </nav>
+
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle light / dark mode">
+          <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 8a4 4 0 0 0-4 4a4 4 0 0 0 4 4a4 4 0 0 0 4-4a4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6a6 6 0 0 1 6-6a6 6 0 0 1 6 6a6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69L8.69 4H4v4.69L.69 12L4 15.31V20h4.69L12 23.31L15.31 20H20v-4.69L23.31 12L20 8.69Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Page Header -->
+    <section class="page-header">
+      <h1>Articles &amp; Subsystem Guides</h1>
+      <p>
+        Explore every published VEX IQ engineering guide alongside upcoming subsystems currently being built, tested, and documented.
+      </p>
+    </section>
+
+    <!-- Search & Filter Bar -->
+    <div class="toolbar" role="search">
+      <div class="search-box">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/>
+        </svg>
+        <input type="text" id="articleSearch" class="search-input" placeholder="Search guides, gear ratios, intakes..." aria-label="Search articles" />
+      </div>
+
+      <div class="filter-group" role="group" aria-label="Filter articles by status">
+        <button type="button" class="filter-btn active" data-filter="all">All (6)</button>
+        <button type="button" class="filter-btn" data-filter="live">Published / Beta (1)</button>
+        <button type="button" class="filter-btn" data-filter="upcoming">In Development (5)</button>
+      </div>
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      No subsystem guides matched your search. Try clearing the search bar or switching filters.
+    </div>
+
+    <!-- Published & Beta Guides -->
+    <section class="section" id="liveSection" aria-labelledby="live-guides-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="live-guides-heading">Published &amp; Beta Guides</h2>
+          <p>Ready-to-read engineering documentation available now.</p>
+        </div>
+        <span class="section-side-tag">1 Active Guide</span>
+      </div>
+
+      <div class="articles-grid">
+        <div class="article-card" data-status="live" data-keywords="drivetrains chassis geometry gear ratios wheel layouts omni traction bracing friction">
+          <div>
+            <div class="article-card__top">
+              <span class="article-card__title">Drivetrains</span>
+              <span class="badge badge-beta"><span class="status-dot"></span>BETA</span>
+            </div>
+            <p class="article-card__desc">
+              Chassis geometry, gear ratios, wheel layouts, and drivetrain optimization.
+            </p>
+            <div class="topic-tags">
+              <span class="topic-tag">Gear Ratios</span>
+              <span class="topic-tag">Wheel Layouts</span>
+              <span class="topic-tag">Chassis Bracing</span>
+            </div>
+          </div>
+          <div class="article-card__footer">
+            <a href="/drivetrains/" class="doc-pill-btn">Open Docs</a>
+            <span class="card-meta">v0.4.0-beta</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Subsystems -->
+    <section class="section" id="upcomingSection" aria-labelledby="upcoming-guides-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="upcoming-guides-heading">Upcoming Subsystems</h2>
+          <p>Guides currently in CAD prototyping, physical testing, or drafting.</p>
+        </div>
+        <span class="section-side-tag">Roadmap</span>
+      </div>
+
+      <div class="articles-grid">
+        <div class="article-card article-card--locked" data-status="upcoming" data-keywords="intakes rollers rubber bands flaps conveyor game elements" aria-disabled="true">
+          <div>
+            <div class="article-card__top">
+              <span class="article-card__title">Intakes</span>
+              <div class="status-badges-right">
+                <svg class="lock-icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z"/>
+                </svg>
+                <span class="badge badge-idle"><span class="status-dot"></span>IDLE</span>
+              </div>
+            </div>
+            <p class="article-card__desc">
+              Roller geometry, rubber band tensioning, flap spacing, and compression tuning for fast game-piece acquisition.
+            </p>
+            <div class="topic-tags">
+              <span class="topic-tag">Rollers</span>
+              <span class="topic-tag">Compression</span>
+              <span class="topic-tag">Flaps</span>
+            </div>
+          </div>
+          <div class="article-card__footer">
+            <span class="doc-pill-btn doc-pill-btn--disabled">Open Docs</span>
+            <span class="card-meta">In Queue</span>
+          </div>
+        </div>
+
+        <div class="article-card article-card--locked" data-status="upcoming" data-keywords="lifts linear slides four bar cascade elevator torque rubber bands" aria-disabled="true">
+          <div>
+            <div class="article-card__top">
+              <span class="article-card__title">Lifts &amp; Linear Slides</span>
+              <div class="status-badges-right">
+                <svg class="lock-icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z"/>
+                </svg>
+                <span class="badge badge-idle"><span class="status-dot"></span>IDLE</span>
+              </div>
+            </div>
+            <p class="article-card__desc">
+              Four-bar linkages, cascade vs. continuous rigging, high-torque gear trains, and rubber band counterbalancing.
+            </p>
+            <div class="topic-tags">
+              <span class="topic-tag">4-Bar</span>
+              <span class="topic-tag">Cascading</span>
+              <span class="topic-tag">Counterbalance</span>
+            </div>
+          </div>
+          <div class="article-card__footer">
+            <span class="doc-pill-btn doc-pill-btn--disabled">Open Docs</span>
+            <span class="card-meta">Planned</span>
+          </div>
+        </div>
+
+        <div class="article-card article-card--locked" data-status="upcoming" data-keywords="pneumatics air tanks cylinders solenoids tubing pressure actuation" aria-disabled="true">
+          <div>
+            <div class="article-card__top">
+              <span class="article-card__title">Pneumatics</span>
+              <div class="status-badges-right">
+                <svg class="lock-icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z"/>
+                </svg>
+                <span class="badge badge-idle"><span class="status-dot"></span>IDLE</span>
+              </div>
+            </div>
+            <p class="article-card__desc">
+              Air tank sizing, single- vs. double-acting cylinders, leak prevention, and smart actuation budgeting across a 60-second match.
+            </p>
+            <div class="topic-tags">
+              <span class="topic-tag">Cylinders</span>
+              <span class="topic-tag">Air Budgeting</span>
+              <span class="topic-tag">Solenoids</span>
+            </div>
+          </div>
+          <div class="article-card__footer">
+            <span class="doc-pill-btn doc-pill-btn--disabled">Open Docs</span>
+            <span class="card-meta">Planned</span>
+          </div>
+        </div>
+
+        <div class="article-card article-card--locked" data-status="upcoming" data-keywords="programming coding pid autonomous inertial sensor distance optical vexcode" aria-disabled="true">
+          <div>
+            <div class="article-card__top">
+              <span class="article-card__title">Programming &amp; Control</span>
+              <div class="status-badges-right">
+                <svg class="lock-icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z"/>
+                </svg>
+                <span class="badge badge-idle"><span class="status-dot"></span>IDLE</span>
+              </div>
+            </div>
+            <p class="article-card__desc">
+              PID loops, inertial heading correction, driver control curves, and reliable autonomous skills routines.
+            </p>
+            <div class="topic-tags">
+              <span class="topic-tag">PID</span>
+              <span class="topic-tag">Sensors</span>
+              <span class="topic-tag">Autonomous</span>
+            </div>
+          </div>
+          <div class="article-card__footer">
+            <span class="doc-pill-btn doc-pill-btn--disabled">Open Docs</span>
+            <span class="card-meta">Planned</span>
+          </div>
+        </div>
+
+        <div class="article-card article-card--locked" data-status="upcoming" data-keywords="passive mechanisms ratchets latches release triggers gravity" aria-disabled="true">
+          <div>
+            <div class="article-card__top">
+              <span class="article-card__title">Passive Mechanisms</span>
+              <div class="status-badges-right">
+                <svg class="lock-icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z"/>
+                </svg>
+                <span class="badge badge-idle"><span class="status-dot"></span>IDLE</span>
+              </div>
+            </div>
+            <p class="article-card__desc">
+              Ratchets, one-way gates, spring-loaded latches, and motor-free deployment triggers that save motor ports.
+            </p>
+            <div class="topic-tags">
+              <span class="topic-tag">Ratchets</span>
+              <span class="topic-tag">Latches</span>
+              <span class="topic-tag">Zero-Motor</span>
+            </div>
+          </div>
+          <div class="article-card__footer">
+            <span class="doc-pill-btn doc-pill-btn--disabled">Open Docs</span>
+            <span class="card-meta">Planned</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Suggest a Topic Box -->
+    <section class="section" aria-label="Suggest a guide">
+      <div class="suggest-card">
+        <div>
+          <h3>Want to request or write a subsystem guide?</h3>
+          <p>Suggest a mechanism on GitHub or check our contribution guidelines to submit your own article.</p>
+        </div>
+        <a href="/contributing.html" class="btn btn-primary">Contribution Guide</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Copyright 2026 @ Subsystems Wiki
+  </footer>
+
+  <script>
+    // Light / Dark Mode Toggle (Synced with index.html)
+    const htmlEl = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    const sunPath = 'M12 8a4 4 0 0 0-4 4a4 4 0 0 0 4 4a4 4 0 0 0 4-4a4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6a6 6 0 0 1 6-6a6 6 0 0 1 6 6a6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69L8.69 4H4v4.69L.69 12L4 15.31V20h4.69L12 23.31L15.31 20H20v-4.69L23.31 12L20 8.69Z';
+    const moonPath = 'M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6a6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69L8.69 4H4v4.69L.69 12L4 15.31V20h4.69L12 23.31L15.31 20H20v-4.69L23.31 12L20 8.69Z';
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      themeIcon.innerHTML = `<path d="${theme === 'dark' ? sunPath : moonPath}"/>`;
+      localStorage.setItem('subwiki-theme', theme);
+    }
+
+    const savedTheme = localStorage.getItem('subwiki-theme') || 'dark';
+    applyTheme(savedTheme);
+
+    toggleBtn.addEventListener('click', () => {
+      const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    // Live Search & Status Filtering
+    const searchInput = document.getElementById('articleSearch');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.article-card');
+    const liveSection = document.getElementById('liveSection');
+    const upcomingSection = document.getElementById('upcomingSection');
+    const emptyState = document.getElementById('emptyState');
+
+    let currentFilter = 'all';
+
+    function filterArticles() {
+      const query = searchInput.value.trim().toLowerCase();
+      let liveVisible = 0;
+      let upcomingVisible = 0;
+
+      cards.forEach(card => {
+        const status = card.getAttribute('data-status');
+        const text = (card.textContent + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase();
+        const matchesFilter = currentFilter === 'all' || status === currentFilter;
+        const matchesQuery = !query || text.includes(query);
+
+        if (matchesFilter && matchesQuery) {
+          card.style.display = 'flex';
+          if (status === 'live') liveVisible++;
+          if (status === 'upcoming') upcomingVisible++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      liveSection.style.display = liveVisible > 0 ? 'block' : 'none';
+      upcomingSection.style.display = upcomingVisible > 0 ? 'block' : 'none';
+      emptyState.style.display = (liveVisible + upcomingVisible === 0) ? 'block' : 'none';
+    }
+
+    searchInput.addEventListener('input', filterArticles);
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.getAttribute('data-filter');
+        filterArticles();
+      });
+    });
+  </script>
+</body>
+</html>
