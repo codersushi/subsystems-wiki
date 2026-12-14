@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Subsystems Wiki | VEX IQ Engineering Guide</title>
   <meta name="description" content="Student-built VEX IQ engineering documentation covering drivetrains, intakes, lifts, pneumatics, and competition mechanisms." />
-  <link rel="icon" type="image/svg+xml" href="/drivetrains/assets/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/drivetrains/assets/logo.svg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,7 +18,9 @@
       --bg: #13151a;
       --bg-elevated: #1a1d24;
       --bg-card: #1f232c;
+      --bg-card-hover: #272c37;
       --border: #2c313d;
+      --border-hover: #424a5c;
       --text: #eceff4;
       --text-muted: #98a2b3;
       --header-bg: #3f51b5;
@@ -30,7 +32,9 @@
       --bg: #f6f7fb;
       --bg-elevated: #ffffff;
       --bg-card: #ffffff;
+      --bg-card-hover: #f0f3fa;
       --border: #dfe3ec;
+      --border-hover: #bfc7d8;
       --text: #181b22;
       --text-muted: #576071;
       --header-bg: #4051b5;
@@ -70,7 +74,7 @@
       max-width: 1080px;
       margin: 0 auto;
       padding: 0 1.25rem;
-      height: 56px;
+      height: 58px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -78,48 +82,65 @@
     }
 
     .md-brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.65rem;
       text-decoration: none;
       color: var(--header-text);
       font-weight: 700;
       font-size: 1rem;
       letter-spacing: -0.01em;
       flex-shrink: 0;
+      line-height: 1;
     }
 
     .md-brand img {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       object-fit: contain;
+      display: block;
     }
 
     .md-nav-wrap {
       display: flex;
       align-items: center;
-      gap: 1.25rem;
-      overflow-x: auto;
+      gap: 1.35rem;
+      height: 100%;
+    }
+
+    .md-nav-wrap nav {
+      display: flex;
+      align-items: center;
+      height: 100%;
     }
 
     .md-tabs__list {
       list-style: none;
       display: flex;
       align-items: center;
-      gap: 1.25rem;
+      gap: 1.35rem;
+      height: 100%;
+    }
+
+    .md-tabs__list li {
+      display: flex;
+      align-items: center;
+      height: 100%;
     }
 
     .md-tabs__link {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      height: 56px;
-      color: rgba(255, 255, 255, 0.8);
+      justify-content: center;
+      height: 100%;
+      color: rgba(255, 255, 255, 0.82);
       text-decoration: none;
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       font-weight: 500;
-      border-bottom: 2px solid transparent;
+      line-height: 1;
       white-space: nowrap;
-      transition: color 0.15s ease, border-color 0.15s ease;
+      transition: color 0.15s ease;
     }
 
     .md-tabs__link:hover {
@@ -129,16 +150,25 @@
     .md-tabs__link.active {
       color: #ffffff;
       font-weight: 600;
-      border-bottom-color: #ffffff;
+    }
+
+    .md-tabs__link.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2.5px;
+      background-color: #ffffff;
     }
 
     .theme-toggle {
       background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #ffffff;
       border-radius: 7px;
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -148,7 +178,7 @@
     }
 
     .theme-toggle:hover {
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.24);
     }
 
     .theme-toggle svg {
@@ -224,7 +254,8 @@
       font-weight: 600;
       font-size: 0.9rem;
       text-decoration: none;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, filter 0.16s ease;
     }
 
     .btn svg {
@@ -239,7 +270,7 @@
     }
 
     .btn-primary:hover {
-      background: #4058e6;
+      background: #6179ff;
     }
 
     .btn-secondary {
@@ -249,7 +280,8 @@
     }
 
     .btn-secondary:hover {
-      border-color: var(--accent);
+      background: var(--bg-card-hover);
+      border-color: var(--border-hover);
     }
 
     /* Sections */
@@ -309,17 +341,14 @@
     }
 
     .stat-label {
-      font-size: 0.73rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.74rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.035em;
+      line-height: 1.25;
       color: var(--text-muted);
       margin-bottom: 0.45rem;
-    }
-
-    .stat-label--nowrap {
-      white-space: nowrap;
-      font-size: 0.69rem;
     }
 
     .stat-value {
@@ -367,6 +396,7 @@
     .numbered-list a {
       color: #7c90ff;
       text-decoration: none;
+      transition: color 0.15s ease;
     }
 
     [data-theme="light"] .numbered-list a {
@@ -374,6 +404,7 @@
     }
 
     .numbered-list a:hover {
+      color: #9aaaff;
       text-decoration: underline;
     }
 
@@ -399,7 +430,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -416,21 +447,30 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.45rem;
     }
 
     .gh-metric {
       display: inline-flex;
-      align-items: baseline;
-      gap: 0.4rem;
+      align-items: center;
+      gap: 0.38rem;
       font-size: 0.86rem;
       color: var(--text-muted);
     }
 
+    .gh-metric svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+
     .gh-metric strong {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--text);
+      margin-left: 0.12rem;
     }
 
     /* Hosting Strip */
@@ -467,6 +507,10 @@
       color: #3f51b5;
     }
 
+    .stats-note a:hover {
+      text-decoration: underline;
+    }
+
     /* Article Status Grid (2 Cards) */
     .status-grid {
       display: grid;
@@ -491,11 +535,25 @@
       gap: 0.45rem;
       text-decoration: none;
       color: inherit;
-      transition: border-color 0.15s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    /* Clickable card hover brightening */
+    a.status-card {
+      cursor: pointer;
     }
 
     a.status-card:hover {
-      border-color: var(--accent);
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-hover);
+    }
+
+    /* Locked / Grayed-Out Card */
+    .status-card--locked {
+      opacity: 0.54;
+      filter: grayscale(0.45);
+      cursor: not-allowed;
+      user-select: none;
     }
 
     .status-card__top {
@@ -514,6 +572,20 @@
     .status-card__desc {
       font-size: 0.84rem;
       color: var(--text-muted);
+    }
+
+    .status-badges-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-left: auto;
+    }
+
+    .lock-icon {
+      width: 15px;
+      height: 15px;
+      fill: var(--text-muted);
+      flex-shrink: 0;
     }
 
     /* Blinking Status Dots & Badges */
@@ -538,11 +610,6 @@
       display: inline-flex;
       align-items: center;
       gap: 0.42rem;
-    }
-
-    .status-card .badge {
-      margin-left: auto;
-      margin-right: 0;
     }
 
     .status-dot {
@@ -590,6 +657,14 @@
       display: flex;
       flex-direction: column;
       gap: 0.3rem;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: background-color 0.16s ease;
+    }
+
+    .release-item:hover {
+      background-color: var(--bg-card-hover);
     }
 
     .release-item:last-child {
@@ -614,14 +689,13 @@
       font-weight: 700;
       font-size: 0.95rem;
       color: #7c90ff;
-      text-decoration: none;
     }
 
     [data-theme="light"] .release-name {
       color: #3f51b5;
     }
 
-    .release-name:hover {
+    .release-item:hover .release-name {
       text-decoration: underline;
     }
 
@@ -637,7 +711,7 @@
       color: var(--text-muted);
     }
 
-    /* Contribute Card with Far-Right GitHub Logo */
+    /* Contribute Card with Larger White GitHub Logo */
     .contribute-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -677,19 +751,24 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-muted);
-      opacity: 0.35;
-      transition: opacity 0.2s ease, color 0.2s ease;
+      margin-right: 0.85rem;
+      color: #ffffff;
+      opacity: 0.95;
+      transition: transform 0.16s ease, opacity 0.16s ease;
     }
 
-    .contribute-card:hover .contribute-gh-mark {
-      opacity: 0.75;
-      color: var(--text);
+    [data-theme="light"] .contribute-gh-mark {
+      color: #181b22;
+    }
+
+    .contribute-gh-mark:hover {
+      opacity: 1;
+      transform: scale(1.04);
     }
 
     .contribute-gh-mark svg {
-      width: 72px;
-      height: 72px;
+      width: 88px;
+      height: 88px;
       fill: currentColor;
     }
 
@@ -711,6 +790,12 @@
       border: 1px solid var(--border);
       border-radius: 9px;
       padding: 0.85rem 1.1rem;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    details.faq-item:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-hover);
     }
 
     details.faq-item summary {
@@ -761,7 +846,7 @@
   <header class="md-header">
     <div class="md-header__inner">
       <a href="/" class="md-brand">
-        <img src="/drivetrains/assets/favicon.svg" onerror="this.onerror=null;this.src='assets/favicon.svg';" alt="Subsystems Wiki Logo" />
+        <img src="/drivetrains/assets/logo.svg" onerror="this.onerror=null;this.src='assets/logo.svg';" alt="Subsystems Wiki Logo" />
         <span>Subsystems Wiki</span>
       </a>
 
@@ -789,7 +874,7 @@
     <!-- Hero Section -->
     <section class="hero">
       <div class="hero-logo-wrap">
-        <img src="/drivetrains/assets/favicon.svg" onerror="this.onerror=null;this.src='assets/favicon.svg';" alt="Subsystems Wiki Logo" class="hero-logo" />
+        <img src="/drivetrains/assets/logo.svg" onerror="this.onerror=null;this.src='assets/logo.svg';" alt="Subsystems Wiki Logo" class="hero-logo" />
       </div>
       <h1>Subsystems Wiki</h1>
       <p>
@@ -840,7 +925,7 @@
         </div>
 
         <div class="stat-card">
-          <div class="stat-label stat-label--nowrap">Current Subsystem Coverage</div>
+          <div class="stat-label">Published Guides</div>
           <div class="stat-center-body">
             <div class="stat-value stat-value--giant">1</div>
           </div>
@@ -859,7 +944,7 @@
         </div>
       </div>
 
-      <!-- GitHub Repo Stats Box (Auto-Updating) -->
+      <!-- GitHub Repo Stats Box (Auto-Updating with Icons Left of Labels) -->
       <div class="gh-stats-box" aria-label="GitHub Repository Statistics">
         <div class="gh-stats-title">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -870,25 +955,40 @@
 
         <div class="gh-stats-metrics">
           <div class="gh-metric">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/>
+            </svg>
             <span>Stars</span>
             <strong id="ghStars">--</strong>
           </div>
+
           <div class="gh-metric">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 2c1.981 0 3.671.992 4.933 2.078 1.27 1.091 2.187 2.345 2.637 3.023a1.62 1.62 0 0 1 0 1.798c-.45.678-1.367 1.932-2.637 3.023C11.67 13.008 9.981 14 8 14c-1.981 0-3.671-.992-4.933-2.078C1.797 10.83.88 9.576.43 8.898a1.62 1.62 0 0 1 0-1.798c.45-.677 1.367-1.931 2.637-3.022C4.33 2.992 6.019 2 8 2ZM1.679 7.932a.12.12 0 0 0 0 .136c.411.622 1.241 1.75 2.366 2.717C5.176 11.758 6.527 12.5 8 12.5c1.473 0 2.825-.742 3.955-1.715 1.124-.967 1.954-2.096 2.366-2.717a.12.12 0 0 0 0-.136c-.412-.621-1.242-1.75-2.366-2.717C10.824 4.242 9.473 3.5 8 3.5c-1.473 0-2.825.742-3.955 1.715-1.124.967-1.954 2.096-2.366 2.717ZM8 10a2 2 0 1 1-.001-3.999A2 2 0 0 1 8 10Z"/>
+            </svg>
             <span>Watchers</span>
             <strong id="ghWatchers">--</strong>
           </div>
+
           <div class="gh-metric">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1A2.5 2.5 0 0 1 13.5 5v5.628a2.251 2.251 0 1 1-1.5 0V5a1 1 0 0 0-1-1h-1v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0 9.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm8.25.75a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Z"/>
+            </svg>
             <span>Pull Requests</span>
             <strong id="ghPRs">--</strong>
           </div>
+
           <div class="gh-metric">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"/>
+            </svg>
             <span>Top Language</span>
             <strong id="ghLang">--</strong>
           </div>
         </div>
       </div>
 
-      <!-- Hosting Box (Before Articles Note) -->
+      <!-- Hosting Box -->
       <div class="hosting-box">
         <strong>Hosting:</strong>
         <span>Documentation built with MkDocs Material and hosted on Cloudflare Pages</span>
@@ -914,15 +1014,20 @@
             <span class="status-card__title">Drivetrains</span>
             <span class="badge badge-beta"><span class="status-dot"></span>BETA</span>
           </div>
-          <p class="status-card__desc">Tank, H-Drive, X-Drive, wheel choices, and gear ratio trade-offs.</p>
+          <p class="status-card__desc">Chassis Structure, Gear Ratios, &amp; Other Drivetrain Tricks</p>
         </a>
 
-        <div class="status-card">
+        <div class="status-card status-card--locked" aria-disabled="true" title="Locked — currently in development">
           <div class="status-card__top">
             <span class="status-card__title">Intakes</span>
-            <span class="badge badge-idle"><span class="status-dot"></span>IDLE</span>
+            <div class="status-badges-right">
+              <svg class="lock-icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z"/>
+              </svg>
+              <span class="badge badge-idle"><span class="status-dot"></span>IDLE</span>
+            </div>
           </div>
-          <p class="status-card__desc">Rubber band rollers, flap geometry, and compression tuning.</p>
+          <p class="status-card__desc">&lt;test&gt;</p>
         </div>
       </div>
     </section>
@@ -940,15 +1045,15 @@
       </div>
 
       <div class="releases-list" id="releasesList">
-        <div class="release-item">
+        <a href="https://github.com/codersushi/subsystems-wiki/releases" target="_blank" rel="noopener noreferrer" class="release-item">
           <div class="release-item__top">
             <div class="release-title-group">
-              <a href="https://github.com/codersushi/subsystems-wiki/releases" target="_blank" rel="noopener noreferrer" class="release-name">Loading GitHub releases...</a>
+              <span class="release-name">Loading GitHub releases...</span>
               <span class="badge badge-beta">BETA</span>
             </div>
           </div>
           <p class="release-blurb">Fetching latest release tags and summaries from GitHub.</p>
-        </div>
+        </a>
       </div>
     </section>
 
@@ -1023,7 +1128,7 @@
   </main>
 
   <footer>
-    Copyright 2026 @ Subsystems Wiki
+    Copyright 2026 @ Subsystems Wiki &middot; est. 2026
   </footer>
 
   <script>
@@ -1089,7 +1194,7 @@
           const repo = await repoRes.json();
           starsEl.textContent = (repo.stargazers_count ?? 0).toLocaleString();
           watchersEl.textContent = (repo.subscribers_count ?? repo.watchers_count ?? 0).toLocaleString();
-          langEl.textContent = repo.language || 'HTML / Python';
+          langEl.textContent = repo.language || 'HTML';
         }
 
         if (prRes.ok) {
@@ -1104,27 +1209,22 @@
       }
     })();
 
-    // Clean Markdown/HTML images, horizontal rules (---), and return a real 1-line blurb
-    function extractReleaseBlurb(body, fallbackTitle) {
-      if (!body) return `Published ${fallbackTitle} updates for Subsystems Wiki.`;
-      const cleaned = body
-        .replace(/!\[[^\]]*\]\([^)]*\)/g, '')     // Strip Markdown images ![alt](url)
-        .replace(/<img[^>]*>/gi, '')              // Strip HTML <img> tags
-        .replace(/<[^>]+>/g, ' ')                 // Strip remaining HTML tags
-        .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1') // Convert Markdown links to plain text
-        .replace(/[*`>_]/g, '')                   // Strip formatting symbols
-        .trim();
+    // Grab the "This is a Pre-Release (v...)" line from each release body
+    function extractReleaseBlurb(body, tagName) {
+      const fallback = `This is a Pre-Release (${tagName})`;
+      if (!body) return fallback;
 
-      const line = cleaned
+      const lines = body
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+        .replace(/<img[^>]*>/gi, '')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
         .split('\n')
-        .map(l => l.replace(/^#+\s*/, '').trim())
-        .find(l =>
-          l.length > 3 &&
-          !/^[-=_*]{3,}$/.test(l) &&              // Skip "---", "***", "===" divider lines
-          !/^https?:\/\//i.test(l)
-        );
+        .map(l => l.replace(/^[#>*\-\s]+/, '').trim())
+        .filter(Boolean);
 
-      return line || `Published ${fallbackTitle} updates and documentation sync.`;
+      const preReleaseLine = lines.find(l => /this is a pre-release/i.test(l));
+      return preReleaseLine || fallback;
     }
 
     // Auto-fetch actual GitHub Releases from codersushi/subsystems-wiki (up to 4)
@@ -1137,16 +1237,16 @@
 
         if (!Array.isArray(releases) || releases.length === 0) {
           listEl.innerHTML = `
-            <div class="release-item">
+            <a href="https://github.com/codersushi/subsystems-wiki/releases" target="_blank" rel="noopener noreferrer" class="release-item">
               <div class="release-item__top">
                 <div class="release-title-group">
-                  <a href="https://github.com/codersushi/subsystems-wiki/releases" target="_blank" rel="noopener noreferrer" class="release-name">v0.4.0-beta.1 | Synced</a>
+                  <span class="release-name">v0.4.0-beta.1 | Synced</span>
                   <span class="badge badge-beta">BETA</span>
                 </div>
                 <span class="release-date">Latest</span>
               </div>
-              <p class="release-blurb">Synced private documentation repository updates and Drivetrains beta pages.</p>
-            </div>
+              <p class="release-blurb">This is a Pre-Release (v0.4.0-beta.1)</p>
+            </a>
           `;
           return;
         }
@@ -1156,32 +1256,32 @@
           const date = rel.published_at
             ? new Date(rel.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
             : '';
-          const blurb = extractReleaseBlurb(rel.body, title);
+          const blurb = extractReleaseBlurb(rel.body, rel.tag_name);
 
           return `
-            <div class="release-item">
+            <a href="${rel.html_url}" target="_blank" rel="noopener noreferrer" class="release-item">
               <div class="release-item__top">
                 <div class="release-title-group">
-                  <a href="${rel.html_url}" target="_blank" rel="noopener noreferrer" class="release-name">${title}</a>
+                  <span class="release-name">${title}</span>
                   <span class="badge badge-beta">BETA</span>
                 </div>
                 <span class="release-date">${date}</span>
               </div>
               <p class="release-blurb">${blurb}</p>
-            </div>
+            </a>
           `;
         }).join('');
       } catch (err) {
         listEl.innerHTML = `
-          <div class="release-item">
+          <a href="https://github.com/codersushi/subsystems-wiki/releases" target="_blank" rel="noopener noreferrer" class="release-item">
             <div class="release-item__top">
               <div class="release-title-group">
-                <a href="https://github.com/codersushi/subsystems-wiki/releases" target="_blank" rel="noopener noreferrer" class="release-name">View Releases on GitHub</a>
+                <span class="release-name">View Releases on GitHub</span>
                 <span class="badge badge-beta">BETA</span>
               </div>
             </div>
-            <p class="release-blurb">Browse all tagged beta versions and synced documentation updates directly on GitHub.</p>
-          </div>
+            <p class="release-blurb">This is a Pre-Release (v0.4.0-beta.1)</p>
+          </a>
         `;
       }
     })();
