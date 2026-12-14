@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Subsystems Wiki | VEX IQ Engineering Guide</title>
   <meta name="description" content="Student-built VEX IQ engineering documentation covering drivetrains, intakes, lifts, pneumatics, and competition mechanisms." />
-  <link rel="icon" type="image/svg+xml" href="/drivetrains/assets/logo.svg" />
+  <link rel="icon" type="image/svg+xml" href="/drivetrains/assets/favicon.svg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -412,49 +412,53 @@
       color: var(--text);
     }
 
-    /* GitHub Stats Box */
+    /* GitHub Stats Box (Uniform Typography) */
     .gh-stats-box {
       margin-top: 0.85rem;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.95rem 1.15rem;
+      padding: 0.9rem 1.15rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.85rem;
+      line-height: 1.25;
     }
 
     .gh-stats-title {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--text);
     }
 
     .gh-stats-title svg {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       fill: var(--text);
+      flex-shrink: 0;
     }
 
     .gh-stats-metrics {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 1.45rem;
+      gap: 1.35rem;
     }
 
     .gh-metric {
       display: inline-flex;
       align-items: center;
       gap: 0.38rem;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
+      font-weight: 500;
       color: var(--text-muted);
     }
 
@@ -467,10 +471,11 @@
     }
 
     .gh-metric strong {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.94rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
       color: var(--text);
-      margin-left: 0.12rem;
+      margin-left: 0.1rem;
     }
 
     /* Hosting Strip */
@@ -538,7 +543,6 @@
       transition: background-color 0.16s ease, border-color 0.16s ease;
     }
 
-    /* Clickable card hover brightening */
     a.status-card {
       cursor: pointer;
     }
@@ -656,7 +660,7 @@
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 0.3rem;
+      gap: 0.34rem;
       text-decoration: none;
       color: inherit;
       cursor: pointer;
@@ -709,6 +713,22 @@
     .release-blurb {
       font-size: 0.85rem;
       color: var(--text-muted);
+    }
+
+    .release-blurb strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .release-blurb code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.79rem;
+      font-weight: 600;
+      background: rgba(124, 144, 255, 0.14);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.42rem;
+      border-radius: 5px;
     }
 
     /* Contribute Card with Larger White GitHub Logo */
@@ -874,7 +894,7 @@
     <!-- Hero Section -->
     <section class="hero">
       <div class="hero-logo-wrap">
-        <img src="/drivetrains/assets/logo.svg" onerror="this.onerror=null;this.src='assets/logo.svg';" alt="Subsystems Wiki Logo" class="hero-logo" />
+        <img src="/drivetrains/assets/favicon.svg" onerror="this.onerror=null;this.src='assets/favicon.svg';" alt="Subsystems Wiki Logo" class="hero-logo" />
       </div>
       <h1>Subsystems Wiki</h1>
       <p>
@@ -944,7 +964,7 @@
         </div>
       </div>
 
-      <!-- GitHub Repo Stats Box (Auto-Updating with Icons Left of Labels) -->
+      <!-- GitHub Repo Stats Box (Uniform Text Sizing & Icons) -->
       <div class="gh-stats-box" aria-label="GitHub Repository Statistics">
         <div class="gh-stats-title">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1209,10 +1229,22 @@
       }
     })();
 
-    // Grab the "This is a Pre-Release (v...)" line from each release body
+    // Render inline Markdown (**bold** and `code`) safely as HTML
+    function renderInlineMarkdown(text) {
+      const escaped = text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      return escaped
+        .replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>');
+    }
+
+    // Grab the full "This is a Pre-Release (v...)" line preserving leading ** bolding
     function extractReleaseBlurb(body, tagName) {
-      const fallback = `This is a Pre-Release (${tagName})`;
-      if (!body) return fallback;
+      const fallback = `**This is a Pre-Release (\`${tagName}\`)**`;
+      if (!body) return renderInlineMarkdown(fallback);
 
       const lines = body
         .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
@@ -1220,11 +1252,18 @@
         .replace(/<[^>]+>/g, ' ')
         .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
         .split('\n')
-        .map(l => l.replace(/^[#>*\-\s]+/, '').trim())
+        .map(l => l.replace(/^[#>\-\s]+/, '').trim())
         .filter(Boolean);
 
       const preReleaseLine = lines.find(l => /this is a pre-release/i.test(l));
-      return preReleaseLine || fallback;
+      if (!preReleaseLine) return renderInlineMarkdown(fallback);
+
+      // Ensure full-line bolding if trailing ** is present without leading **
+      let normalized = preReleaseLine;
+      if (normalized.endsWith('**') && !normalized.startsWith('**')) {
+        normalized = '**' + normalized;
+      }
+      return renderInlineMarkdown(normalized);
     }
 
     // Auto-fetch actual GitHub Releases from codersushi/subsystems-wiki (up to 4)
@@ -1245,7 +1284,7 @@
                 </div>
                 <span class="release-date">Latest</span>
               </div>
-              <p class="release-blurb">This is a Pre-Release (v0.4.0-beta.1)</p>
+              <p class="release-blurb">${renderInlineMarkdown('**This is a Pre-Release (`v0.4.0-beta.1`)**')}</p>
             </a>
           `;
           return;
@@ -1256,7 +1295,7 @@
           const date = rel.published_at
             ? new Date(rel.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
             : '';
-          const blurb = extractReleaseBlurb(rel.body, rel.tag_name);
+          const blurbHtml = extractReleaseBlurb(rel.body, rel.tag_name);
 
           return `
             <a href="${rel.html_url}" target="_blank" rel="noopener noreferrer" class="release-item">
@@ -1267,7 +1306,7 @@
                 </div>
                 <span class="release-date">${date}</span>
               </div>
-              <p class="release-blurb">${blurb}</p>
+              <p class="release-blurb">${blurbHtml}</p>
             </a>
           `;
         }).join('');
@@ -1280,7 +1319,7 @@
                 <span class="badge badge-beta">BETA</span>
               </div>
             </div>
-            <p class="release-blurb">This is a Pre-Release (v0.4.0-beta.1)</p>
+            <p class="release-blurb">${renderInlineMarkdown('**This is a Pre-Release (`v0.4.0-beta.1`)**')}</p>
           </a>
         `;
       }
