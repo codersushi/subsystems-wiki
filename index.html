@@ -360,13 +360,16 @@
 
     /* Sparkline Graph */
     .sparkline-wrap {
-      margin-top: 0.55rem;
+      margin-top: auto;
+      padding-top: 0.65rem;
+      width: 100%;
     }
 
     .sparkline-svg {
       width: 100%;
-      height: 36px;
+      height: 42px;
       display: block;
+      overflow: visible;
     }
 
     /* Left-Aligned Heading + Big Centered Number */
@@ -389,7 +392,7 @@
       flex-direction: column;
       gap: 0.3rem;
       margin-top: 0.1rem;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 600;
     }
 
@@ -412,7 +415,7 @@
       color: var(--text);
     }
 
-    /* GitHub Stats Box (Uniform Typography) */
+    /* GitHub Stats Box (Normalized Text Sizing) */
     .gh-stats-box {
       margin-top: 0.85rem;
       background: var(--bg-card);
@@ -433,7 +436,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       letter-spacing: 0.01em;
       color: var(--text);
@@ -457,7 +460,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.38rem;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 500;
       color: var(--text-muted);
     }
@@ -472,7 +475,7 @@
 
     .gh-metric strong {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--text);
       margin-left: 0.1rem;
@@ -711,8 +714,9 @@
     }
 
     .release-blurb {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
+      line-height: 1.45;
     }
 
     .release-blurb strong {
@@ -722,7 +726,7 @@
 
     .release-blurb code {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.79rem;
+      font-size: 0.8rem;
       font-weight: 600;
       background: rgba(124, 144, 255, 0.14);
       color: var(--text);
@@ -919,15 +923,15 @@
             <div class="stat-value" id="viewCounter">1,240+</div>
           </div>
           <div class="sparkline-wrap">
-            <svg class="sparkline-svg" viewBox="0 0 220 36" preserveAspectRatio="none" aria-hidden="true">
+            <svg class="sparkline-svg" viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stop-color="#526cfe" stop-opacity="0.35" />
                   <stop offset="100%" stop-color="#526cfe" stop-opacity="0.0" />
                 </linearGradient>
               </defs>
-              <path d="M0,30 L36,25 L72,27 L108,19 L144,15 L180,9 L220,3 L220,36 L0,36 Z" fill="url(#sparkFill)" />
-              <polyline fill="none" stroke="#526cfe" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="0,30 36,25 72,27 108,19 144,15 180,9 220,3" />
+              <path d="M0,34 L36,28 L72,30 L108,21 L144,17 L180,10 L220,4 L220,40 L0,40 Z" fill="url(#sparkFill)" />
+              <polyline fill="none" stroke="#526cfe" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="0,34 36,28 72,30 108,21 144,17 180,10 220,4" />
             </svg>
           </div>
         </div>
@@ -1162,33 +1166,7 @@
 
     function applyTheme(theme) {
       htmlEl.setAttribute('data-theme', theme);
-      themeIcon.innerHTML = `<path d="${theme === 'dark' ? sunPath : moonPath}"/>`;
-      localStorage.setItem('subwiki-theme', theme);
-    }
-
-    const savedTheme = localStorage.getItem('subwiki-theme') || 'dark';
-    applyTheme(savedTheme);
-
-    toggleBtn.addEventListener('click', () => {
-      const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
-    });
-
-    // Fetch real Cloudflare page views and top region from /api/stats
-    (async function updateViews() {
-      const counterEl = document.getElementById('viewCounter');
-      const regionsListEl = document.getElementById('topRegionsList');
-      try {
-        const res = await fetch('/api/stats');
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.views) {
-            counterEl.textContent = data.views;
-          }
-          if (data && data.topCountry && regionsListEl) {
-            const firstItem = regionsListEl.querySelector('span');
-            if (firstItem) {
-              firstItem.textContent = `1. ${data.topCountry}`;
+      themeIcon.innerHTML = `<path d="${theme === 'dark' ? sunPath : moonPath}"/>`; localStorage.setItem('subwiki-theme', theme); }  const savedTheme = localStorage.getItem('subwiki-theme') \vert{}\vert{} 'dark'; applyTheme(savedTheme);  toggleBtn.addEventListener('click', () => { const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; applyTheme(next); });  // Fetch real Cloudflare page views and top regions from /api/stats (async function updateViews() { const counterEl = document.getElementById('viewCounter'); const regionsListEl = document.getElementById('topRegionsList'); try { const res = await fetch('/api/stats'); if (res.ok) { const data = await res.json(); if (data && data.views) { counterEl.textContent = data.views; } if (data && Array.isArray(data.topCountries) && data.topCountries.length > 0 && regionsListEl) { const spans = regionsListEl.querySelectorAll('span'); data.topCountries.slice(0, 4).forEach((country, idx) => { if (spans[idx]) { spans[idx].textContent = `${idx + 1}. ${country}`; } }); } else if (data && data.topCountry && regionsListEl) { const firstItem = regionsListEl.querySelector('span'); if (firstItem) { firstItem.textContent = `1. ${data.topCountry}`;
             }
           }
         }
@@ -1241,7 +1219,7 @@
         .replace(/`([^`]+)`/g, '<code>$1</code>');
     }
 
-    // Grab the full "This is a Pre-Release (v...)" line preserving leading ** bolding
+    // Grab the full "This is a Pre-Release (v...)" line preserving full bolding + code pill
     function extractReleaseBlurb(body, tagName) {
       const fallback = `**This is a Pre-Release (\`${tagName}\`)**`;
       if (!body) return renderInlineMarkdown(fallback);
@@ -1258,11 +1236,9 @@
       const preReleaseLine = lines.find(l => /this is a pre-release/i.test(l));
       if (!preReleaseLine) return renderInlineMarkdown(fallback);
 
-      // Ensure full-line bolding if trailing ** is present without leading **
-      let normalized = preReleaseLine;
-      if (normalized.endsWith('**') && !normalized.startsWith('**')) {
-        normalized = '**' + normalized;
-      }
+      // Ensure the entire line is wrapped in **...** if partially marked
+      let normalized = preReleaseLine.replace(/^\*+|\*+$/g, '').trim();
+      normalized = `**${normalized}**`;
       return renderInlineMarkdown(normalized);
     }
 
@@ -1325,5 +1301,8 @@
       }
     })();
   </script>
+
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_ACTUAL_TOKEN_HERE"}'></script>
 </body>
 </html>
