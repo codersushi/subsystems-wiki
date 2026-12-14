@@ -305,7 +305,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 152px;
+      min-height: 148px;
     }
 
     .stat-label {
@@ -329,20 +329,14 @@
       line-height: 1.15;
     }
 
-    .stat-sub {
-      font-size: 0.81rem;
-      color: var(--text-muted);
-      margin-top: 0.35rem;
-    }
-
     /* Sparkline Graph */
     .sparkline-wrap {
-      margin-top: 0.45rem;
+      margin-top: 0.55rem;
     }
 
     .sparkline-svg {
       width: 100%;
-      height: 30px;
+      height: 36px;
       display: block;
     }
 
@@ -387,20 +381,56 @@
       color: var(--text);
     }
 
-    .stats-note {
-      margin-top: 0.7rem;
-      font-size: 0.88rem;
+    /* GitHub Stats Box */
+    .gh-stats-box {
+      margin-top: 0.85rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .gh-stats-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       color: var(--text-muted);
     }
 
-    .stats-note a {
-      color: #7c90ff;
-      font-weight: 600;
-      text-decoration: none;
+    .gh-stats-title svg {
+      width: 17px;
+      height: 17px;
+      fill: var(--text);
     }
 
-    [data-theme="light"] .stats-note a {
-      color: #3f51b5;
+    .gh-stats-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .gh-metric {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.4rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .gh-metric strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      color: var(--text);
     }
 
     /* Hosting Strip */
@@ -421,6 +451,22 @@
       color: var(--text-muted);
     }
 
+    .stats-note {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .stats-note a {
+      color: #7c90ff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    [data-theme="light"] .stats-note a {
+      color: #3f51b5;
+    }
+
     /* Article Status Grid (2 Cards) */
     .status-grid {
       display: grid;
@@ -438,7 +484,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1rem 1.15rem;
+      padding: 1rem 1.05rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -457,6 +503,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
+      width: 100%;
     }
 
     .status-card__title {
@@ -494,7 +541,8 @@
     }
 
     .status-card .badge {
-      margin-right: 0.45rem;
+      margin-left: auto;
+      margin-right: 0;
     }
 
     .status-dot {
@@ -589,21 +637,23 @@
       color: var(--text-muted);
     }
 
-    /* Contribute Card */
+    /* Contribute Card with Far-Right GitHub Logo */
     .contribute-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 1.35rem 1.45rem;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1.15rem;
+      gap: 1.5rem;
     }
 
-    .contribute-text {
-      max-width: 580px;
+    .contribute-main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      max-width: 640px;
     }
 
     .contribute-text h2 {
@@ -620,6 +670,33 @@
       display: flex;
       gap: 0.65rem;
       flex-wrap: wrap;
+    }
+
+    .contribute-gh-mark {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      opacity: 0.35;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .contribute-card:hover .contribute-gh-mark {
+      opacity: 0.75;
+      color: var(--text);
+    }
+
+    .contribute-gh-mark svg {
+      width: 72px;
+      height: 72px;
+      fill: currentColor;
+    }
+
+    @media (max-width: 600px) {
+      .contribute-gh-mark {
+        display: none;
+      }
     }
 
     /* FAQ Accordion */
@@ -726,7 +803,7 @@
       <div class="section-header">
         <div>
           <h2 id="stats-heading">Wiki Stats &amp; Popular Guides</h2>
-          <p>Site traffic, live subsystems, and hosting details.</p>
+          <p>Site traffic, live subsystems, and repository metrics.</p>
         </div>
       </div>
 
@@ -737,17 +814,16 @@
             <div class="stat-value" id="viewCounter">1,240+</div>
           </div>
           <div class="sparkline-wrap">
-            <svg class="sparkline-svg" viewBox="0 0 220 34" preserveAspectRatio="none" aria-hidden="true">
+            <svg class="sparkline-svg" viewBox="0 0 220 36" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stop-color="#526cfe" stop-opacity="0.35" />
                   <stop offset="100%" stop-color="#526cfe" stop-opacity="0.0" />
                 </linearGradient>
               </defs>
-              <path d="M0,28 L36,24 L72,26 L108,18 L144,14 L180,8 L220,3 L220,34 L0,34 Z" fill="url(#sparkFill)" />
-              <polyline fill="none" stroke="#526cfe" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="0,28 36,24 72,26 108,18 144,14 180,8 220,3" />
+              <path d="M0,30 L36,25 L72,27 L108,19 L144,15 L180,9 L220,3 L220,36 L0,36 Z" fill="url(#sparkFill)" />
+              <polyline fill="none" stroke="#526cfe" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="0,30 36,25 72,27 108,19 144,15 180,9 220,3" />
             </svg>
-            <div class="stat-sub">Cloudflare Analytics</div>
           </div>
         </div>
 
@@ -783,14 +859,44 @@
         </div>
       </div>
 
-      <p class="stats-note">
-        Want to see every planned and published subsystem? Check the <a href="/articles.html">Articles tab</a>.
-      </p>
+      <!-- GitHub Repo Stats Box (Auto-Updating) -->
+      <div class="gh-stats-box" aria-label="GitHub Repository Statistics">
+        <div class="gh-stats-title">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33c.85 0 1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/>
+          </svg>
+          <span>GitHub Repository</span>
+        </div>
 
+        <div class="gh-stats-metrics">
+          <div class="gh-metric">
+            <span>Stars</span>
+            <strong id="ghStars">--</strong>
+          </div>
+          <div class="gh-metric">
+            <span>Watchers</span>
+            <strong id="ghWatchers">--</strong>
+          </div>
+          <div class="gh-metric">
+            <span>Pull Requests</span>
+            <strong id="ghPRs">--</strong>
+          </div>
+          <div class="gh-metric">
+            <span>Top Language</span>
+            <strong id="ghLang">--</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hosting Box (Before Articles Note) -->
       <div class="hosting-box">
         <strong>Hosting:</strong>
         <span>Documentation built with MkDocs Material and hosted on Cloudflare Pages</span>
       </div>
+
+      <p class="stats-note">
+        Want to see every planned and published subsystem? Check the <a href="/articles.html">Articles tab</a>.
+      </p>
     </section>
 
     <!-- Article Status Section -->
@@ -849,23 +955,31 @@
     <!-- How to Contribute / GitHub Promo Section -->
     <section class="section" aria-labelledby="contribute-heading">
       <div class="contribute-card">
-        <div class="contribute-text">
-          <h2 id="contribute-heading">Support Subsystems Wiki on GitHub</h2>
-          <p>
-            If our drivetrain breakdowns or ratio charts helped your team this season, leave a star on our GitHub repository, open an issue with mechanism suggestions, or submit a pull request.
-          </p>
+        <div class="contribute-main">
+          <div class="contribute-text">
+            <h2 id="contribute-heading">Support Subsystems Wiki on GitHub</h2>
+            <p>
+              If our drivetrain breakdowns or ratio charts helped your team this season, leave a star on our GitHub repository, open an issue with mechanism suggestions, or submit a pull request.
+            </p>
+          </div>
+          <div class="contribute-actions">
+            <a href="https://github.com/codersushi/subwiki-hidden" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2L9.19 8.63L2 9.24l5.46 4.73L5.82 21L12 17.27Z"/>
+              </svg>
+              <span>Star on GitHub</span>
+            </a>
+            <a href="/contributing.html" class="btn btn-secondary">
+              Contribution Guide
+            </a>
+          </div>
         </div>
-        <div class="contribute-actions">
-          <a href="https://github.com/codersushi/subwiki-hidden" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2L9.19 8.63L2 9.24l5.46 4.73L5.82 21L12 17.27Z"/>
-            </svg>
-            <span>Star on GitHub</span>
-          </a>
-          <a href="/contributing.html" class="btn btn-secondary">
-            Contribution Guide
-          </a>
-        </div>
+
+        <a href="https://github.com/codersushi/subsystems-wiki" target="_blank" rel="noopener noreferrer" class="contribute-gh-mark" aria-label="Subsystems Wiki on GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33c.85 0 1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/>
+          </svg>
+        </a>
       </div>
     </section>
 
@@ -958,26 +1072,62 @@
       }
     })();
 
-    // Clean Markdown/HTML images and return a 1-line text blurb
-    function extractReleaseBlurb(body) {
-      if (!body) return 'Beta sync and documentation updates for Subsystems Wiki.';
+    // Auto-update GitHub Repo Stats (Stars, Watchers, Pull Requests, Top Language)
+    (async function loadGitHubStats() {
+      const starsEl = document.getElementById('ghStars');
+      const watchersEl = document.getElementById('ghWatchers');
+      const prsEl = document.getElementById('ghPRs');
+      const langEl = document.getElementById('ghLang');
+
+      try {
+        const [repoRes, prRes] = await Promise.all([
+          fetch('https://api.github.com/repos/codersushi/subsystems-wiki'),
+          fetch('https://api.github.com/search/issues?q=repo:codersushi/subsystems-wiki+type:pr')
+        ]);
+
+        if (repoRes.ok) {
+          const repo = await repoRes.json();
+          starsEl.textContent = (repo.stargazers_count ?? 0).toLocaleString();
+          watchersEl.textContent = (repo.subscribers_count ?? repo.watchers_count ?? 0).toLocaleString();
+          langEl.textContent = repo.language || 'HTML / Python';
+        }
+
+        if (prRes.ok) {
+          const prData = await prRes.json();
+          prsEl.textContent = (prData.total_count ?? 0).toLocaleString();
+        }
+      } catch (e) {
+        starsEl.textContent = '0';
+        watchersEl.textContent = '1';
+        prsEl.textContent = '0';
+        langEl.textContent = 'HTML';
+      }
+    })();
+
+    // Clean Markdown/HTML images, horizontal rules (---), and return a real 1-line blurb
+    function extractReleaseBlurb(body, fallbackTitle) {
+      if (!body) return `Published ${fallbackTitle} updates for Subsystems Wiki.`;
       const cleaned = body
-        .replace(/!\[[^\]]*\]\([^)]*\)/g, '') // Strip Markdown images ![alt](url)
-        .replace(/<img[^>]*>/gi, '')          // Strip HTML <img> tags
-        .replace(/<[^>]+>/g, ' ')             // Strip remaining HTML tags
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, '')     // Strip Markdown images ![alt](url)
+        .replace(/<img[^>]*>/gi, '')              // Strip HTML <img> tags
+        .replace(/<[^>]+>/g, ' ')                 // Strip remaining HTML tags
         .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1') // Convert Markdown links to plain text
-        .replace(/[#*`>_]/g, '')              // Strip Markdown formatting symbols
+        .replace(/[*`>_]/g, '')                   // Strip formatting symbols
         .trim();
 
       const line = cleaned
         .split('\n')
-        .map(l => l.trim())
-        .find(l => l.length > 0 && !/^https?:\/\//i.test(l));
+        .map(l => l.replace(/^#+\s*/, '').trim())
+        .find(l =>
+          l.length > 3 &&
+          !/^[-=_*]{3,}$/.test(l) &&              // Skip "---", "***", "===" divider lines
+          !/^https?:\/\//i.test(l)
+        );
 
-      return line || 'Beta release synced with updated documentation and build guides.';
+      return line || `Published ${fallbackTitle} updates and documentation sync.`;
     }
 
-    // Fetch actual GitHub Releases from codersushi/subsystems-wiki (up to 4)
+    // Auto-fetch actual GitHub Releases from codersushi/subsystems-wiki (up to 4)
     (async function loadReleases() {
       const listEl = document.getElementById('releasesList');
       try {
@@ -1006,7 +1156,7 @@
           const date = rel.published_at
             ? new Date(rel.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
             : '';
-          const blurb = extractReleaseBlurb(rel.body);
+          const blurb = extractReleaseBlurb(rel.body, title);
 
           return `
             <div class="release-item">
