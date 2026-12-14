@@ -1166,12 +1166,60 @@
 
     function applyTheme(theme) {
       htmlEl.setAttribute('data-theme', theme);
-      themeIcon.innerHTML = `<path d="${theme === 'dark' ? sunPath : moonPath}"/>`; localStorage.setItem('subwiki-theme', theme); }  const savedTheme = localStorage.getItem('subwiki-theme') \vert{}\vert{} 'dark'; applyTheme(savedTheme);  toggleBtn.addEventListener('click', () => { const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; applyTheme(next); });  // Fetch real Cloudflare page views and top regions from /api/stats (async function updateViews() { const counterEl = document.getElementById('viewCounter'); const regionsListEl = document.getElementById('topRegionsList'); try { const res = await fetch('/api/stats'); if (res.ok) { const data = await res.json(); if (data && data.views) { counterEl.textContent = data.views; } if (data && Array.isArray(data.topCountries) && data.topCountries.length > 0 && regionsListEl) { const spans = regionsListEl.querySelectorAll('span'); data.topCountries.slice(0, 4).forEach((country, idx) => { if (spans[idx]) { spans[idx].textContent = `${idx + 1}. ${country}`; } }); } else if (data && data.topCountry && regionsListEl) { const firstItem = regionsListEl.querySelector('span'); if (firstItem) { firstItem.textContent = `1. ${data.topCountry}`;
+      themeIcon.innerHTML = `<path d="${theme === 'dark' ? sunPath : moonPath}"/>`;
+      localStorage.setItem('subwiki-theme', theme);
+    }
+
+    const savedTheme = localStorage.getItem('subwiki-theme') || 'dark';
+    applyTheme(savedTheme);
+
+    toggleBtn.addEventListener('click', () => {
+      const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    // Fetch real Cloudflare page views and top regions from /api/stats
+    (async function updateViews() {
+      const counterEl = document.getElementById('viewCounter');
+      const regionsListEl = document.getElementById('topRegionsList');
+      const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
+
+      function formatCountry(code) {
+        if (!code) return '';
+        try {
+          return code.length === 2 ? regionNames.of(code.toUpperCase()) : code;
+        } catch (e) {
+          return code;
+        }
+      }
+
+      try {
+        const res = await fetch('/api/stats', { cache: 'no-store' });
+        if (!res.ok) {
+          if (counterEl) counterEl.textContent = `Err ${res.status}`;
+          return;
+        }
+        const data = await res.json();
+
+        if (data && data.views && counterEl) {
+          counterEl.textContent = data.views;
+        }
+
+        if (data && Array.isArray(data.topCountries) && data.topCountries.length > 0 && regionsListEl) {
+          const spans = regionsListEl.querySelectorAll('span');
+          data.topCountries.slice(0, 4).forEach((country, idx) => {
+            if (spans[idx]) {
+              spans[idx].textContent = `${idx + 1}. ${formatCountry(country)}`;
             }
+          });
+        } else if (data && data.topCountry && regionsListEl) {
+          const firstItem = regionsListEl.querySelector('span');
+          if (firstItem) {
+            firstItem.textContent = `1. ${formatCountry(data.topCountry)}`;
           }
         }
       } catch (e) {
-        // Keeps fallback values if offline
+        if (counterEl) counterEl.textContent = 'Blocked';
       }
     })();
 
