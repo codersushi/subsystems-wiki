@@ -289,7 +289,7 @@
       margin-bottom: 0.9rem;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
       gap: 0.75rem;
     }
@@ -304,6 +304,19 @@
       color: var(--text-muted);
       font-size: 0.9rem;
       margin-top: 0.15rem;
+    }
+
+    .section-side-tag {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .section-header-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
     }
 
     /* Stats Grid (2x2 Clean Cards) */
@@ -533,7 +546,7 @@
       text-decoration: underline;
     }
 
-    /* Article Status Grid (2 Cards) */
+    /* Documentation Status Grid (2 Cards with Divider + Open Docs Pill) */
     .status-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -549,22 +562,17 @@
     .status-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.05rem;
+      border-radius: 12px;
+      padding: 1.25rem 1.3rem;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 0.45rem;
-      text-decoration: none;
+      justify-content: space-between;
+      gap: 1rem;
       color: inherit;
       transition: background-color 0.16s ease, border-color 0.16s ease;
     }
 
-    a.status-card {
-      cursor: pointer;
-    }
-
-    a.status-card:hover {
+    .status-card:not(.status-card--locked):hover {
       background-color: var(--bg-card-hover);
       border-color: var(--border-hover);
     }
@@ -583,16 +591,51 @@
       justify-content: space-between;
       gap: 0.5rem;
       width: 100%;
+      margin-bottom: 0.45rem;
     }
 
     .status-card__title {
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 1.08rem;
     }
 
     .status-card__desc {
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .status-card__footer {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .doc-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.44rem 0.9rem;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    }
+
+    a.doc-pill-btn:hover {
+      border-color: var(--accent);
+      color: #ffffff;
+      background: var(--bg-card-hover);
+    }
+
+    .doc-pill-btn--disabled {
+      pointer-events: none;
     }
 
     .status-badges-right {
@@ -923,7 +966,7 @@
       </div>
       <h1>Subsystems Wiki</h1>
       <p>
-        A student-built engineering reference that breaks down VEX IQ competition mechanisms, gear ratios, and build techniques into clear guides for any team.
+        A student-built engineering reference (est. 2026) that breaks down VEX IQ competition mechanisms, gear ratios, and build techniques into clear guides for any team.
       </p>
       <a href="/articles.html" class="btn btn-primary">Browse All Articles</a>
     </section>
@@ -935,6 +978,7 @@
           <h2 id="stats-heading">Wiki Stats &amp; Popular Guides</h2>
           <p>Site traffic, live subsystems, and repository metrics.</p>
         </div>
+        <span class="section-side-tag">Live Metrics</span>
       </div>
 
       <!-- Row 1: Visits & Top Regions | Row 2: Popular Articles & Published Guides -->
@@ -1045,35 +1089,46 @@
       </p>
     </section>
 
-    <!-- Article Status Section -->
+    <!-- Documentation Status Section -->
     <section class="section" aria-labelledby="article-status-heading">
       <div class="section-header">
         <div>
-          <h2 id="article-status-heading">Article Status</h2>
+          <h2 id="article-status-heading">Documentation Status</h2>
           <p>Current publishing progress across VEX IQ subsystem guides.</p>
         </div>
+        <span class="section-side-tag">Stable &amp; Beta Builds</span>
       </div>
 
       <div class="status-grid">
-        <a href="/drivetrains/" class="status-card">
-          <div class="status-card__top">
-            <span class="status-card__title">Drivetrains</span>
-            <span class="badge badge-beta"><span class="status-dot"></span>BETA</span>
+        <div class="status-card">
+          <div>
+            <div class="status-card__top">
+              <span class="status-card__title">Drivetrains</span>
+              <span class="badge badge-beta"><span class="status-dot"></span>BETA</span>
+            </div>
+            <p class="status-card__desc">Chassis Structure, Gear Ratios, &amp; Other Drivetrain Tricks</p>
           </div>
-          <p class="status-card__desc">Chassis Structure, Gear Ratios, &amp; Other Drivetrain Tricks</p>
-        </a>
+          <div class="status-card__footer">
+            <a href="/drivetrains/" class="doc-pill-btn">Open Docs</a>
+          </div>
+        </div>
 
         <div class="status-card status-card--locked" aria-disabled="true" title="Locked — currently in development">
-          <div class="status-card__top">
-            <span class="status-card__title">Intakes</span>
-            <div class="status-badges-right">
-              <svg class="lock-icon" viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z"/>
-              </svg>
-              <span class="badge badge-idle"><span class="status-dot"></span>IDLE</span>
+          <div>
+            <div class="status-card__top">
+              <span class="status-card__title">Intakes</span>
+              <div class="status-badges-right">
+                <svg class="lock-icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z"/>
+                </svg>
+                <span class="badge badge-idle"><span class="status-dot"></span>IDLE</span>
+              </div>
             </div>
+            <p class="status-card__desc">&lt;test&gt;</p>
           </div>
-          <p class="status-card__desc">&lt;test&gt;</p>
+          <div class="status-card__footer">
+            <span class="doc-pill-btn doc-pill-btn--disabled">Open Docs</span>
+          </div>
         </div>
       </div>
     </section>
@@ -1085,9 +1140,12 @@
           <h2 id="releases-heading">GitHub Releases</h2>
           <p>Version milestones and published updates from our repository.</p>
         </div>
-        <a href="https://github.com/codersushi/subsystems-wiki/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-          View All Releases
-        </a>
+        <div class="section-header-right">
+          <span class="section-side-tag">Synced with GitHub</span>
+          <a href="https://github.com/codersushi/subsystems-wiki/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            View All Releases
+          </a>
+        </div>
       </div>
 
       <div class="releases-list" id="releasesList">
@@ -1174,7 +1232,7 @@
   </main>
 
   <footer>
-    Copyright 2026 @ Subsystems Wiki &middot; est. 2026
+    Copyright 2026 @ Subsystems Wiki
   </footer>
 
   <script>
@@ -1402,4 +1460,3 @@
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_ACTUAL_TOKEN_HERE"}'></script>
 </body>
 </html>
-```[cite: 5, 6, 7, 8]
