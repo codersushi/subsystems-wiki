@@ -527,7 +527,7 @@
     }
 
     .stats-note {
-      margin-top: 0.75rem;
+      margin-top: 0.8rem;
       font-size: 0.88rem;
       color: var(--text-muted);
     }
@@ -676,6 +676,13 @@
       gap: 0.42rem;
     }
 
+    .badge--sm {
+      font-size: 0.6rem;
+      padding: 0.1rem 0.38rem;
+      border-radius: 4px;
+      line-height: 1.25;
+    }
+
     .status-dot {
       width: 7px;
       height: 7px;
@@ -745,7 +752,7 @@
     .release-title-group {
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
     }
 
@@ -918,6 +925,20 @@
       line-height: 1.55;
     }
 
+    details.faq-item p a {
+      color: #7c90ff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    [data-theme="light"] details.faq-item p a {
+      color: #3f51b5;
+    }
+
+    details.faq-item p a:hover {
+      text-decoration: underline;
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
@@ -1007,9 +1028,9 @@
             <div class="stat-label">Top Visitor Regions</div>
             <div class="numbered-list" id="topRegionsList">
               <span>1. United States</span>
-              <span>2. [test]</span>
-              <span>3. [test]</span>
-              <span>4. [test]</span>
+              <span>2. India</span>
+              <span>3. Japan</span>
+              <span>4. China</span>
             </div>
           </div>
         </div>
@@ -1083,10 +1104,6 @@
         <strong>Hosting:</strong>
         <span>Documentation built with MkDocs Material and hosted on Cloudflare Pages</span>
       </div>
-
-      <p class="stats-note">
-        Want to see every planned and published subsystem? Check the <a href="/articles.html">Articles tab</a>.
-      </p>
     </section>
 
     <!-- Documentation Status Section -->
@@ -1131,6 +1148,10 @@
           </div>
         </div>
       </div>
+
+      <p class="stats-note">
+        Want to see every planned and published subsystem? Check the <a href="/articles.html">Articles tab</a>.
+      </p>
     </section>
 
     <!-- GitHub Releases Section -->
@@ -1153,7 +1174,7 @@
           <div class="release-item__top">
             <div class="release-title-group">
               <span class="release-name">Loading GitHub releases...</span>
-              <span class="badge badge-beta">BETA</span>
+              <span class="badge badge-beta badge--sm">BETA</span>
             </div>
           </div>
           <p class="release-blurb">Fetching latest release tags and summaries from GitHub.</p>
@@ -1202,12 +1223,12 @@
         <details class="faq-item">
           <summary>Who is Subsystems Wiki made for?</summary>
           <p>
-            Both rookie VEX IQ teams learning how to brace a basic chassis and experienced competitors comparing gear ratios, friction trade-offs, and pneumatic setups.
+            Subsystems Wiki is for everyone! Whether you are a seasoned competitor, or just starting out, this wiki will definitely teach you a new trick or two! <a href="/articles.html">Click here</a> to check out our articles!
           </p>
         </details>
 
         <details class="faq-item">
-          <summary>Are the CAD assemblies and designs free for any team to use?</summary>
+          <summary>Are the CAD assemblies and Designs free for any team to use?</summary>
           <p>
             Yes. Every diagram and reference CAD assembly on this site is free to study, adapt, and build on your own robot. Make sure to document your own design choices and testing in your engineering notebook.
           </p>
@@ -1217,13 +1238,6 @@
           <summary>How can I suggest a new subsystem or fix an error?</summary>
           <p>
             Open an issue or pull request on our GitHub repository, or read the Contributing tab at the top of the page for formatting instructions.
-          </p>
-        </details>
-
-        <details class="faq-item">
-          <summary>Why is only Drivetrains listed right now?</summary>
-          <p>
-            We build, test, and CAD each subsystem before publishing so every guide has real build tips instead of filler. Intakes and additional mechanisms are next.
           </p>
         </details>
       </div>
@@ -1410,7 +1424,7 @@
               <div class="release-item__top">
                 <div class="release-title-group">
                   <span class="release-name">v0.4.0-beta.1 | Synced</span>
-                  <span class="badge badge-beta">BETA</span>
+                  <span class="badge badge-beta badge--sm">BETA</span>
                 </div>
                 <span class="release-date">Latest</span>
               </div>
@@ -1432,7 +1446,7 @@
               <div class="release-item__top">
                 <div class="release-title-group">
                   <span class="release-name">${title}</span>
-                  <span class="badge badge-beta">BETA</span>
+                  <span class="badge badge-beta badge--sm">BETA</span>
                 </div>
                 <span class="release-date">${date}</span>
               </div>
@@ -1446,7 +1460,7 @@
             <div class="release-item__top">
               <div class="release-title-group">
                 <span class="release-name">View Releases on GitHub</span>
-                <span class="badge badge-beta">BETA</span>
+                <span class="badge badge-beta badge--sm">BETA</span>
               </div>
             </div>
             <p class="release-blurb">${renderInlineMarkdown('**This is a Pre-Release (`v0.4.0-beta.1`)**')}</p>
