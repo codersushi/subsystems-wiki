@@ -268,14 +268,99 @@
       padding: 1.65rem 1.25rem 2.25rem;
     }
 
-    /* Official Release Countdown Banner (GitHub-Flavored Orange Callout Box at Top) */
+    /* Hero */
+    .hero {
+      text-align: center;
+      max-width: 680px;
+      margin: 0.25rem auto 1.95rem;
+    }
+
+    @keyframes spinInPlace {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .hero-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-logo {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      border: none;
+      animation: spinInPlace 22s linear infinite;
+      transform-origin: center center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.7rem;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      margin-bottom: 1.35rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.15rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, filter 0.16s ease;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #6179ff;
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-hover);
+    }
+
+    /* Official Release Countdown Banner (Below Hero, Above Tip of the Day) */
     .countdown-banner {
       background: rgba(210, 153, 34, 0.1);
       border: 1px solid rgba(210, 153, 34, 0.38);
       border-left: 4px solid #d29922;
       border-radius: 10px;
       padding: 1.05rem 1.25rem;
-      margin-bottom: 1.85rem;
+      margin-bottom: 1.15rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -409,91 +494,6 @@
       letter-spacing: 0.04em;
       color: var(--text-muted);
       margin-top: 0.15rem;
-    }
-
-    /* Hero */
-    .hero {
-      text-align: center;
-      max-width: 680px;
-      margin: 0.25rem auto 2.15rem;
-    }
-
-    @keyframes spinInPlace {
-      from {
-        transform: rotate(0deg);
-      }
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    .hero-logo-wrap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 0.9rem;
-    }
-
-    .hero-logo {
-      width: 84px;
-      height: 84px;
-      object-fit: contain;
-      border: none;
-      animation: spinInPlace 22s linear infinite;
-      transform-origin: center center;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4.5vw, 2.85rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 0.7rem;
-      line-height: 1.15;
-    }
-
-    .hero p {
-      font-size: 1.02rem;
-      color: var(--text-muted);
-      margin-bottom: 1.35rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.62rem 1.15rem;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background-color 0.16s ease, border-color 0.16s ease, filter 0.16s ease;
-    }
-
-    .btn svg {
-      width: 16px;
-      height: 16px;
-      fill: currentColor;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: #6179ff;
-    }
-
-    .btn-secondary {
-      background: var(--bg-elevated);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--border-hover);
     }
 
     /* Tip of the Day Card */
@@ -1466,30 +1466,30 @@
       }
     }
 
-    /* Circular Downward Next-Header Button */
+    /* Bright Blue Circular Downward Next-Header Button */
     .next-section-btn {
       position: fixed;
       bottom: 1.25rem;
       left: 50%;
       transform: translateX(-50%);
       z-index: 90;
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border-hover);
-      color: var(--text);
+      background-color: var(--accent);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, opacity 0.2s ease;
+      box-shadow: 0 6px 20px rgba(82, 108, 254, 0.45);
+      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, opacity 0.2s ease;
     }
 
     .next-section-btn:hover {
-      background-color: var(--bg-card-hover);
-      border-color: var(--accent);
+      background-color: #657dff;
+      box-shadow: 0 8px 24px rgba(82, 108, 254, 0.65);
       transform: translateX(-50%) translateY(2px);
     }
 
@@ -1504,11 +1504,11 @@
     }
 
     .next-section-btn svg {
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 2.2;
+      stroke-width: 2.35;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
@@ -1573,7 +1573,7 @@
   <!-- Right-Center Section Indicator Dots -->
   <nav class="section-dots-nav" id="sectionDotsNav" aria-label="Section navigation dots"></nav>
 
-  <!-- Circular Downward Next-Header Arrow -->
+  <!-- Bright Blue Circular Downward Next-Header Arrow -->
   <button type="button" class="next-section-btn" id="nextSectionBtn" aria-label="Scroll to next section" title="Jump to next section">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M12 5v14M6 13l6 6 6-6" />
@@ -1582,7 +1582,19 @@
 
   <main class="container">
 
-    <!-- Official Release Countdown Box -->
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-logo-wrap">
+        <img src="/drivetrains/assets/favicon.svg" onerror="this.onerror=null;this.src='assets/favicon.svg';" alt="Subsystems Wiki Logo" class="hero-logo" />
+      </div>
+      <h1>Subsystems Wiki</h1>
+      <p>
+        A student-built and maintained robotics documentation (est. 2026) that breaks down VEX IQ engineering principles, coding strategies, build techniques, and others into clear guides for any team.
+      </p>
+      <a href="/articles.html" class="btn btn-primary">Browse All Articles</a>
+    </section>
+
+    <!-- Official Release Countdown Box (Underneath Title, Above Tip of the Day) -->
     <section class="countdown-banner" aria-label="Official Release Countdown">
       <div class="countdown-banner__info">
         <div class="countdown-banner__top">
@@ -1620,18 +1632,6 @@
           <span class="countdown-unit__label">Secs</span>
         </div>
       </div>
-    </section>
-
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="hero-logo-wrap">
-        <img src="/drivetrains/assets/favicon.svg" onerror="this.onerror=null;this.src='assets/favicon.svg';" alt="Subsystems Wiki Logo" class="hero-logo" />
-      </div>
-      <h1>Subsystems Wiki</h1>
-      <p>
-        A student-built and maintained robotics documentation (est. 2026) that breaks down VEX IQ engineering principles, coding strategies, build techniques, and others into clear guides for any team.
-      </p>
-      <a href="/articles.html" class="btn btn-primary">Browse All Articles</a>
     </section>
 
     <!-- Tip of the Day -->
