@@ -48,6 +48,10 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
@@ -261,7 +265,7 @@
     .container {
       max-width: 1020px;
       margin: 0 auto;
-      padding: 1.65rem 1.25rem 3rem;
+      padding: 1.65rem 1.25rem 4.25rem;
     }
 
     /* Official Release Countdown Banner (GitHub-Flavored Orange Callout Box at Top) */
@@ -574,6 +578,7 @@
     /* Sections */
     .section {
       margin-bottom: 2.35rem;
+      scroll-margin-top: 78px;
     }
 
     .section-header {
@@ -855,7 +860,7 @@
       margin-left: 0;
     }
 
-    /* Info Strip Box (Hosting & Articles Note) */
+    /* Info Strip Box (Articles Note) */
     .hosting-box {
       margin-top: 0.75rem;
       background: var(--bg-elevated);
@@ -1324,7 +1329,7 @@
       }
     }
 
-    /* FAQ Accordion (Fixed Mobile + Alignment) */
+    /* FAQ Accordion */
     .faq-list {
       display: flex;
       flex-direction: column;
@@ -1398,6 +1403,112 @@
       text-decoration: underline;
     }
 
+    /* Right-Center Section Indicator Dots */
+    .section-dots-nav {
+      position: fixed;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 0.35rem;
+      background: rgba(26, 29, 36, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    [data-theme="light"] .section-dots-nav {
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .section-dot-btn {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background-color: var(--text-muted);
+      opacity: 0.48;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .section-dot-btn:hover {
+      opacity: 0.85;
+      transform: scale(1.25);
+    }
+
+    .section-dot-btn.active {
+      background-color: #ffffff;
+      opacity: 1;
+      transform: scale(1.45);
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
+    }
+
+    [data-theme="light"] .section-dot-btn.active {
+      background-color: var(--primary);
+      box-shadow: 0 0 6px rgba(64, 81, 181, 0.35);
+    }
+
+    @media (max-width: 760px) {
+      .section-dots-nav {
+        right: 0.5rem;
+        gap: 0.5rem;
+        padding: 0.4rem 0.28rem;
+      }
+    }
+
+    /* Circular Downward Next-Header Button */
+    .next-section-btn {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hover);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, opacity 0.2s ease;
+    }
+
+    .next-section-btn:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--accent);
+      transform: translateX(-50%) translateY(2px);
+    }
+
+    .next-section-btn:active {
+      transform: translateX(-50%) scale(0.94);
+    }
+
+    .next-section-btn.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(10px);
+    }
+
+    .next-section-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
@@ -1455,9 +1566,19 @@
     </nav>
   </header>
 
+  <!-- Right-Center Section Indicator Dots -->
+  <nav class="section-dots-nav" id="sectionDotsNav" aria-label="Section navigation dots"></nav>
+
+  <!-- Circular Downward Next-Header Arrow -->
+  <button type="button" class="next-section-btn" id="nextSectionBtn" aria-label="Scroll to next section" title="Jump to next section">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 5v14M6 13l6 6 6-6" />
+    </svg>
+  </button>
+
   <main class="container">
 
-    <!-- Official Release Countdown Box (Moved Above Hero) -->
+    <!-- Official Release Countdown Box -->
     <section class="countdown-banner" aria-label="Official Release Countdown">
       <div class="countdown-banner__info">
         <div class="countdown-banner__top">
@@ -1526,7 +1647,7 @@
     </section>
 
     <!-- Wiki Stats & Popular Guides Section -->
-    <section class="section" aria-labelledby="stats-heading">
+    <section class="section" data-nav-section="Wiki Stats & Popular Guides" aria-labelledby="stats-heading">
       <div class="section-header">
         <div>
           <h2 id="stats-heading">Wiki Stats &amp; Popular Guides</h2>
@@ -1651,16 +1772,10 @@
           </div>
         </div>
       </div>
-
-      <!-- Hosting Box -->
-      <div class="hosting-box">
-        <strong>Hosting:</strong>
-        <span>Documentation built with MkDocs Material and hosted on Cloudflare Pages</span>
-      </div>
     </section>
 
     <!-- Documentation Status Section -->
-    <section class="section" aria-labelledby="article-status-heading">
+    <section class="section" data-nav-section="Documentation Status" aria-labelledby="article-status-heading">
       <div class="section-header">
         <div>
           <h2 id="article-status-heading">Documentation Status</h2>
@@ -1698,7 +1813,7 @@
     </section>
 
     <!-- GitHub Releases Section -->
-    <section class="section" aria-labelledby="releases-heading">
+    <section class="section" data-nav-section="GitHub Releases" aria-labelledby="releases-heading">
       <div class="section-header">
         <div>
           <h2 id="releases-heading">GitHub Releases</h2>
@@ -1726,7 +1841,7 @@
     </section>
 
     <!-- How to Contribute / GitHub Promo Section -->
-    <section class="section" aria-labelledby="contribute-heading">
+    <section class="section" data-nav-section="Support Subsystems Wiki" aria-labelledby="contribute-heading">
       <div class="contribute-card">
         <div class="contribute-main">
           <div class="contribute-text">
@@ -1757,7 +1872,7 @@
     </section>
 
     <!-- FAQ Section -->
-    <section class="section" aria-labelledby="faq-heading">
+    <section class="section" data-nav-section="Frequently Asked Questions" aria-labelledby="faq-heading">
       <div class="section-header">
         <h2 id="faq-heading">Frequently Asked Questions</h2>
       </div>
@@ -1855,6 +1970,67 @@
         }
       });
     }
+
+    // Section Indicator Dots & Downward Next-Header Navigation
+    (function initSectionNavigation() {
+      const sections = Array.from(document.querySelectorAll('section[data-nav-section]'));
+      const dotsNav = document.getElementById('sectionDotsNav');
+      const nextBtn = document.getElementById('nextSectionBtn');
+
+      if (!sections.length || !dotsNav) return;
+
+      const dotButtons = sections.map((sec, idx) => {
+        const label = sec.getAttribute('data-nav-section') || `Section ${idx + 1}`;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'section-dot-btn';
+        btn.setAttribute('aria-label', `Jump to ${label}`);
+        btn.setAttribute('title', label);
+        btn.addEventListener('click', () => {
+          sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        dotsNav.appendChild(btn);
+        return btn;
+      });
+
+      let activeIndex = -1;
+
+      function updateActiveSection() {
+        const triggerY = window.scrollY + window.innerHeight * 0.36;
+        let currentIdx = -1;
+
+        sections.forEach((sec, idx) => {
+          if (triggerY >= sec.offsetTop) {
+            currentIdx = idx;
+          }
+        });
+
+        activeIndex = currentIdx;
+
+        dotButtons.forEach((btn, idx) => {
+          btn.classList.toggle('active', idx === activeIndex);
+        });
+
+        if (nextBtn) {
+          const atLastSection = activeIndex >= sections.length - 1 ||
+            (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40);
+          nextBtn.classList.toggle('hidden', atLastSection);
+        }
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          const targetIdx = activeIndex + 1;
+          if (targetIdx < sections.length) {
+            sections[targetIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveSection, { passive: true });
+      window.addEventListener('resize', updateActiveSection);
+      updateActiveSection();
+    })();
 
     // Smoothly speed up hero emblem rotation on hover without angle glitching
     const heroLogo = document.querySelector('.hero-logo');
