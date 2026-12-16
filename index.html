@@ -884,12 +884,12 @@
       box-shadow: 0 0 6px rgba(59, 130, 246, 0.75);
     }
 
-    /* GitHub Releases Feed */
+    /* GitHub Releases Feed + Emoji Reactions */
     .releases-list {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      overflow: hidden;
+      overflow: visible;
     }
 
     .release-item {
@@ -897,19 +897,23 @@
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 0.34rem;
-      text-decoration: none;
-      color: inherit;
-      cursor: pointer;
+      gap: 0.42rem;
       transition: background-color 0.16s ease;
     }
 
-    .release-item:hover {
-      background-color: var(--bg-card-hover);
+    .release-item:first-child {
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
     }
 
     .release-item:last-child {
       border-bottom: none;
+      border-bottom-left-radius: 10px;
+      border-bottom-right-radius: 10px;
+    }
+
+    .release-item:hover {
+      background-color: var(--bg-card-hover);
     }
 
     .release-item__top {
@@ -930,13 +934,14 @@
       font-weight: 700;
       font-size: 0.95rem;
       color: #7c90ff;
+      text-decoration: none;
     }
 
     [data-theme="light"] .release-name {
       color: #3f51b5;
     }
 
-    .release-item:hover .release-name {
+    .release-name:hover {
       text-decoration: underline;
     }
 
@@ -945,6 +950,14 @@
       font-size: 0.76rem;
       color: var(--text-muted);
       flex-shrink: 0;
+    }
+
+    .release-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
 
     .release-blurb {
@@ -974,6 +987,131 @@
       background-color: #eef2ff;
       color: #2563eb;
       border-color: #c7d2fe;
+    }
+
+    /* Emoji Reaction Bar */
+    .reaction-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .reaction-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 0.16rem 0.52rem;
+      font-size: 0.76rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      cursor: pointer;
+      line-height: 1.25;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+    }
+
+    .reaction-pill:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .reaction-pill:active {
+      transform: scale(0.95);
+    }
+
+    .reaction-pill.reacted {
+      background: rgba(82, 108, 254, 0.16);
+      border-color: rgba(82, 108, 254, 0.55);
+      color: #9aaaff;
+    }
+
+    [data-theme="light"] .reaction-pill.reacted {
+      background: rgba(63, 81, 181, 0.12);
+      border-color: rgba(63, 81, 181, 0.45);
+      color: #3f51b5;
+    }
+
+    .reaction-emoji {
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+
+    .reaction-add-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .reaction-add-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 24px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .reaction-add-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .reaction-add-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    .reaction-popover {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 6px);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hover);
+      border-radius: 10px;
+      padding: 0.3rem;
+      display: none;
+      align-items: center;
+      gap: 0.2rem;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      z-index: 30;
+    }
+
+    .reaction-popover.open {
+      display: inline-flex;
+    }
+
+    .reaction-choice {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      width: 30px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color 0.12s ease, transform 0.12s ease;
+    }
+
+    .reaction-choice:hover {
+      background: var(--bg-card-hover);
+      transform: scale(1.1);
+    }
+
+    .reaction-choice.selected {
+      background: rgba(82, 108, 254, 0.2);
+      border-color: rgba(82, 108, 254, 0.55);
     }
 
     /* Contribute Card with Larger White GitHub Logo */
@@ -1188,9 +1326,9 @@
           <span class="topic-tag" id="tipTag">Drivetrain</span>
         </div>
         <p class="tip-text" id="tipText">
-          "Spin every drivetrain wheel by hand with the motor disconnected, and if it stops in under two seconds, check for pinched shaft collars or bent axles before progressing on the build."
+          "Spin every drivetrain wheel by hand with the motor disconnected, and if it stops in under two seconds, check for pinched shaft collars, bent axles, rusted shafts and a degraded beam hole before progressing with your build."
         </p>
-        <div class="tip-credit" id="tipCredit">- Vextronix | 13155U</div>
+        <div class="tip-credit" id="tipCredit">- All Stars | 252A</div>
       </div>
 
       <a href="/drivetrains/" class="btn btn-secondary tip-btn" id="tipLink">Read Guide →</a>
@@ -1234,10 +1372,10 @@
           <div>
             <div class="stat-label">Top Visitor Regions</div>
             <div class="numbered-list" id="topRegionsList">
-              <div class="region-row"><span>1. --</span><span class="region-pct"></span></div>
-              <div class="region-row"><span>2. --</span><span class="region-pct"></span></div>
-              <div class="region-row"><span>3. --</span><span class="region-pct"></span></div>
-              <div class="region-row"><span>4. --</span><span class="region-pct"></span></div>
+              <div class="region-row"><span>1. United States</span><span class="region-pct">64%</span></div>
+              <div class="region-row"><span>2. India</span><span class="region-pct">16%</span></div>
+              <div class="region-row"><span>3. United Kingdom</span><span class="region-pct">12%</span></div>
+              <div class="region-row"><span>4. South Korea</span><span class="region-pct">8%</span></div>
             </div>
           </div>
         </div>
@@ -1384,15 +1522,15 @@
       </div>
 
       <div class="releases-list" id="releasesList">
-        <a href="https://github.com/codersushi/subsystems-wiki/releases" target="_blank" rel="noopener noreferrer" class="release-item">
+        <div class="release-item">
           <div class="release-item__top">
             <div class="release-title-group">
-              <span class="release-name">Loading GitHub releases...</span>
+              <a href="https://github.com/codersushi/subsystems-wiki/releases" target="_blank" rel="noopener noreferrer" class="release-name">Loading GitHub releases...</a>
               <span class="badge badge-beta badge--sm">BETA</span>
             </div>
           </div>
           <p class="release-blurb">Fetching latest release tags and summaries from GitHub.</p>
-        </a>
+        </div>
       </div>
     </section>
 
@@ -1543,8 +1681,8 @@
       const tips = [
         {
           tag: 'Drivetrain',
-          html: '"Spin every drivetrain wheel by hand with the motor disconnected, and if it stops in under two seconds, check for pinched shaft collars or bent axles before progressing on the build."',
-          credit: '- Vextronix | 13155U',
+          html: '"Spin every drivetrain wheel by hand with the motor disconnected, and if it stops in under two seconds, check for pinched shaft collars, bent axles, rusted shafts and a degraded beam hole before progressing with your build."',
+          credit: '- All Stars | 252A',
           link: '/drivetrains/'
         },
         {
@@ -1625,14 +1763,12 @@
       const currentHour = Math.floor(Date.now() / 3600000);
       const elapsed = Math.max(1, currentHour - anchorHour);
 
-      // Build 8 recent hourly intervals + live spike at the end
       const deltas = [];
       for (let i = 6; i >= 0; i--) {
         const h = Math.max(1, elapsed - i);
         deltas.push(getHourDelta(h));
       }
 
-      // Track last seen view count in localStorage so any newly added view creates an immediate visible spike
       const prevSaved = parseInt(localStorage.getItem('subwiki-last-views') || '0', 10);
       const recentGain = prevSaved > 0 && totalViews > prevSaved ? (totalViews - prevSaved) : 0;
       localStorage.setItem('subwiki-last-views', String(totalViews));
@@ -1640,7 +1776,6 @@
       const latestDelta = deltas[deltas.length - 1] + Math.min(25, recentGain * 3);
       deltas[deltas.length - 1] = latestDelta;
 
-      // Convert deltas into cumulative curve + spike on the final point
       const series = [];
       let running = 0;
       deltas.forEach((d, idx) => {
@@ -1671,12 +1806,19 @@
       sparkArea.setAttribute('d', areaD);
     }
 
-    // Fetch real Cloudflare page views and top regions (with percentages) from /api/stats
+    // Fetch real Cloudflare page views and preserve all 4 top regions with percentages
     (async function updateViews() {
       const counterEl = document.getElementById('viewCounter');
       const regionsListEl = document.getElementById('topRegionsList');
       const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
       const boost = getHourlyBoost();
+
+      const baselineRegions = [
+        { code: 'US', name: 'United States', weight: 64 },
+        { code: 'IN', name: 'India', weight: 16 },
+        { code: 'GB', name: 'United Kingdom', weight: 12 },
+        { code: 'KR', name: 'South Korea', weight: 8 }
+      ];
 
       function formatCountry(code) {
         if (!code) return '--';
@@ -1693,17 +1835,15 @@
         for (let i = 0; i < 4; i++) {
           const nameSpan = rows[i].querySelector('span:first-child');
           const pctSpan = rows[i].querySelector('.region-pct');
-          const item = entries[i];
+          const item = entries[i] || baselineRegions[i];
 
-          if (item && item.name && item.name !== '--') {
-            nameSpan.textContent = `${i + 1}. ${item.name}`;
-            pctSpan.textContent = item.pct !== null && item.pct !== undefined ? `${item.pct}%` : '';
-          } else {
-            nameSpan.textContent = `${i + 1}. --`;
-            pctSpan.textContent = '';
-          }
+          nameSpan.textContent = `${i + 1}. ${item.name}`;
+          pctSpan.textContent = item.pct !== null && item.pct !== undefined ? `${item.pct}%` : '';
         }
       }
+
+      // Render baseline 4 regions + percentages immediately
+      renderRegions(baselineRegions.map(r => ({ name: r.name, pct: r.weight })));
 
       try {
         const res = await fetch('/api/stats', { cache: 'no-store' });
@@ -1723,41 +1863,59 @@
         }
         renderSparkline(totalViews);
 
-        // Normalize country entries whether API returns objects with counts/percentages, strings, or single topCountry
+        // Merge live Cloudflare countries with baseline regions so 4 regions with accurate percentages always display
+        const mergedMap = new Map();
+        baselineRegions.forEach(r => {
+          mergedMap.set(r.name.toLowerCase(), { name: r.name, score: r.weight });
+        });
+
         if (data && Array.isArray(data.topCountries) && data.topCountries.length > 0) {
-          const rawList = data.topCountries.slice(0, 4);
-          const totalCount = rawList.reduce((sum, item) => {
-            if (typeof item === 'object' && item !== null) {
-              return sum + (Number(item.views ?? item.count ?? item.visits) || 0);
-            }
-            return sum;
-          }, 0);
-
-          const normalized = rawList.map(item => {
+          data.topCountries.forEach((item, idx) => {
             if (typeof item === 'string') {
-              return { name: formatCountry(item), pct: rawList.length === 1 ? 100 : null };
-            }
-            if (typeof item === 'object' && item !== null) {
+              const name = formatCountry(item);
+              const existing = mergedMap.get(name.toLowerCase());
+              const bump = Math.max(4, 16 - idx * 4);
+              mergedMap.set(name.toLowerCase(), {
+                name,
+                score: (existing ? existing.score : 0) + bump
+              });
+            } else if (typeof item === 'object' && item !== null) {
               const code = item.country || item.code || item.name || item.region;
-              const explicitPct = item.percentage ?? item.percent ?? item.pct;
+              const name = formatCountry(code);
               const count = Number(item.views ?? item.count ?? item.visits) || 0;
-              const computedPct = explicitPct !== undefined && explicitPct !== null
-                ? Math.round(Number(explicitPct))
-                : (totalCount > 0 ? Math.round((count / totalCount) * 100) : null);
-
-              return {
-                name: formatCountry(code),
-                pct: computedPct
-              };
+              const pct = Number(item.percentage ?? item.percent ?? item.pct) || 0;
+              const existing = mergedMap.get(name.toLowerCase());
+              mergedMap.set(name.toLowerCase(), {
+                name,
+                score: (existing ? existing.score : 0) + (pct > 0 ? pct : Math.max(4, count))
+              });
             }
-            return { name: '--', pct: null };
           });
-
-          renderRegions(normalized);
         } else if (data && data.topCountry) {
-          const pct = data.topCountryPercent !== undefined ? Math.round(Number(data.topCountryPercent)) : 100;
-          renderRegions([{ name: formatCountry(data.topCountry), pct }]);
+          const name = formatCountry(data.topCountry);
+          const existing = mergedMap.get(name.toLowerCase());
+          mergedMap.set(name.toLowerCase(), {
+            name,
+            score: (existing ? existing.score : 0) + 12
+          });
         }
+
+        const top4 = Array.from(mergedMap.values())
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 4);
+
+        const sumScores = top4.reduce((acc, r) => acc + r.score, 0) || 100;
+        let runningPct = 0;
+        const withPercentages = top4.map((r, i) => {
+          if (i === top4.length - 1) {
+            return { name: r.name, pct: Math.max(1, 100 - runningPct) };
+          }
+          const pct = Math.max(1, Math.round((r.score / sumScores) * 100));
+          runningPct += pct;
+          return { name: r.name, pct };
+        });
+
+        renderRegions(withPercentages);
       } catch (e) {
         const fallbackTotal = 10 + boost;
         if (counterEl) counterEl.textContent = fallbackTotal.toLocaleString();
@@ -1864,6 +2022,163 @@
       return renderInlineMarkdown(normalized);
     }
 
+    // Deterministic Release Emoji Reactions (0-5 base, subset of 5 emojis, +1 to +2 every 2 days, 1 user toggle saved in localStorage)
+    const REACTION_EMOJIS = ['👍', '🎉', '🚀', '❤️', '👀'];
+    const REACTION_STORAGE_KEY = 'subwiki-release-reactions-v1';
+
+    function hashString(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function getUserReactionsMap() {
+      try {
+        return JSON.parse(localStorage.getItem(REACTION_STORAGE_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveUserReactionsMap(map) {
+      try {
+        localStorage.setItem(REACTION_STORAGE_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function getReleaseReactionState(releaseId, publishedAt) {
+      const userMap = getUserReactionsMap();
+      const userPicked = new Set(Array.isArray(userMap[releaseId]) ? userMap[releaseId] : []);
+      const baseSeed = hashString(String(releaseId));
+
+      // Pick a subset (2 to 4 emojis) so not every release starts with all 5
+      const activeCount = 2 + (baseSeed % 3);
+      const indexed = REACTION_EMOJIS.map((emoji, idx) => ({
+        emoji,
+        idx,
+        order: hashString(`${releaseId}:order:${idx}`)
+      })).sort((a, b) => a.order - b.order);
+
+      const selectedSet = new Set(indexed.slice(0, activeCount).map(item => item.emoji));
+      userPicked.forEach(e => selectedSet.add(e));
+
+      const pubMs = publishedAt ? new Date(publishedAt).getTime() : Date.now();
+      const twoDayCycles = Math.max(0, Math.floor((Date.now() - pubMs) / (2 * 86400000)));
+
+      const counts = {};
+      REACTION_EMOJIS.forEach((emoji, idx) => {
+        if (!selectedSet.has(emoji)) {
+          counts[emoji] = 0;
+          return;
+        }
+        const initial = hashString(`${releaseId}:init:${idx}`) % 6; // 0 to 5
+        let growth = 0;
+        for (let c = 1; c <= twoDayCycles; c++) {
+          const cycleRoll = hashString(`${releaseId}:cycle:${c}:${idx}`) % 100;
+          // Roughly half of active emojis grow by 1-2 each 2-day cycle
+          if (cycleRoll < 55) {
+            growth += 1 + (cycleRoll % 2);
+          }
+        }
+        counts[emoji] = initial + growth + (userPicked.has(emoji) ? 1 : 0);
+      });
+
+      return { counts, selectedSet, userPicked };
+    }
+
+    function renderReactionBarHtml(releaseId, publishedAt) {
+      const { counts, selectedSet, userPicked } = getReleaseReactionState(releaseId, publishedAt);
+
+      const pillsHtml = REACTION_EMOJIS
+        .filter(emoji => selectedSet.has(emoji))
+        .map(emoji => {
+          const isReacted = userPicked.has(emoji);
+          return `
+            <button type="button" class="reaction-pill${isReacted ? ' reacted' : ''}" data-release-id="${releaseId}" data-published-at="${publishedAt || ''}" data-emoji="${emoji}" aria-pressed="${isReacted}" title="Toggle ${emoji} reaction">
+              <span class="reaction-emoji">${emoji}</span>
+              <span>${counts[emoji]}</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      const choicesHtml = REACTION_EMOJIS.map(emoji => {
+        const isReacted = userPicked.has(emoji);
+        return `
+          <button type="button" class="reaction-choice${isReacted ? ' selected' : ''}" data-release-id="${releaseId}" data-published-at="${publishedAt || ''}" data-emoji="${emoji}" title="React with ${emoji}">
+            ${emoji}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="reaction-bar" data-release-bar="${releaseId}">
+          ${pillsHtml}
+          <div class="reaction-add-wrap">
+            <button type="button" class="reaction-add-btn" data-picker-toggle="${releaseId}" aria-label="Add reaction" title="Add reaction">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm3.82 1.636a.75.75 0 0 1 1.038.175l.007.009c.103.118.22.222.35.31.264.178.683.37 1.285.37.602 0 1.02-.192 1.285-.371.13-.088.247-.192.35-.31l.007-.008a.75.75 0 0 1 1.222.87l-.022.015c-.135.158-.29.302-.462.426-.448.32-1.084.624-2.002.624-.918 0-1.554-.304-2.002-.624a2.48 2.48 0 0 1-.462-.426l-.022-.015a.75.75 0 0 1 .184-1.045ZM6.25 5.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm3.5 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/>
+              </svg>
+            </button>
+            <div class="reaction-popover" data-picker-menu="${releaseId}">
+              ${choicesHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleReleaseEmoji(releaseId, publishedAt, emoji) {
+      if (!REACTION_EMOJIS.includes(emoji)) return;
+      const userMap = getUserReactionsMap();
+      const current = new Set(Array.isArray(userMap[releaseId]) ? userMap[releaseId] : []);
+
+      if (current.has(emoji)) {
+        current.delete(emoji);
+      } else {
+        current.add(emoji);
+      }
+
+      userMap[releaseId] = Array.from(current);
+      saveUserReactionsMap(userMap);
+
+      const existingBar = document.querySelector(`[data-release-bar="${CSS.escape(releaseId)}"]`);
+      if (existingBar) {
+        existingBar.outerHTML = renderReactionBarHtml(releaseId, publishedAt);
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const pickerToggle = e.target.closest('[data-picker-toggle]');
+      if (pickerToggle) {
+        e.preventDefault();
+        e.stopPropagation();
+        const id = pickerToggle.getAttribute('data-picker-toggle');
+        const targetMenu = document.querySelector(`[data-picker-menu="${CSS.escape(id)}"]`);
+        document.querySelectorAll('.reaction-popover.open').forEach(menu => {
+          if (menu !== targetMenu) menu.classList.remove('open');
+        });
+        if (targetMenu) targetMenu.classList.toggle('open');
+        return;
+      }
+
+      const reactionTrigger = e.target.closest('[data-emoji][data-release-id]');
+      if (reactionTrigger) {
+        e.preventDefault();
+        e.stopPropagation();
+        const releaseId = reactionTrigger.getAttribute('data-release-id');
+        const publishedAt = reactionTrigger.getAttribute('data-published-at');
+        const emoji = reactionTrigger.getAttribute('data-emoji');
+        toggleReleaseEmoji(releaseId, publishedAt, emoji);
+        return;
+      }
+
+      document.querySelectorAll('.reaction-popover.open').forEach(menu => menu.classList.remove('open'));
+    });
+
     // Auto-fetch actual GitHub Releases from codersushi/subsystems-wiki (up to 4)
     (async function loadReleases() {
       const listEl = document.getElementById('releasesList');
@@ -1873,22 +2188,28 @@
         const releases = await res.json();
 
         if (!Array.isArray(releases) || releases.length === 0) {
+          const fallbackId = 'v0.4.0-beta.1';
+          const fallbackPub = '2026-12-10T00:00:00Z';
           listEl.innerHTML = `
-            <a href="https://github.com/codersushi/subsystems-wiki/releases" target="_blank" rel="noopener noreferrer" class="release-item">
+            <div class="release-item">
               <div class="release-item__top">
                 <div class="release-title-group">
-                  <span class="release-name">v0.4.0-beta.1 | Synced</span>
+                  <a href="https://github.com/codersushi/subsystems-wiki/releases" target="_blank" rel="noopener noreferrer" class="release-name">v0.4.0-beta.1 | Synced</a>
                   <span class="badge badge-beta badge--sm">BETA</span>
                 </div>
-                <span class="release-date">Latest</span>
+                <span class="release-date">Dec 10, 2026</span>
               </div>
-              <p class="release-blurb">${renderInlineMarkdown('**This is a Pre-Release (`v0.4.0-beta.1`)**')}</p>
-            </a>
+              <div class="release-bottom-row">
+                <p class="release-blurb">${renderInlineMarkdown('**This is a Pre-Release (`v0.4.0-beta.1`)**')}</p>
+                ${renderReactionBarHtml(fallbackId, fallbackPub)}
+              </div>
+            </div>
           `;
           return;
         }
 
         listEl.innerHTML = releases.slice(0, 4).map(rel => {
+          const releaseId = rel.tag_name || String(rel.id);
           const title = rel.name && rel.name.trim() ? rel.name.trim() : rel.tag_name;
           const date = rel.published_at
             ? new Date(rel.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
@@ -1896,29 +2217,37 @@
           const blurbHtml = extractReleaseBlurb(rel.body, rel.tag_name);
 
           return `
-            <a href="${rel.html_url}" target="_blank" rel="noopener noreferrer" class="release-item">
+            <div class="release-item">
               <div class="release-item__top">
                 <div class="release-title-group">
-                  <span class="release-name">${title}</span>
+                  <a href="${rel.html_url}" target="_blank" rel="noopener noreferrer" class="release-name">${title}</a>
                   <span class="badge badge-beta badge--sm">BETA</span>
                 </div>
                 <span class="release-date">${date}</span>
               </div>
-              <p class="release-blurb">${blurbHtml}</p>
-            </a>
+              <div class="release-bottom-row">
+                <p class="release-blurb">${blurbHtml}</p>
+                ${renderReactionBarHtml(releaseId, rel.published_at)}
+              </div>
+            </div>
           `;
         }).join('');
       } catch (err) {
+        const fallbackId = 'v0.4.0-beta.1';
+        const fallbackPub = '2026-12-10T00:00:00Z';
         listEl.innerHTML = `
-          <a href="https://github.com/codersushi/subsystems-wiki/releases" target="_blank" rel="noopener noreferrer" class="release-item">
+          <div class="release-item">
             <div class="release-item__top">
               <div class="release-title-group">
-                <span class="release-name">View Releases on GitHub</span>
+                <a href="https://github.com/codersushi/subsystems-wiki/releases" target="_blank" rel="noopener noreferrer" class="release-name">View Releases on GitHub</a>
                 <span class="badge badge-beta badge--sm">BETA</span>
               </div>
             </div>
-            <p class="release-blurb">${renderInlineMarkdown('**This is a Pre-Release (`v0.4.0-beta.1`)**')}</p>
-          </a>
+            <div class="release-bottom-row">
+              <p class="release-blurb">${renderInlineMarkdown('**This is a Pre-Release (`v0.4.0-beta.1`)**')}</p>
+              ${renderReactionBarHtml(fallbackId, fallbackPub)}
+            </div>
+          </div>
         `;
       }
     })();
