@@ -257,6 +257,103 @@
       }
     }
 
+    /* Slim GitHub-Flavored Top Announcement Strip (Option B) */
+    .beta-strip {
+      background: rgba(210, 153, 34, 0.12);
+      border-bottom: 1px solid rgba(210, 153, 34, 0.34);
+      color: var(--text);
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    [data-theme="light"] .beta-strip {
+      background: rgba(154, 103, 0, 0.09);
+      border-bottom-color: rgba(154, 103, 0, 0.28);
+    }
+
+    .beta-strip__inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.55rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem 0.9rem;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .gh-warning-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 700;
+      color: #e3b341;
+      flex-shrink: 0;
+    }
+
+    [data-theme="light"] .gh-warning-badge {
+      color: #9a6700;
+    }
+
+    .gh-warning-badge svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .beta-strip__text {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .beta-strip__text strong {
+      color: #e3b341;
+      font-weight: 700;
+    }
+
+    [data-theme="light"] .beta-strip__text strong {
+      color: #9a6700;
+    }
+
+    .beta-strip__tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #e3b341;
+      background: rgba(210, 153, 34, 0.16);
+      border: 1px solid rgba(210, 153, 34, 0.35);
+      padding: 0.12rem 0.48rem;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    [data-theme="light"] .beta-strip__tag {
+      color: #9a6700;
+      background: rgba(154, 103, 0, 0.12);
+      border-color: rgba(154, 103, 0, 0.3);
+    }
+
+    .beta-strip__timer {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #e3b341;
+      background: rgba(210, 153, 34, 0.14);
+      border: 1px solid rgba(210, 153, 34, 0.32);
+      padding: 0.14rem 0.55rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+
+    [data-theme="light"] .beta-strip__timer {
+      color: #9a6700;
+      background: rgba(154, 103, 0, 0.1);
+      border-color: rgba(154, 103, 0, 0.28);
+    }
+
     /* Main Container */
     .container {
       max-width: 1020px;
@@ -268,7 +365,7 @@
     .hero {
       text-align: center;
       max-width: 680px;
-      margin: 0.5rem auto 1.75rem;
+      margin: 0.5rem auto 2.15rem;
     }
 
     @keyframes spinInPlace {
@@ -347,88 +444,6 @@
     .btn-secondary:hover {
       background: var(--bg-card-hover);
       border-color: var(--border-hover);
-    }
-
-    /* Official Release Countdown Banner */
-    .countdown-banner {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.05rem 1.25rem;
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-    }
-
-    .countdown-banner__info {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-      flex: 1;
-      min-width: 240px;
-    }
-
-    .countdown-banner__top {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .countdown-banner__text {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.45;
-    }
-
-    .countdown-banner__sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .countdown-grid {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .countdown-unit {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.45rem 0.65rem;
-      min-width: 58px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .countdown-unit__num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #7c90ff;
-      line-height: 1.15;
-    }
-
-    [data-theme="light"] .countdown-unit__num {
-      color: #3f51b5;
-    }
-
-    .countdown-unit__label {
-      font-size: 0.65rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      margin-top: 0.15rem;
     }
 
     /* Tip of the Day Card */
@@ -1386,6 +1401,26 @@
     </nav>
   </header>
 
+  <!-- Slim GitHub-Flavored Top Announcement Strip (Option B) -->
+  <div class="beta-strip" role="region" aria-label="Official Release Countdown">
+    <div class="beta-strip__inner">
+      <span class="gh-warning-badge">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/>
+        </svg>
+        <span>Warning</span>
+      </span>
+
+      <span class="beta-strip__tag" id="currentReleaseTag">Current: v0.4.0-beta.1</span>
+
+      <span class="beta-strip__text">
+        Subsystems Wiki is currently in beta. Check out the countdown to our official release &middot; <strong>Release Target</strong>: The Start of the 2027 - 2028 VIQRC Season!
+      </span>
+
+      <span class="beta-strip__timer" id="releaseCountdownInline" aria-live="polite">--m --d --h --m --s</span>
+    </div>
+  </div>
+
   <main class="container">
 
     <!-- Hero Section -->
@@ -1398,41 +1433,6 @@
         A student-built and maintained robotics documentation (est. 2026) that breaks down VEX IQ engineering principles, coding strategies, build techniques, and others into clear guides for any team.
       </p>
       <a href="/articles.html" class="btn btn-primary">Browse All Articles</a>
-    </section>
-
-    <!-- Official Release Countdown Banner -->
-    <section class="countdown-banner" aria-label="Official Release Countdown">
-      <div class="countdown-banner__info">
-        <div class="countdown-banner__top">
-          <span class="badge badge-beta"><span class="status-dot"></span>PUBLIC BETA</span>
-          <span class="topic-tag">v1.0 Launch</span>
-        </div>
-        <p class="countdown-banner__text">Subsystems Wiki is currently in beta. Check out the countdown to our official release:</p>
-        <span class="countdown-banner__sub">Target: Summer 2027 Next Game Reveal (1:00 PM EST)</span>
-      </div>
-
-      <div class="countdown-grid" id="releaseCountdown" aria-live="polite">
-        <div class="countdown-unit">
-          <span class="countdown-unit__num" id="cdMonths">--</span>
-          <span class="countdown-unit__label">Months</span>
-        </div>
-        <div class="countdown-unit">
-          <span class="countdown-unit__num" id="cdDays">--</span>
-          <span class="countdown-unit__label">Days</span>
-        </div>
-        <div class="countdown-unit">
-          <span class="countdown-unit__num" id="cdHours">--</span>
-          <span class="countdown-unit__label">Hours</span>
-        </div>
-        <div class="countdown-unit">
-          <span class="countdown-unit__num" id="cdMinutes">--</span>
-          <span class="countdown-unit__label">Mins</span>
-        </div>
-        <div class="countdown-unit">
-          <span class="countdown-unit__num" id="cdSeconds">--</span>
-          <span class="countdown-unit__label">Secs</span>
-        </div>
-      </div>
     </section>
 
     <!-- Tip of the Day -->
@@ -1793,14 +1793,10 @@
       });
     }
 
-    // Official Release Countdown: Summer 2027 (Next Game Reveal: May 1, 2027 at 1:00 PM EST / UTC-5)
+    // Official Release Countdown: Summer 2027 (Start of the 2027-2028 VIQRC Season, 1:00 PM EST / UTC-5)
     (function initReleaseCountdown() {
       const targetDate = new Date('2027-05-01T13:00:00-05:00');
-      const monthsEl = document.getElementById('cdMonths');
-      const daysEl = document.getElementById('cdDays');
-      const hoursEl = document.getElementById('cdHours');
-      const minutesEl = document.getElementById('cdMinutes');
-      const secondsEl = document.getElementById('cdSeconds');
+      const inlineEl = document.getElementById('releaseCountdownInline');
 
       function pad(n) {
         return String(n).padStart(2, '0');
@@ -1809,15 +1805,10 @@
       function tickCountdown() {
         const now = new Date();
         if (now >= targetDate) {
-          if (monthsEl) monthsEl.textContent = '00';
-          if (daysEl) daysEl.textContent = '00';
-          if (hoursEl) hoursEl.textContent = '00';
-          if (minutesEl) minutesEl.textContent = '00';
-          if (secondsEl) secondsEl.textContent = '00';
+          if (inlineEl) inlineEl.textContent = '00mo 00d 00h 00m 00s';
           return;
         }
 
-        // Calculate calendar months accurately, then remaining days/hours/mins/secs
         let months = (targetDate.getUTCFullYear() - now.getUTCFullYear()) * 12 +
           (targetDate.getUTCMonth() - now.getUTCMonth());
 
@@ -1836,11 +1827,9 @@
         const minutes = Math.floor((remMs % 3600000) / 60000);
         const seconds = Math.floor((remMs % 60000) / 1000);
 
-        if (monthsEl) monthsEl.textContent = pad(months);
-        if (daysEl) daysEl.textContent = pad(days);
-        if (hoursEl) hoursEl.textContent = pad(hours);
-        if (minutesEl) minutesEl.textContent = pad(minutes);
-        if (secondsEl) secondsEl.textContent = pad(seconds);
+        if (inlineEl) {
+          inlineEl.textContent = `${pad(months)}mo ${pad(days)}d ${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
+        }
       }
 
       tickCountdown();
@@ -2352,13 +2341,25 @@
       document.querySelectorAll('.reaction-popover.open').forEach(menu => menu.classList.remove('open'));
     });
 
-    // Auto-fetch actual GitHub Releases from codersushi/subsystems-wiki (up to 4)
+    // Auto-fetch actual GitHub Releases from codersushi/subsystems-wiki (up to 4) & sync top beta strip tag
     (async function loadReleases() {
       const listEl = document.getElementById('releasesList');
+      const currentReleaseTagEl = document.getElementById('currentReleaseTag');
       try {
         const res = await fetch('https://api.github.com/repos/codersushi/subsystems-wiki/releases?per_page=4');
         if (!res.ok) throw new Error('Failed to load releases');
         const releases = await res.json();
+
+        if (currentReleaseTagEl && Array.isArray(releases) && releases.length > 0) {
+          const latest = releases[0];
+          const latestTag = latest.tag_name || 'v0.4.0-beta.1';
+          const latestDate = latest.published_at
+            ? new Date(latest.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+            : '';
+          currentReleaseTagEl.textContent = latestDate
+            ? `Current: ${latestTag} (${latestDate})`
+            : `Current: ${latestTag}`;
+        }
 
         if (!Array.isArray(releases) || releases.length === 0) {
           const fallbackId = 'v0.4.0-beta.1';
