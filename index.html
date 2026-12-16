@@ -85,7 +85,7 @@
       overflow: hidden;
     }
 
-    /* 1.5-Second Custom Loading Screen */
+    /* 1.2-Second Custom Loading Screen */
     @keyframes loaderRingSpin {
       from {
         transform: rotate(0deg);
@@ -1679,13 +1679,13 @@
 </head>
 <body class="is-loading">
 
-  <!-- 1.5-Second Custom Loading Screen -->
-  <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Initializing VEX IQ subsystems">
+  <!-- 1.2-Second Custom Loading Screen -->
+  <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Initializing VEX IQ Subsystems">
     <div class="loader-emblem-box">
       <div class="loader-spinner-ring" aria-hidden="true"></div>
       <img src="/drivetrains/assets/favicon.svg" onerror="this.onerror=null;this.src='assets/favicon.svg';" alt="Subsystems Wiki Logo" class="loader-favicon" />
     </div>
-    <div class="loader-splash-text">Initializing VEX IQ subsystems...</div>
+    <div class="loader-splash-text">Initializing VEX IQ Subsystems...</div>
   </div>
 
   <!-- Condensed Single-Row Header -->
@@ -2096,7 +2096,7 @@
     window.addEventListener('pageshow', resetScrollToTop);
     window.addEventListener('beforeunload', resetScrollToTop);
 
-    // 1.5-Second Custom Loading Screen
+    // 1.2-Second Custom Loading Screen
     (function initPageLoader() {
       const loader = document.getElementById('pageLoader');
       if (!loader) return;
@@ -2110,7 +2110,41 @@
           loader.remove();
           resetScrollToTop();
         }, 300);
-      }, 1500);
+      }, 1200);
+    })();
+
+    // Left / Right Arrow Keys Cycle Through Top Navigation Tabs
+    (function initTabArrowCycling() {
+      const tabLinks = Array.from(document.querySelectorAll('.md-tabs__list .md-tabs__link'));
+      if (!tabLinks.length) return;
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+
+        const target = e.target;
+        const tagName = target && target.tagName ? target.tagName.toUpperCase() : '';
+        if (
+          tagName === 'INPUT' ||
+          tagName === 'TEXTAREA' ||
+          tagName === 'SELECT' ||
+          (target && target.isContentEditable)
+        ) {
+          return;
+        }
+
+        let currentIdx = tabLinks.findIndex(link => link.classList.contains('active'));
+        if (currentIdx === -1) {
+          const currentPath = window.location.pathname;
+          currentIdx = tabLinks.findIndex(link => new URL(link.href, window.location.origin).pathname === currentPath);
+        }
+        if (currentIdx === -1) currentIdx = 0;
+
+        e.preventDefault();
+        const step = e.key === 'ArrowRight' ? 1 : -1;
+        const nextIdx = (currentIdx + step + tabLinks.length) % tabLinks.length;
+        window.location.href = tabLinks[nextIdx].href;
+      });
     })();
 
     // Light / Dark Mode Toggle
