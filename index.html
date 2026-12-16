@@ -1683,56 +1683,60 @@
     display: none; /* Chrome, Safari, Opera */
   }
   
-  /* Custom Scrollbar (Starts strictly below the 58px header) */
+/* Custom Scrollbar (Starts strictly below the 58px header with extra gap) */
+.custom-scrollbar-track {
+  position: fixed;
+  top: 70px;    /* 58px header + 12px gap */
+  right: 5px;
+  bottom: 12px; /* 12px gap at the bottom */
+  width: 7px;
+  z-index: 95;
+  border-radius: 999px;
+  background: transparent;
+  transition: background-color 0.16s ease, width 0.16s ease;
+}
+
+.custom-scrollbar-track:hover,
+.custom-scrollbar-track.dragging {
+  width: 9px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="light"] .custom-scrollbar-track:hover,
+[data-theme="light"] .custom-scrollbar-track.dragging {
+  background: rgba(24, 27, 34, 0.06);
+}
+
+.custom-scrollbar-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  min-height: 36px;
+  border-radius: 999px;
+  background: #ffffff;
+  cursor: grab;
+  transition: background-color 0.16s ease;
+}
+
+[data-theme="light"] .custom-scrollbar-thumb {
+  background: #181b22;
+}
+
+.custom-scrollbar-thumb:hover,
+.custom-scrollbar-track.dragging .custom-scrollbar-thumb {
+  background: var(--accent);
+}
+
+.custom-scrollbar-thumb:active {
+  cursor: grabbing;
+}
+
+@media (pointer: coarse) {
   .custom-scrollbar-track {
-    position: fixed;
-    top: 58px;
-    right: 4px;
-    bottom: 4px;
-    width: 7px;
-    z-index: 95;
-    border-radius: 999px;
-    background: transparent;
-    transition: background-color 0.16s ease, width 0.16s ease;
+    display: none;
   }
-  
-  .custom-scrollbar-track:hover,
-  .custom-scrollbar-track.dragging {
-    width: 9px;
-    background: rgba(255, 255, 255, 0.04);
-  }
-  
-  [data-theme="light"] .custom-scrollbar-track:hover,
-  [data-theme="light"] .custom-scrollbar-track.dragging {
-    background: rgba(24, 27, 34, 0.05);
-  }
-  
-  .custom-scrollbar-thumb {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    min-height: 36px;
-    border-radius: 999px;
-    background: rgba(152, 162, 179, 0.36);
-    cursor: grab;
-    transition: background-color 0.16s ease;
-  }
-  
-  .custom-scrollbar-thumb:hover,
-  .custom-scrollbar-track.dragging .custom-scrollbar-thumb {
-    background: var(--accent);
-  }
-  
-  .custom-scrollbar-thumb:active {
-    cursor: grabbing;
-  }
-  
-  @media (pointer: coarse) {
-    .custom-scrollbar-track {
-      display: none;
-    }
-  }
+}
   </style>
 </head>
 <body class="is-loading">
