@@ -60,7 +60,7 @@
       transition: background-color 0.18s ease, color 0.18s ease;
     }
 
-    /* Condensed Single-Bar Header */
+    /* Condensed Single-Bar Header + Mobile Drawer */
     .md-header {
       background-color: var(--header-bg);
       color: var(--header-text);
@@ -162,7 +162,13 @@
       background-color: #ffffff;
     }
 
-    .theme-toggle {
+    .header-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .icon-btn {
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.22);
       color: #ffffff;
@@ -177,15 +183,78 @@
       transition: background 0.15s ease;
     }
 
-    .theme-toggle:hover {
+    .icon-btn:hover {
       background: rgba(255, 255, 255, 0.24);
     }
 
-    .theme-toggle svg {
+    .icon-btn svg {
       width: 18px;
       height: 18px;
       fill: currentColor;
       display: block;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    .mobile-nav {
+      display: none;
+      background-color: #35449c;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.5rem 1.25rem 0.85rem;
+    }
+
+    .mobile-nav.open {
+      display: block;
+    }
+
+    .mobile-nav__list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .mobile-nav__link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.58rem 0.75rem;
+      border-radius: 7px;
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mobile-nav__link:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .mobile-nav__link.active {
+      background-color: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .md-nav-wrap nav {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (min-width: 641px) {
+      .mobile-nav,
+      .mobile-nav.open {
+        display: none !important;
+      }
     }
 
     /* Main Container */
@@ -539,7 +608,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.9rem 1.15rem;
+      padding: 0.95rem 1.15rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -571,7 +640,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 1.35rem;
+      gap: 1.15rem 1.35rem;
     }
 
     .gh-metric {
@@ -591,19 +660,27 @@
       flex-shrink: 0;
     }
 
-    .gh-metric:nth-child(1) svg {
+    .gh-metric--stars svg {
       color: #facc15;
     }
 
-    .gh-metric:nth-child(2) svg {
+    .gh-metric--watchers svg {
       color: #38bdf8;
     }
 
-    .gh-metric:nth-child(3) svg {
+    .gh-metric--prs svg {
       color: #a855f7;
     }
 
-    .gh-metric:nth-child(4) svg {
+    .gh-metric--commits svg {
+      color: #fb923c;
+    }
+
+    .gh-metric--contrib svg {
+      color: #f472b6;
+    }
+
+    .gh-metric--lang svg {
       color: #34d399;
     }
 
@@ -613,6 +690,26 @@
       font-weight: 700;
       color: var(--text);
       margin-left: 0.1rem;
+    }
+
+    .gh-avatars {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 0.3rem;
+    }
+
+    .gh-avatars img {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid var(--bg-card);
+      margin-left: -6px;
+      object-fit: cover;
+      background: var(--bg-elevated);
+    }
+
+    .gh-avatars img:first-child {
+      margin-left: 0;
     }
 
     /* Info Strip Box (Hosting & Articles Note) */
@@ -1042,13 +1139,31 @@
           </ul>
         </nav>
 
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle light / dark mode">
-          <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 8a4 4 0 0 0-4 4a4 4 0 0 0 4 4a4 4 0 0 0 4-4a4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6a6 6 0 0 1 6-6a6 6 0 0 1 6 6a6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69L8.69 4H4v4.69L.69 12L4 15.31V20h4.69L12 23.31L15.31 20H20v-4.69L23.31 12L20 8.69Z"/>
-          </svg>
-        </button>
+        <div class="header-controls">
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle light / dark mode">
+            <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 8a4 4 0 0 0-4 4a4 4 0 0 0 4 4a4 4 0 0 0 4-4a4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6a6 6 0 0 1 6-6a6 6 0 0 1 6 6a6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69L8.69 4H4v4.69L.69 12L4 15.31V20h4.69L12 23.31L15.31 20H20v-4.69L23.31 12L20 8.69Z"/>
+            </svg>
+          </button>
+
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">
+            <svg id="mobileMenuIcon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <ul class="mobile-nav__list">
+        <li><a href="/" class="mobile-nav__link active">Overview</a></li>
+        <li><a href="/about.html" class="mobile-nav__link">About Us</a></li>
+        <li><a href="/articles.html" class="mobile-nav__link">Articles</a></li>
+        <li><a href="/contributing.html" class="mobile-nav__link">Contributing</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main class="container">
@@ -1157,7 +1272,7 @@
         </div>
 
         <div class="gh-stats-metrics">
-          <div class="gh-metric">
+          <div class="gh-metric gh-metric--stars">
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/>
             </svg>
@@ -1165,7 +1280,7 @@
             <strong id="ghStars">--</strong>
           </div>
 
-          <div class="gh-metric">
+          <div class="gh-metric gh-metric--watchers">
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M8 2c1.981 0 3.671.992 4.933 2.078 1.27 1.091 2.187 2.345 2.637 3.023a1.62 1.62 0 0 1 0 1.798c-.45.678-1.367 1.932-2.637 3.023C11.67 13.008 9.981 14 8 14c-1.981 0-3.671-.992-4.933-2.078C1.797 10.83.88 9.576.43 8.898a1.62 1.62 0 0 1 0-1.798c.45-.677 1.367-1.931 2.637-3.022C4.33 2.992 6.019 2 8 2ZM1.679 7.932a.12.12 0 0 0 0 .136c.411.622 1.241 1.75 2.366 2.717C5.176 11.758 6.527 12.5 8 12.5c1.473 0 2.825-.742 3.955-1.715 1.124-.967 1.954-2.096 2.366-2.717a.12.12 0 0 0 0-.136c-.412-.621-1.242-1.75-2.366-2.717C10.824 4.242 9.473 3.5 8 3.5c-1.473 0-2.825.742-3.955 1.715-1.124.967-1.954 2.096-2.366 2.717ZM8 10a2 2 0 1 1-.001-3.999A2 2 0 0 1 8 10Z"/>
             </svg>
@@ -1173,7 +1288,7 @@
             <strong id="ghWatchers">--</strong>
           </div>
 
-          <div class="gh-metric">
+          <div class="gh-metric gh-metric--prs">
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1A2.5 2.5 0 0 1 13.5 5v5.628a2.251 2.251 0 1 1-1.5 0V5a1 1 0 0 0-1-1h-1v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0 9.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm8.25.75a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Z"/>
             </svg>
@@ -1181,7 +1296,24 @@
             <strong id="ghPRs">--</strong>
           </div>
 
-          <div class="gh-metric">
+          <div class="gh-metric gh-metric--commits">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"/>
+            </svg>
+            <span>Commits</span>
+            <strong id="ghCommits">--</strong>
+          </div>
+
+          <div class="gh-metric gh-metric--contrib">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 5.5a3.5 3.5 0 1 1 5.898 2.549 5.508 5.508 0 0 1 3.034 4.084.75.75 0 1 1-1.482.235 4 4 0 0 0-7.9 0 .75.75 0 0 1-1.482-.236A5.507 5.507 0 0 1 3.102 8.05 3.493 3.493 0 0 1 2 5.5ZM11 4a3.001 3.001 0 0 1 2.22 5.018 5.01 5.01 0 0 1 2.56 3.012.749.749 0 0 1-.885.954.752.752 0 0 1-.549-.514 3.507 3.507 0 0 0-2.522-2.372.75.75 0 0 1-.574-.73v-.352a.75.75 0 0 1 .416-.672A1.5 1.5 0 0 0 11 5.5.75.75 0 0 1 11 4Zm-5.5-.5a2 2 0 1 0-.001 3.999A2 2 0 0 0 5.5 3.5Z"/>
+            </svg>
+            <span>Contributors</span>
+            <strong id="ghContributors">--</strong>
+            <span class="gh-avatars" id="ghContributorAvatars" aria-hidden="true"></span>
+          </div>
+
+          <div class="gh-metric gh-metric--lang">
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"/>
             </svg>
@@ -1227,7 +1359,7 @@
               <span class="badge badge-idle"><span class="status-dot"></span>IDLE</span>
             </div>
           </div>
-          <p class="status-card__desc">&lt;test&gt;</p>
+          <p class="status-card__desc">Roller geometry, rubber band tensioning, flap spacing, and game element acquisition.</p>
         </div>
       </div>
 
@@ -1353,6 +1485,47 @@
       const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       applyTheme(next);
     });
+
+    // Mobile Navigation Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+    const hamburgerPath = 'M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z';
+    const closePath = 'M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z';
+
+    function setMobileMenuOpen(isOpen) {
+      if (!mobileMenuBtn || !mobileNav) return;
+      mobileNav.classList.toggle('open', isOpen);
+      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      mobileMenuBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      if (mobileMenuIcon) {
+        mobileMenuIcon.innerHTML = `<path d="${isOpen ? closePath : hamburgerPath}"/>`;
+      }
+    }
+
+    if (mobileMenuBtn && mobileNav) {
+      mobileMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isCurrentlyOpen = mobileNav.classList.contains('open');
+        setMobileMenuOpen(!isCurrentlyOpen);
+      });
+
+      mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setMobileMenuOpen(false));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (mobileNav.classList.contains('open') && !mobileNav.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+          setMobileMenuOpen(false);
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 640 && mobileNav.classList.contains('open')) {
+          setMobileMenuOpen(false);
+        }
+      });
+    }
 
     // Smoothly speed up hero emblem rotation on hover without angle glitching
     const heroLogo = document.querySelector('.hero-logo');
@@ -1592,17 +1765,24 @@
       }
     })();
 
-    // Auto-update GitHub Repo Stats (Stars, Watchers, Pull Requests, Top Language)
+    // Auto-update GitHub Repo Stats (Stars, Watchers, Pull Requests, Total Commits, Contributors, Top Language)
     (async function loadGitHubStats() {
       const starsEl = document.getElementById('ghStars');
       const watchersEl = document.getElementById('ghWatchers');
       const prsEl = document.getElementById('ghPRs');
+      const commitsEl = document.getElementById('ghCommits');
+      const contribEl = document.getElementById('ghContributors');
+      const avatarsEl = document.getElementById('ghContributorAvatars');
       const langEl = document.getElementById('ghLang');
 
+      const repoBase = 'https://api.github.com/repos/codersushi/subsystems-wiki';
+
       try {
-        const [repoRes, prRes] = await Promise.all([
-          fetch('https://api.github.com/repos/codersushi/subsystems-wiki'),
-          fetch('https://api.github.com/search/issues?q=repo:codersushi/subsystems-wiki+type:pr')
+        const [repoRes, prRes, commitsRes, contribRes] = await Promise.all([
+          fetch(repoBase),
+          fetch('https://api.github.com/search/issues?q=repo:codersushi/subsystems-wiki+type:pr'),
+          fetch(`${repoBase}/commits?per_page=1`),
+          fetch(`${repoBase}/contributors?per_page=100`)
         ]);
 
         if (repoRes.ok) {
@@ -1616,10 +1796,36 @@
           const prData = await prRes.json();
           prsEl.textContent = (prData.total_count ?? 0).toLocaleString();
         }
+
+        if (commitsRes.ok) {
+          const linkHeader = commitsRes.headers.get('Link') || '';
+          const lastMatch = linkHeader.match(/[?&]page=(\d+)>;\s*rel="last"/);
+          if (lastMatch) {
+            commitsEl.textContent = parseInt(lastMatch[1], 10).toLocaleString();
+          } else {
+            const firstPageCommits = await commitsRes.json();
+            commitsEl.textContent = Array.isArray(firstPageCommits) ? firstPageCommits.length.toLocaleString() : '--';
+          }
+        }
+
+        if (contribRes.ok) {
+          const contributors = await contribRes.json();
+          if (Array.isArray(contributors)) {
+            contribEl.textContent = contributors.length.toLocaleString();
+            if (avatarsEl) {
+              avatarsEl.innerHTML = contributors
+                .slice(0, 4)
+                .map(c => `<img src="${c.avatar_url}&s=40" alt="${c.login}" title="${c.login} (${c.contributions} commits)" />`)
+                .join('');
+            }
+          }
+        }
       } catch (e) {
         starsEl.textContent = '--';
         watchersEl.textContent = '--';
         prsEl.textContent = '--';
+        commitsEl.textContent = '--';
+        contribEl.textContent = '--';
         langEl.textContent = '--';
       }
     })();
