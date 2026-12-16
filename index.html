@@ -354,7 +354,7 @@
       border-color: var(--border-hover);
     }
 
-    /* Official Release Countdown Banner */
+    /* Official Release Countdown Banner (GitHub Warning Flavor) */
     .countdown-banner {
       background: rgba(210, 153, 34, 0.1);
       border: 1px solid rgba(210, 153, 34, 0.38);
@@ -497,12 +497,13 @@
       margin-top: 0.13rem;
     }
 
-    /* Tip of the Day Card */
+    /* Tip of the Day Card (GitHub Note Flavor Callout) */
     .tip-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: rgba(31, 111, 235, 0.1);
+      border: 1px solid rgba(31, 111, 235, 0.38);
+      border-left: 4px solid #1f6feb;
       border-radius: 10px;
-      padding: 1rem 1.2rem;
+      padding: 0.95rem 1.2rem;
       margin-top: 0.85rem;
       margin-bottom: 0;
       display: flex;
@@ -510,6 +511,12 @@
       justify-content: space-between;
       gap: 1.25rem;
       flex-wrap: wrap;
+    }
+
+    [data-theme="light"] .tip-card {
+      background: rgba(9, 105, 218, 0.08);
+      border-color: rgba(9, 105, 218, 0.32);
+      border-left-color: #0969da;
     }
 
     .tip-card__body {
@@ -523,20 +530,48 @@
     .tip-card__header {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.5rem;
       flex-wrap: wrap;
     }
 
-    .tip-heading {
-      font-size: 0.76rem;
+    .gh-note-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.78rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #7c90ff;
+      color: #4493f8;
+      letter-spacing: 0.01em;
+    }
+
+    [data-theme="light"] .gh-note-badge {
+      color: #0969da;
+    }
+
+    .gh-note-badge svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .tip-heading {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #4493f8;
+      background: rgba(31, 111, 235, 0.16);
+      border: 1px solid rgba(31, 111, 235, 0.35);
+      padding: 0.13rem 0.5rem;
+      border-radius: 6px;
+      line-height: 1.3;
     }
 
     [data-theme="light"] .tip-heading {
-      color: #3f51b5;
+      color: #0969da;
+      background: rgba(9, 105, 218, 0.12);
+      border-color: rgba(9, 105, 218, 0.3);
     }
 
     .topic-tag {
@@ -544,11 +579,16 @@
       font-size: 0.72rem;
       font-weight: 500;
       color: var(--text-muted);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      padding: 0.14rem 0.5rem;
+      background: rgba(31, 111, 235, 0.08);
+      border: 1px solid rgba(31, 111, 235, 0.25);
+      padding: 0.13rem 0.5rem;
       border-radius: 6px;
       line-height: 1.3;
+    }
+
+    [data-theme="light"] .topic-tag {
+      background: rgba(9, 105, 218, 0.06);
+      border-color: rgba(9, 105, 218, 0.22);
     }
 
     .tip-text {
@@ -560,7 +600,11 @@
 
     .tip-text strong {
       font-weight: 700;
-      color: var(--text);
+      color: #4493f8;
+    }
+
+    [data-theme="light"] .tip-text strong {
+      color: #0969da;
     }
 
     .tip-credit {
@@ -575,6 +619,27 @@
       white-space: nowrap;
       padding: 0.55rem 1rem;
       font-size: 0.86rem;
+      background: rgba(31, 111, 235, 0.14);
+      border: 1px solid rgba(31, 111, 235, 0.35);
+      color: #79b8ff;
+    }
+
+    .tip-btn:hover {
+      background: rgba(31, 111, 235, 0.24);
+      border-color: rgba(31, 111, 235, 0.55);
+      color: #ffffff;
+    }
+
+    [data-theme="light"] .tip-btn {
+      background: rgba(9, 105, 218, 0.1);
+      border-color: rgba(9, 105, 218, 0.3);
+      color: #0969da;
+    }
+
+    [data-theme="light"] .tip-btn:hover {
+      background: rgba(9, 105, 218, 0.18);
+      border-color: rgba(9, 105, 218, 0.48);
+      color: #0550ae;
     }
 
     /* Sections */
@@ -1599,7 +1664,7 @@
       <a href="/articles.html" class="btn btn-primary">Browse All Articles</a>
     </section>
 
-    <!-- Official Release Countdown Box -->
+    <!-- Official Release Countdown Box (GitHub Warning Flavor) -->
     <section class="countdown-banner" aria-label="Official Release Countdown">
       <div class="countdown-banner__info">
         <div class="countdown-banner__top">
@@ -1800,10 +1865,16 @@
         </div>
       </div>
 
-      <!-- Tip of the Day (Below Drivetrains & Intakes cards, Above Articles tab box) -->
+      <!-- Tip of the Day (GitHub Note Flavor Callout) -->
       <div class="tip-card" aria-label="Tip of the Day">
         <div class="tip-card__body">
           <div class="tip-card__header">
+            <span class="gh-note-badge">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/>
+              </svg>
+              <span>Note</span>
+            </span>
             <span class="tip-heading">Tip of the Day</span>
             <span class="topic-tag" id="tipTag">Drivetrain</span>
           </div>
@@ -2360,10 +2431,15 @@
 
       const repoBase = 'https://api.github.com/repos/codersushi/subsystems-wiki';
 
+      function parseLastPageCount(linkHeader, fallbackLen) {
+        const lastMatch = (linkHeader || '').match(/[?&]page=(\d+)>;\s*rel="last"/);
+        return lastMatch ? parseInt(lastMatch[1], 10) : fallbackLen;
+      }
+
       try {
         const [repoRes, prRes, commitsRes, contribRes] = await Promise.all([
           fetch(repoBase),
-          fetch('https://api.github.com/search/issues?q=repo:codersushi/subsystems-wiki+type:pr'),
+          fetch(`${repoBase}/pulls?state=all&per_page=1`),
           fetch(`${repoBase}/commits?per_page=1`),
           fetch(`${repoBase}/contributors?per_page=100`)
         ]);
@@ -2376,19 +2452,17 @@
         }
 
         if (prRes.ok) {
-          const prData = await prRes.json();
-          prsEl.textContent = (prData.total_count ?? 0).toLocaleString();
+          const linkHeader = prRes.headers.get('Link') || '';
+          const firstPagePRs = await prRes.json();
+          const prTotal = parseLastPageCount(linkHeader, Array.isArray(firstPagePRs) ? firstPagePRs.length : 0);
+          prsEl.textContent = prTotal.toLocaleString();
         }
 
         if (commitsRes.ok) {
           const linkHeader = commitsRes.headers.get('Link') || '';
-          const lastMatch = linkHeader.match(/[?&]page=(\d+)>;\s*rel="last"/);
-          if (lastMatch) {
-            commitsEl.textContent = parseInt(lastMatch[1], 10).toLocaleString();
-          } else {
-            const firstPageCommits = await commitsRes.json();
-            commitsEl.textContent = Array.isArray(firstPageCommits) ? firstPageCommits.length.toLocaleString() : '--';
-          }
+          const firstPageCommits = await commitsRes.json();
+          const commitTotal = parseLastPageCount(linkHeader, Array.isArray(firstPageCommits) ? firstPageCommits.length : 0);
+          commitsEl.textContent = commitTotal.toLocaleString();
         }
 
         if (contribRes.ok) {
@@ -2447,7 +2521,7 @@
       return renderInlineMarkdown(normalized);
     }
 
-    // Deterministic Release Emoji Reactions (auto-populated start 1-5 & grow +1 to +2 every 2 days; unshown user-added start at 1)
+    // Deterministic Release Emoji Reactions
     const REACTION_EMOJIS = ['👍', '🎉', '🚀', '❤️', '👀'];
     const REACTION_STORAGE_KEY = 'subwiki-release-reactions-v1';
 
