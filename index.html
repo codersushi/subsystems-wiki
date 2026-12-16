@@ -1671,6 +1671,68 @@
       color: var(--text-muted);
       font-size: 0.84rem;
     }
+
+    /* Hide native browser scrollbar */
+  html {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+  }
+  
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+  
+  /* Custom Scrollbar (Starts strictly below the 58px header) */
+  .custom-scrollbar-track {
+    position: fixed;
+    top: 58px;
+    right: 4px;
+    bottom: 4px;
+    width: 7px;
+    z-index: 95;
+    border-radius: 999px;
+    background: transparent;
+    transition: background-color 0.16s ease, width 0.16s ease;
+  }
+  
+  .custom-scrollbar-track:hover,
+  .custom-scrollbar-track.dragging {
+    width: 9px;
+    background: rgba(255, 255, 255, 0.04);
+  }
+  
+  [data-theme="light"] .custom-scrollbar-track:hover,
+  [data-theme="light"] .custom-scrollbar-track.dragging {
+    background: rgba(24, 27, 34, 0.05);
+  }
+  
+  .custom-scrollbar-thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    min-height: 36px;
+    border-radius: 999px;
+    background: rgba(152, 162, 179, 0.36);
+    cursor: grab;
+    transition: background-color 0.16s ease;
+  }
+  
+  .custom-scrollbar-thumb:hover,
+  .custom-scrollbar-track.dragging .custom-scrollbar-thumb {
+    background: var(--accent);
+  }
+  
+  .custom-scrollbar-thumb:active {
+    cursor: grabbing;
+  }
+  
+  @media (pointer: coarse) {
+    .custom-scrollbar-track {
+      display: none;
+    }
+  }
   </style>
 </head>
 <body class="is-loading">
@@ -1691,6 +1753,11 @@
         <img src="/drivetrains/assets/logo.svg" onerror="this.onerror=null;this.src='assets/logo.svg';" alt="Subsystems Wiki Logo" />
         <span>Subsystems Wiki</span>
       </a>
+
+      <!-- Custom Scrollbar (Below Header) -->
+    <div class="custom-scrollbar-track" id="customScrollbarTrack" aria-hidden="true">
+      <div class="custom-scrollbar-thumb" id="customScrollbarThumb"></div>
+    </div>
 
       <div class="md-nav-wrap">
         <nav aria-label="Primary navigation">
@@ -2958,6 +3025,88 @@
         `;
       }
     })();
+
+    // Custom Scrollbar Controller (Strictly Below 58px Header)
+(function initCustomScrollbar() {
+  const track = document.getElementById('customScrollbarTrack');
+  const thumb = document.getElementById('customScrollbarThumb');
+  if (!track || !thumb) return;
+
+  let isDragging = false;
+  let dragStartY = 0;
+  let dragStartScrollTop = 0;
+
+  function updateThumb() {
+    const doc = document.documentElement;
+    const scrollHeight = doc.scrollHeight;
+    const clientHeight = doc.clientHeight;
+    const maxScroll = scrollHeight - clientHeight;
+
+    if (maxScroll <= 1) {
+      track.style.display = 'none';
+      return;
+    }
+
+    track.style.display = '';
+    const trackHeight = track.clientHeight;
+    const thumbHeight = Math.max(36, (clientHeight / scrollHeight) * trackHeight);
+    const maxThumbTop = trackHeight - thumbHeight;
+    const scrollRatio = window.scrollY / maxScroll;
+
+    thumb.style.height = `${thumbHeight}px`;
+    thumb.style.transform = `translateY(${scrollRatio * maxThumbTop}px)`;
+  }
+
+  thumb.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    isDragging = true;
+    dragStartY = e.clientY;
+    dragStartScrollTop = window.scrollY;
+    track.classList.add('dragging');
+    document.body.style.userSelect = 'none';
+  });
+
+  document.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    const doc = document.documentElement;
+    const maxScroll = doc.scrollHeight - doc.clientHeight;
+    const trackHeight = track.clientHeight;
+    const thumbHeight = thumb.offsetHeight;
+    const maxThumbTop = Math.max(1, trackHeight - thumbHeight);
+
+    const deltaY = e.clientY - dragStartY;
+    const scrollDelta = (deltaY / maxThumbTop) * maxScroll;
+    window.scrollTo({ top: dragStartScrollTop + scrollDelta, behavior: 'auto' });
+  });
+
+  document.addEventListener('mouseup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    track.classList.remove('dragging');
+    document.body.style.userSelect = '';
+  });
+
+  track.addEventListener('mousedown', (e) => {
+    if (e.target === thumb) return;
+    const rect = track.getBoundingClientRect();
+    const clickY = e.clientY - rect.top;
+    const thumbHeight = thumb.offsetHeight;
+    const maxThumbTop = Math.max(1, track.clientHeight - thumbHeight);
+    const targetThumbTop = Math.min(maxThumbTop, Math.max(0, clickY - thumbHeight / 2));
+
+    const doc = document.documentElement;
+    const maxScroll = doc.scrollHeight - doc.clientHeight;
+    window.scrollTo({ top: (targetThumbTop / maxThumbTop) * maxScroll, behavior: 'smooth' });
+  });
+
+  window.addEventListener('scroll', updateThumb, { passive: true });
+  window.addEventListener('resize', updateThumb);
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(updateThumb).observe(document.body);
+  }
+  updateThumb();
+})();
+    
   </script>
 </body>
 </html>
