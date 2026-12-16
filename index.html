@@ -536,7 +536,7 @@
       margin-left: 0.1rem;
     }
 
-    /* Hosting Strip */
+    /* Info Strip Box (Hosting & Articles Note) */
     .hosting-box {
       margin-top: 0.75rem;
       background: var(--bg-elevated);
@@ -554,23 +554,17 @@
       color: var(--text-muted);
     }
 
-    .stats-note {
-      margin-top: 0.8rem;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .stats-note a {
+    .hosting-box a {
       color: #7c90ff;
       font-weight: 600;
       text-decoration: none;
     }
 
-    [data-theme="light"] .stats-note a {
+    [data-theme="light"] .hosting-box a {
       color: #3f51b5;
     }
 
-    .stats-note a:hover {
+    .hosting-box a:hover {
       text-decoration: underline;
     }
 
@@ -1009,7 +1003,7 @@
             <div class="stat-label">Teams &amp; Builder Visits</div>
             <div class="view-counter-wrap">
               <span class="stat-value" id="viewCounter">--</span>
-              <span class="view-counter-unit">pageviews</span>
+              <span class="view-counter-unit">page views</span>
             </div>
           </div>
           <div class="sparkline-wrap">
@@ -1022,7 +1016,6 @@
               </defs>
               <path id="sparkArea" d="M0,38 L220,38 L220,44 L0,44 Z" fill="url(#sparkFill)" />
               <polyline id="sparkLine" fill="none" stroke="#526cfe" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="0,38 220,38" />
-              <circle id="sparkDot" cx="220" cy="38" r="3" fill="#526cfe" />
             </svg>
           </div>
         </div>
@@ -1143,9 +1136,9 @@
         </div>
       </div>
 
-      <p class="stats-note">
-        Want to see every planned and published subsystem? Check the <a href="/articles.html">Articles tab</a>.
-      </p>
+      <div class="hosting-box">
+        <span>Want to see every planned and published subsystem? Check the <a href="/articles.html">Articles tab</a>.</span>
+      </div>
     </section>
 
     <!-- GitHub Releases Section -->
@@ -1294,11 +1287,10 @@
       return bonus;
     }
 
-    // Render dynamic sparkline that spikes when new views are added
+    // Auto-updating sparkline that spikes when new views are added
     function renderSparkline(totalViews) {
       const sparkArea = document.getElementById('sparkArea');
       const sparkLine = document.getElementById('sparkLine');
-      const sparkDot = document.getElementById('sparkDot');
       if (!sparkArea || !sparkLine) return;
 
       const anchorHour = 499230;
@@ -1349,11 +1341,6 @@
 
       sparkLine.setAttribute('points', pointsStr);
       sparkArea.setAttribute('d', areaD);
-      if (sparkDot) {
-        const last = coords[coords.length - 1];
-        sparkDot.setAttribute('cx', last[0]);
-        sparkDot.setAttribute('cy', last[1]);
-      }
     }
 
     // Fetch real Cloudflare page views and top regions (with percentages) from /api/stats
@@ -1575,8 +1562,5 @@
       }
     })();
   </script>
-
-  <!-- Cloudflare Web Analytics -->
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_ACTUAL_TOKEN_HERE"}'></script>
 </body>
 </html>
