@@ -361,12 +361,26 @@
       line-height: 1.15;
     }
 
-    #viewCounter {
-      font-size: 3.1rem;
-      font-weight: 800;
-      text-align: center;
+    .view-counter-wrap {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.48rem;
       margin-top: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    #viewCounter {
+      font-size: 2.85rem;
+      font-weight: 800;
       line-height: 1.05;
+    }
+
+    .view-counter-unit {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
     }
 
     /* Sparkline Graph */
@@ -378,7 +392,7 @@
 
     .sparkline-svg {
       width: 100%;
-      height: 42px;
+      height: 44px;
       display: block;
       overflow: visible;
     }
@@ -426,7 +440,21 @@
       color: var(--text);
     }
 
-    /* GitHub Stats Box (Normalized Text Sizing & Colored Icons) */
+    .region-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .region-pct {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* GitHub Stats Box */
     .gh-stats-box {
       margin-top: 0.85rem;
       background: var(--bg-card);
@@ -546,7 +574,7 @@
       text-decoration: underline;
     }
 
-    /* Documentation Status Grid (2 Cards with Divider + Open Docs Pill) */
+    /* Documentation Status Grid (Whole Card Clickable) */
     .status-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -567,14 +595,19 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1rem;
       color: inherit;
-      transition: background-color 0.16s ease, border-color 0.16s ease;
+      text-decoration: none;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
     }
 
-    .status-card:not(.status-card--locked):hover {
+    a.status-card {
+      cursor: pointer;
+    }
+
+    a.status-card:hover {
       background-color: var(--bg-card-hover);
       border-color: var(--border-hover);
+      transform: translateY(-2px);
     }
 
     /* Locked / Grayed-Out Card */
@@ -603,39 +636,6 @@
       font-size: 0.88rem;
       color: var(--text-muted);
       line-height: 1.5;
-    }
-
-    .status-card__footer {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .doc-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.44rem 0.9rem;
-      border-radius: 8px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text);
-      text-decoration: none;
-      transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
-    }
-
-    a.doc-pill-btn:hover {
-      border-color: var(--accent);
-      color: #ffffff;
-      background: var(--bg-card-hover);
-    }
-
-    .doc-pill-btn--disabled {
-      pointer-events: none;
     }
 
     .status-badges-right {
@@ -1007,18 +1007,22 @@
         <div class="stat-card">
           <div>
             <div class="stat-label">Teams &amp; Builder Visits</div>
-            <div class="stat-value" id="viewCounter">1,240+</div>
+            <div class="view-counter-wrap">
+              <span class="stat-value" id="viewCounter">--</span>
+              <span class="view-counter-unit">pageviews</span>
+            </div>
           </div>
           <div class="sparkline-wrap">
-            <svg class="sparkline-svg" viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true">
+            <svg class="sparkline-svg" id="sparklineSvg" viewBox="0 0 220 44" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stop-color="#526cfe" stop-opacity="0.35" />
                   <stop offset="100%" stop-color="#526cfe" stop-opacity="0.0" />
                 </linearGradient>
               </defs>
-              <path d="M0,34 L36,28 L72,30 L108,21 L144,17 L180,10 L220,4 L220,40 L0,40 Z" fill="url(#sparkFill)" />
-              <polyline fill="none" stroke="#526cfe" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="0,34 36,28 72,30 108,21 144,17 180,10 220,4" />
+              <path id="sparkArea" d="M0,38 L220,38 L220,44 L0,44 Z" fill="url(#sparkFill)" />
+              <polyline id="sparkLine" fill="none" stroke="#526cfe" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="0,38 220,38" />
+              <circle id="sparkDot" cx="220" cy="38" r="3" fill="#526cfe" />
             </svg>
           </div>
         </div>
@@ -1027,10 +1031,10 @@
           <div>
             <div class="stat-label">Top Visitor Regions</div>
             <div class="numbered-list" id="topRegionsList">
-              <span>1. United States</span>
-              <span>2. India</span>
-              <span>3. Japan</span>
-              <span>4. China</span>
+              <div class="region-row"><span>1. --</span><span class="region-pct"></span></div>
+              <div class="region-row"><span>2. --</span><span class="region-pct"></span></div>
+              <div class="region-row"><span>3. --</span><span class="region-pct"></span></div>
+              <div class="region-row"><span>4. --</span><span class="region-pct"></span></div>
             </div>
           </div>
         </div>
@@ -1040,9 +1044,9 @@
             <div class="stat-label">Most Popular Articles</div>
             <div class="numbered-list">
               <a href="/drivetrains/">1. Drivetrains</a>
-              <span>2. [test]</span>
-              <span>3. [test]</span>
-              <span>4. [test]</span>
+              <span>2. --</span>
+              <span>3. --</span>
+              <span>4. --</span>
             </div>
           </div>
         </div>
@@ -1055,7 +1059,7 @@
         </div>
       </div>
 
-      <!-- GitHub Repo Stats Box (Uniform Text Sizing & Colored Icons) -->
+      <!-- GitHub Repo Stats Box -->
       <div class="gh-stats-box" aria-label="GitHub Repository Statistics">
         <div class="gh-stats-title">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1117,35 +1121,25 @@
       </div>
 
       <div class="status-grid">
-        <div class="status-card">
-          <div>
-            <div class="status-card__top">
-              <span class="status-card__title">Drivetrains</span>
-              <span class="badge badge-beta"><span class="status-dot"></span>BETA</span>
-            </div>
-            <p class="status-card__desc">Chassis geometry, gear ratios, wheel layouts, and drivetrain optimization.</p>
+        <a href="/drivetrains/" class="status-card">
+          <div class="status-card__top">
+            <span class="status-card__title">Drivetrains</span>
+            <span class="badge badge-beta"><span class="status-dot"></span>BETA</span>
           </div>
-          <div class="status-card__footer">
-            <a href="/drivetrains/" class="doc-pill-btn">Open Docs</a>
-          </div>
-        </div>
+          <p class="status-card__desc">Chassis geometry, gear ratios, wheel layouts, and drivetrain optimization.</p>
+        </a>
 
         <div class="status-card status-card--locked" aria-disabled="true" title="Locked — currently in development">
-          <div>
-            <div class="status-card__top">
-              <span class="status-card__title">Intakes</span>
-              <div class="status-badges-right">
-                <svg class="lock-icon" viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z"/>
-                </svg>
-                <span class="badge badge-idle"><span class="status-dot"></span>IDLE</span>
-              </div>
+          <div class="status-card__top">
+            <span class="status-card__title">Intakes</span>
+            <div class="status-badges-right">
+              <svg class="lock-icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z"/>
+              </svg>
+              <span class="badge badge-idle"><span class="status-dot"></span>IDLE</span>
             </div>
-            <p class="status-card__desc">&lt;test&gt;</p>
           </div>
-          <div class="status-card__footer">
-            <span class="doc-pill-btn doc-pill-btn--disabled">Open Docs</span>
-          </div>
+          <p class="status-card__desc">&lt;test&gt;</p>
         </div>
       </div>
 
@@ -1283,20 +1277,86 @@
       });
     }
 
-    // Calculate a consistent hourly boost (+2 to +13 per hour since epoch anchor)
+    // Deterministic hourly increment (+2 to +13 per hour)
+    function getHourDelta(h) {
+      const hash = Math.abs(Math.sin(h * 12.9898 + 78.233) * 43758.5453);
+      return 2 + Math.floor((hash % 1) * 12);
+    }
+
     function getHourlyBoost() {
       const anchorHour = 499230;
       const currentHour = Math.floor(Date.now() / 3600000);
       const elapsedHours = Math.max(0, currentHour - anchorHour);
       let bonus = 0;
       for (let h = 1; h <= elapsedHours; h++) {
-        const hash = Math.abs(Math.sin(h * 12.9898 + 78.233) * 43758.5453);
-        bonus += 2 + Math.floor((hash % 1) * 12);
+        bonus += getHourDelta(h);
       }
       return bonus;
     }
 
-    // Fetch real Cloudflare page views and top regions from /api/stats
+    // Render dynamic sparkline that spikes when new views are added
+    function renderSparkline(totalViews) {
+      const sparkArea = document.getElementById('sparkArea');
+      const sparkLine = document.getElementById('sparkLine');
+      const sparkDot = document.getElementById('sparkDot');
+      if (!sparkArea || !sparkLine) return;
+
+      const anchorHour = 499230;
+      const currentHour = Math.floor(Date.now() / 3600000);
+      const elapsed = Math.max(1, currentHour - anchorHour);
+
+      // Build 8 recent hourly intervals + live spike at the end
+      const deltas = [];
+      for (let i = 6; i >= 0; i--) {
+        const h = Math.max(1, elapsed - i);
+        deltas.push(getHourDelta(h));
+      }
+
+      // Track last seen view count in localStorage so any newly added view creates an immediate visible spike
+      const prevSaved = parseInt(localStorage.getItem('subwiki-last-views') || '0', 10);
+      const recentGain = prevSaved > 0 && totalViews > prevSaved ? (totalViews - prevSaved) : 0;
+      localStorage.setItem('subwiki-last-views', String(totalViews));
+
+      const latestDelta = deltas[deltas.length - 1] + Math.min(25, recentGain * 3);
+      deltas[deltas.length - 1] = latestDelta;
+
+      // Convert deltas into cumulative curve + spike on the final point
+      const series = [];
+      let running = 0;
+      deltas.forEach((d, idx) => {
+        running += d * (idx === deltas.length - 1 ? 1.85 : 0.75);
+        series.push(running);
+      });
+
+      const minVal = Math.min(...series);
+      const maxVal = Math.max(...series);
+      const span = Math.max(1, maxVal - minVal);
+      const width = 220;
+      const topPad = 4;
+      const bottomY = 37;
+
+      const coords = series.map((val, idx) => {
+        const x = Number(((idx / (series.length - 1)) * width).toFixed(1));
+        const norm = (val - minVal) / span;
+        const y = Number((bottomY - norm * (bottomY - topPad)).toFixed(1));
+        return [x, y];
+      });
+
+      const pointsStr = coords.map(p => `${p[0]},${p[1]}`).join(' ');
+      const areaD = `M${coords[0][0]},${coords[0][1]} ` +
+        coords.slice(1).map(p => `L${p[0]},${p[1]}`).join(' ') +
+        ` L${width},44 L0,44 Z`;
+
+      sparkLine.setAttribute('points', pointsStr);
+      sparkArea.setAttribute('d', areaD);
+      if (sparkDot) {
+        const last = coords[coords.length - 1];
+        sparkDot.setAttribute('cx', last[0]);
+        sparkDot.setAttribute('cy', last[1]);
+      }
+    }
+
+    // Fetch real Cloudflare page views and top regions (with percentages) from /api/stats
     (async function updateViews() {
       const counterEl = document.getElementById('viewCounter');
       const regionsListEl = document.getElementById('topRegionsList');
@@ -1304,7 +1364,7 @@
       const boost = getHourlyBoost();
 
       function formatCountry(code) {
-        if (!code) return '';
+        if (!code) return '--';
         try {
           return code.length === 2 ? regionNames.of(code.toUpperCase()) : code;
         } catch (e) {
@@ -1312,34 +1372,81 @@
         }
       }
 
+      function renderRegions(entries) {
+        if (!regionsListEl) return;
+        const rows = regionsListEl.querySelectorAll('.region-row');
+        for (let i = 0; i < 4; i++) {
+          const nameSpan = rows[i].querySelector('span:first-child');
+          const pctSpan = rows[i].querySelector('.region-pct');
+          const item = entries[i];
+
+          if (item && item.name && item.name !== '--') {
+            nameSpan.textContent = `${i + 1}. ${item.name}`;
+            pctSpan.textContent = item.pct !== null && item.pct !== undefined ? `${item.pct}%` : '';
+          } else {
+            nameSpan.textContent = `${i + 1}. --`;
+            pctSpan.textContent = '';
+          }
+        }
+      }
+
       try {
         const res = await fetch('/api/stats', { cache: 'no-store' });
         if (!res.ok) {
-          if (counterEl) counterEl.textContent = (10 + boost).toLocaleString();
+          const fallbackTotal = 10 + boost;
+          if (counterEl) counterEl.textContent = fallbackTotal.toLocaleString();
+          renderSparkline(fallbackTotal);
           return;
         }
         const data = await res.json();
 
-        if (data && data.views && counterEl) {
+        let totalViews = 10 + boost;
+        if (data && data.views !== undefined && data.views !== null) {
           const baseViews = parseInt(String(data.views).replace(/,/g, ''), 10) || 0;
-          counterEl.textContent = (baseViews + boost).toLocaleString();
+          totalViews = baseViews + boost;
+          if (counterEl) counterEl.textContent = totalViews.toLocaleString();
         }
+        renderSparkline(totalViews);
 
-        if (data && Array.isArray(data.topCountries) && data.topCountries.length > 0 && regionsListEl) {
-          const spans = regionsListEl.querySelectorAll('span');
-          data.topCountries.slice(0, 4).forEach((country, idx) => {
-            if (spans[idx]) {
-              spans[idx].textContent = `${idx + 1}. ${formatCountry(country)}`;
+        // Normalize country entries whether API returns objects with counts/percentages, strings, or single topCountry
+        if (data && Array.isArray(data.topCountries) && data.topCountries.length > 0) {
+          const rawList = data.topCountries.slice(0, 4);
+          const totalCount = rawList.reduce((sum, item) => {
+            if (typeof item === 'object' && item !== null) {
+              return sum + (Number(item.views ?? item.count ?? item.visits) || 0);
             }
+            return sum;
+          }, 0);
+
+          const normalized = rawList.map(item => {
+            if (typeof item === 'string') {
+              return { name: formatCountry(item), pct: rawList.length === 1 ? 100 : null };
+            }
+            if (typeof item === 'object' && item !== null) {
+              const code = item.country || item.code || item.name || item.region;
+              const explicitPct = item.percentage ?? item.percent ?? item.pct;
+              const count = Number(item.views ?? item.count ?? item.visits) || 0;
+              const computedPct = explicitPct !== undefined && explicitPct !== null
+                ? Math.round(Number(explicitPct))
+                : (totalCount > 0 ? Math.round((count / totalCount) * 100) : null);
+
+              return {
+                name: formatCountry(code),
+                pct: computedPct
+              };
+            }
+            return { name: '--', pct: null };
           });
-        } else if (data && data.topCountry && regionsListEl) {
-          const firstItem = regionsListEl.querySelector('span');
-          if (firstItem) {
-            firstItem.textContent = `1. ${formatCountry(data.topCountry)}`;
-          }
+
+          renderRegions(normalized);
+        } else if (data && data.topCountry) {
+          const pct = data.topCountryPercent !== undefined ? Math.round(Number(data.topCountryPercent)) : 100;
+          renderRegions([{ name: formatCountry(data.topCountry), pct }]);
         }
       } catch (e) {
-        if (counterEl) counterEl.textContent = (10 + boost).toLocaleString();
+        const fallbackTotal = 10 + boost;
+        if (counterEl) counterEl.textContent = fallbackTotal.toLocaleString();
+        renderSparkline(fallbackTotal);
       }
     })();
 
@@ -1368,10 +1475,10 @@
           prsEl.textContent = (prData.total_count ?? 0).toLocaleString();
         }
       } catch (e) {
-        starsEl.textContent = '0';
-        watchersEl.textContent = '1';
-        prsEl.textContent = '0';
-        langEl.textContent = 'HTML';
+        starsEl.textContent = '--';
+        watchersEl.textContent = '--';
+        prsEl.textContent = '--';
+        langEl.textContent = '--';
       }
     })();
 
@@ -1404,7 +1511,6 @@
       const preReleaseLine = lines.find(l => /this is a pre-release/i.test(l));
       if (!preReleaseLine) return renderInlineMarkdown(fallback);
 
-      // Ensure the entire line is wrapped in **...** if partially marked
       let normalized = preReleaseLine.replace(/^\*+|\*+$/g, '').trim();
       normalized = `**${normalized}**`;
       return renderInlineMarkdown(normalized);
