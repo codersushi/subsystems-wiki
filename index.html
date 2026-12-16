@@ -285,12 +285,12 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1rem 1.2rem;
+      padding: 1.05rem 1.25rem;
       margin-bottom: 2.35rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1.15rem;
+      gap: 1.25rem;
       flex-wrap: wrap;
     }
 
@@ -310,11 +310,15 @@
     }
 
     .tip-heading {
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--text-muted);
+      color: #7c90ff;
+    }
+
+    [data-theme="light"] .tip-heading {
+      color: #3f51b5;
     }
 
     .topic-tag {
@@ -330,9 +334,10 @@
     }
 
     .tip-text {
-      font-size: 0.9rem;
+      font-size: 0.91rem;
+      font-style: italic;
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.52;
     }
 
     .tip-text strong {
@@ -340,21 +345,18 @@
       color: var(--text);
     }
 
-    .tip-link {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: #7c90ff;
-      text-decoration: none;
-      white-space: nowrap;
+    .tip-credit {
+      font-size: 0.81rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 0.05rem;
+    }
+
+    .tip-btn {
       flex-shrink: 0;
-    }
-
-    [data-theme="light"] .tip-link {
-      color: #3f51b5;
-    }
-
-    .tip-link:hover {
-      text-decoration: underline;
+      white-space: nowrap;
+      padding: 0.55rem 1rem;
+      font-size: 0.86rem;
     }
 
     /* Sections */
@@ -1071,11 +1073,12 @@
           <span class="topic-tag" id="tipTag">Drivetrain</span>
         </div>
         <p class="tip-text" id="tipText">
-          Spin every drivetrain wheel by hand with the motor disconnected, and if it stops in under two seconds, check for pinched shaft collars or bent axles before progressing on the build.
+          "Spin every drivetrain wheel by hand with the motor disconnected, and if it stops in under two seconds, check for pinched shaft collars or bent axles before progressing on the build."
         </p>
+        <div class="tip-credit" id="tipCredit">- Vextronix | 13155U</div>
       </div>
 
-      <a href="/drivetrains/" class="tip-link" id="tipLink">Read Guide →</a>
+      <a href="/drivetrains/" class="btn btn-secondary tip-btn" id="tipLink">Read Guide →</a>
     </section>
 
     <!-- Wiki Stats & Popular Guides Section -->
@@ -1367,38 +1370,45 @@
       const tips = [
         {
           tag: 'Drivetrain',
-          html: 'Spin every drivetrain wheel by hand with the motor disconnected, and if it stops in under two seconds, check for pinched shaft collars or bent axles before progressing on the build.',
+          html: '"Spin every drivetrain wheel by hand with the motor disconnected, and if it stops in under two seconds, check for pinched shaft collars or bent axles before progressing on the build."',
+          credit: '- Vextronix | 13155U',
           link: '/drivetrains/'
         },
         {
           tag: 'Drivetrain',
-          html: 'Use Omni Wheels for all 4 (or 6) of your drivetrain wheels to allow for drifting and more advanced maneuverability!',
+          html: '"Use Omni Wheels for all 4 (or 6) of your drivetrain wheels to allow for drifting and more advanced maneuverability!"',
+          credit: '- Vextronix | 13155U',
           link: '/drivetrains/'
         },
         {
           tag: 'Drivetrain',
-          html: 'Use the <strong>Rule of Three</strong> when building the chassis structure: a minimum of two full-length braces and at least one inner-width brace.',
+          html: '"Use the <strong>Rule of Three</strong> when building the chassis structure: a minimum of two full-length braces and at least one inner-width brace."',
+          credit: '- Vextronix | 13155U',
           link: '/drivetrains/'
         },
         {
           tag: 'Drivetrain',
-          html: 'Using a 1:2 or 1:2.5 overdrive gear ratio provides strong acceleration for the drivetrain without causing overheating.',
+          html: '"Using a 1:2 or 1:2.5 overdrive gear ratio provides strong acceleration for the drivetrain without causing overheating."',
+          credit: '- Vextronix | 13155U',
           link: '/drivetrains/'
         },
         {
           tag: 'Drivetrain',
-          html: 'Mount the brain and motors as low as possible on the chassis to keep the CoG low and prevent tipping.',
+          html: '"Mount the brain and motors as low as possible on the chassis to keep the CoG low and prevent tipping."',
+          credit: '- Vextronix | 13155U',
           link: '/drivetrains/'
         },
         {
           tag: 'Drivetrain',
-          html: 'Leave a paper-thin gap between shaft collars and structural beams, as pressing collars flush against beams can cause friction.',
+          html: '"Leave a paper-thin gap between shaft collars and structural beams, as pressing collars flush against beams can cause friction."',
+          credit: '- Vextronix | 13155U',
           link: '/drivetrains/'
         }
       ];
 
       const tagEl = document.getElementById('tipTag');
       const textEl = document.getElementById('tipText');
+      const creditEl = document.getElementById('tipCredit');
       const linkEl = document.getElementById('tipLink');
 
       const prevIdx = parseInt(sessionStorage.getItem('subwiki-tip-idx') || '-1', 10);
@@ -1411,6 +1421,7 @@
       const tip = tips[idx];
       if (tagEl) tagEl.textContent = tip.tag;
       if (textEl) textEl.innerHTML = tip.html;
+      if (creditEl) creditEl.textContent = tip.credit;
       if (linkEl) linkEl.href = tip.link;
     })();
 
