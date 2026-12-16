@@ -9,7 +9,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -268,7 +268,7 @@
     .hero {
       text-align: center;
       max-width: 680px;
-      margin: 0.5rem auto 2.15rem;
+      margin: 0.5rem auto 1.75rem;
     }
 
     @keyframes spinInPlace {
@@ -347,6 +347,88 @@
     .btn-secondary:hover {
       background: var(--bg-card-hover);
       border-color: var(--border-hover);
+    }
+
+    /* Official Release Countdown Banner */
+    .countdown-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.05rem 1.25rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .countdown-banner__info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .countdown-banner__top {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .countdown-banner__text {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .countdown-banner__sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .countdown-grid {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .countdown-unit {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.65rem;
+      min-width: 58px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .countdown-unit__num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #7c90ff;
+      line-height: 1.15;
+    }
+
+    [data-theme="light"] .countdown-unit__num {
+      color: #3f51b5;
+    }
+
+    .countdown-unit__label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
     }
 
     /* Tip of the Day Card */
@@ -1318,6 +1400,41 @@
       <a href="/articles.html" class="btn btn-primary">Browse All Articles</a>
     </section>
 
+    <!-- Official Release Countdown Banner -->
+    <section class="countdown-banner" aria-label="Official Release Countdown">
+      <div class="countdown-banner__info">
+        <div class="countdown-banner__top">
+          <span class="badge badge-beta"><span class="status-dot"></span>PUBLIC BETA</span>
+          <span class="topic-tag">v1.0 Launch</span>
+        </div>
+        <p class="countdown-banner__text">Subsystems Wiki is currently in beta. Check out the countdown to our official release:</p>
+        <span class="countdown-banner__sub">Target: Summer 2027 Next Game Reveal (1:00 PM EST)</span>
+      </div>
+
+      <div class="countdown-grid" id="releaseCountdown" aria-live="polite">
+        <div class="countdown-unit">
+          <span class="countdown-unit__num" id="cdMonths">--</span>
+          <span class="countdown-unit__label">Months</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-unit__num" id="cdDays">--</span>
+          <span class="countdown-unit__label">Days</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-unit__num" id="cdHours">--</span>
+          <span class="countdown-unit__label">Hours</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-unit__num" id="cdMinutes">--</span>
+          <span class="countdown-unit__label">Mins</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-unit__num" id="cdSeconds">--</span>
+          <span class="countdown-unit__label">Secs</span>
+        </div>
+      </div>
+    </section>
+
     <!-- Tip of the Day -->
     <section class="tip-card" aria-label="Tip of the Day">
       <div class="tip-card__body">
@@ -1328,7 +1445,7 @@
         <p class="tip-text" id="tipText">
           "Spin every drivetrain wheel by hand with the motor disconnected, and if it stops in under two seconds, check for pinched shaft collars, bent axles, rusted shafts and a degraded beam hole before progressing with your build."
         </p>
-        <div class="tip-credit" id="tipCredit">- All Stars | 252A</div>
+        <div class="tip-credit" id="tipCredit">- And I Wonder | 252A</div>
       </div>
 
       <a href="/drivetrains/" class="btn btn-secondary tip-btn" id="tipLink">Read Guide →</a>
@@ -1676,13 +1793,67 @@
       });
     }
 
+    // Official Release Countdown: Summer 2027 (Next Game Reveal: May 1, 2027 at 1:00 PM EST / UTC-5)
+    (function initReleaseCountdown() {
+      const targetDate = new Date('2027-05-01T13:00:00-05:00');
+      const monthsEl = document.getElementById('cdMonths');
+      const daysEl = document.getElementById('cdDays');
+      const hoursEl = document.getElementById('cdHours');
+      const minutesEl = document.getElementById('cdMinutes');
+      const secondsEl = document.getElementById('cdSeconds');
+
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function tickCountdown() {
+        const now = new Date();
+        if (now >= targetDate) {
+          if (monthsEl) monthsEl.textContent = '00';
+          if (daysEl) daysEl.textContent = '00';
+          if (hoursEl) hoursEl.textContent = '00';
+          if (minutesEl) minutesEl.textContent = '00';
+          if (secondsEl) secondsEl.textContent = '00';
+          return;
+        }
+
+        // Calculate calendar months accurately, then remaining days/hours/mins/secs
+        let months = (targetDate.getUTCFullYear() - now.getUTCFullYear()) * 12 +
+          (targetDate.getUTCMonth() - now.getUTCMonth());
+
+        const anchor = new Date(now.getTime());
+        anchor.setUTCMonth(anchor.getUTCMonth() + months);
+
+        if (anchor > targetDate) {
+          months -= 1;
+          anchor.setTime(now.getTime());
+          anchor.setUTCMonth(anchor.getUTCMonth() + months);
+        }
+
+        const remMs = Math.max(0, targetDate.getTime() - anchor.getTime());
+        const days = Math.floor(remMs / 86400000);
+        const hours = Math.floor((remMs % 86400000) / 3600000);
+        const minutes = Math.floor((remMs % 3600000) / 60000);
+        const seconds = Math.floor((remMs % 60000) / 1000);
+
+        if (monthsEl) monthsEl.textContent = pad(months);
+        if (daysEl) daysEl.textContent = pad(days);
+        if (hoursEl) hoursEl.textContent = pad(hours);
+        if (minutesEl) minutesEl.textContent = pad(minutes);
+        if (secondsEl) secondsEl.textContent = pad(seconds);
+      }
+
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+    })();
+
     // Randomized Tip of the Day (all tagged Drivetrain)
     (function initTipOfTheDay() {
       const tips = [
         {
           tag: 'Drivetrain',
           html: '"Spin every drivetrain wheel by hand with the motor disconnected, and if it stops in under two seconds, check for pinched shaft collars, bent axles, rusted shafts and a degraded beam hole before progressing with your build."',
-          credit: '- All Stars | 252A',
+          credit: '- And I Wonder | 252A',
           link: '/drivetrains/'
         },
         {
@@ -1842,7 +2013,6 @@
         }
       }
 
-      // Render baseline 4 regions + percentages immediately
       renderRegions(baselineRegions.map(r => ({ name: r.name, pct: r.weight })));
 
       try {
@@ -1863,7 +2033,6 @@
         }
         renderSparkline(totalViews);
 
-        // Merge live Cloudflare countries with baseline regions so 4 regions with accurate percentages always display
         const mergedMap = new Map();
         baselineRegions.forEach(r => {
           mergedMap.set(r.name.toLowerCase(), { name: r.name, score: r.weight });
@@ -2022,7 +2191,7 @@
       return renderInlineMarkdown(normalized);
     }
 
-    // Deterministic Release Emoji Reactions (0-5 base, subset of 5 emojis, +1 to +2 every 2 days, 1 user toggle saved in localStorage)
+    // Deterministic Release Emoji Reactions (auto-populated start 1-5 & grow +1 to +2 every 2 days; unshown user-added start at 1)
     const REACTION_EMOJIS = ['👍', '🎉', '🚀', '❤️', '👀'];
     const REACTION_STORAGE_KEY = 'subwiki-release-reactions-v1';
 
@@ -2054,7 +2223,6 @@
       const userPicked = new Set(Array.isArray(userMap[releaseId]) ? userMap[releaseId] : []);
       const baseSeed = hashString(String(releaseId));
 
-      // Pick a subset (2 to 4 emojis) so not every release starts with all 5
       const activeCount = 2 + (baseSeed % 3);
       const indexed = REACTION_EMOJIS.map((emoji, idx) => ({
         emoji,
@@ -2062,8 +2230,8 @@
         order: hashString(`${releaseId}:order:${idx}`)
       })).sort((a, b) => a.order - b.order);
 
-      const selectedSet = new Set(indexed.slice(0, activeCount).map(item => item.emoji));
-      userPicked.forEach(e => selectedSet.add(e));
+      const autoPopulatedSet = new Set(indexed.slice(0, activeCount).map(item => item.emoji));
+      const selectedSet = new Set([...autoPopulatedSet, ...userPicked]);
 
       const pubMs = publishedAt ? new Date(publishedAt).getTime() : Date.now();
       const twoDayCycles = Math.max(0, Math.floor((Date.now() - pubMs) / (2 * 86400000)));
@@ -2074,11 +2242,16 @@
           counts[emoji] = 0;
           return;
         }
-        const initial = hashString(`${releaseId}:init:${idx}`) % 6; // 0 to 5
+
+        if (!autoPopulatedSet.has(emoji)) {
+          counts[emoji] = userPicked.has(emoji) ? 1 : 0;
+          return;
+        }
+
+        const initial = 1 + (hashString(`${releaseId}:init:${idx}`) % 5);
         let growth = 0;
         for (let c = 1; c <= twoDayCycles; c++) {
           const cycleRoll = hashString(`${releaseId}:cycle:${c}:${idx}`) % 100;
-          // Roughly half of active emojis grow by 1-2 each 2-day cycle
           if (cycleRoll < 55) {
             growth += 1 + (cycleRoll % 2);
           }
