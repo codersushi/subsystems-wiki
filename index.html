@@ -7,6 +7,16 @@
   <meta name="description" content="Student-built and maintained robotics documentation that breaks down VEX IQ engineering principles, coding strategies, and build techniques into clear guides for any team." />
   <link rel="icon" type="image/svg+xml" href="/drivetrains/assets/favicon.svg" />
 
+  <script>
+    // Apply saved theme immediately before first paint so the loading screen matches
+    (function () {
+      try {
+        var saved = localStorage.getItem('subwiki-theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -62,6 +72,90 @@
       color: var(--text);
       line-height: 1.55;
       transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    body.is-loading {
+      overflow: hidden;
+    }
+
+    /* Custom 1-Second Loading Screen */
+    @keyframes loaderRingSpin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes loaderPulseText {
+      0%, 100% {
+        opacity: 0.55;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    .page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.15rem;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .page-loader.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-emblem-box {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loader-spinner-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid rgba(82, 108, 254, 0.2);
+      border-top-color: var(--accent);
+      border-right-color: var(--accent);
+      animation: loaderRingSpin 0.85s linear infinite;
+    }
+
+    .loader-favicon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .loader-splash-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      animation: loaderPulseText 1s ease-in-out infinite;
     }
 
     /* Condensed Single-Bar Header + Mobile Drawer */
@@ -556,7 +650,7 @@
       flex-shrink: 0;
     }
 
-    .tip-heading {
+    .topic-tag {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
       font-weight: 600;
@@ -568,27 +662,10 @@
       line-height: 1.3;
     }
 
-    [data-theme="light"] .tip-heading {
+    [data-theme="light"] .topic-tag {
       color: #0969da;
       background: rgba(9, 105, 218, 0.12);
       border-color: rgba(9, 105, 218, 0.3);
-    }
-
-    .topic-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      background: rgba(31, 111, 235, 0.08);
-      border: 1px solid rgba(31, 111, 235, 0.25);
-      padding: 0.13rem 0.5rem;
-      border-radius: 6px;
-      line-height: 1.3;
-    }
-
-    [data-theme="light"] .topic-tag {
-      background: rgba(9, 105, 218, 0.06);
-      border-color: rgba(9, 105, 218, 0.22);
     }
 
     .tip-text {
@@ -1593,7 +1670,16 @@
     }
   </style>
 </head>
-<body>
+<body class="is-loading">
+
+  <!-- 1-Second Custom Loading Screen -->
+  <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Loading Subsystems Wiki">
+    <div class="loader-emblem-box">
+      <div class="loader-spinner-ring" aria-hidden="true"></div>
+      <img src="/drivetrains/assets/favicon.svg" onerror="this.onerror=null;this.src='assets/favicon.svg';" alt="Subsystems Wiki Logo" class="loader-favicon" />
+    </div>
+    <div class="loader-splash-text">...loading subsystems...</div>
+  </div>
 
   <!-- Condensed Single-Row Header -->
   <header class="md-header">
@@ -1865,7 +1951,7 @@
         </div>
       </div>
 
-      <!-- Tip of the Day (GitHub Note Flavor Callout) -->
+      <!-- Tip of the Day (GitHub Note Flavor Callout with "Tip of the Day" Header) -->
       <div class="tip-card" aria-label="Tip of the Day">
         <div class="tip-card__body">
           <div class="tip-card__header">
@@ -1873,9 +1959,8 @@
               <svg viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/>
               </svg>
-              <span>Note</span>
+              <span>Tip of the Day</span>
             </span>
-            <span class="tip-heading">Tip of the Day</span>
             <span class="topic-tag" id="tipTag">Drivetrain</span>
           </div>
           <p class="tip-text" id="tipText">
@@ -1986,6 +2071,20 @@
   </footer>
 
   <script>
+    // 1-Second Custom Loading Screen
+    (function initPageLoader() {
+      const loader = document.getElementById('pageLoader');
+      if (!loader) return;
+
+      setTimeout(() => {
+        loader.classList.add('fade-out');
+        document.body.classList.remove('is-loading');
+        setTimeout(() => {
+          loader.remove();
+        }, 320);
+      }, 1000);
+    })();
+
     // Light / Dark Mode Toggle
     const htmlEl = document.documentElement;
     const toggleBtn = document.getElementById('themeToggle');
