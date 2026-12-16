@@ -78,7 +78,7 @@
       max-width: 1080px;
       margin: 0 auto;
       padding: 0 1.25rem;
-      height: 58px;
+      height: 54px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -99,8 +99,8 @@
     }
 
     .md-brand img {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       object-fit: contain;
       display: block;
     }
@@ -265,14 +265,14 @@
     .container {
       max-width: 1020px;
       margin: 0 auto;
-      padding: 1.65rem 1.25rem 2.25rem;
+      padding: 1.15rem 1.25rem 2.25rem;
     }
 
-    /* Hero */
+    /* Hero (Proportionally tightened so Beta Box fits completely in viewport) */
     .hero {
       text-align: center;
       max-width: 680px;
-      margin: 0.25rem auto 1.95rem;
+      margin: 0 auto 1.25rem;
     }
 
     @keyframes spinInPlace {
@@ -288,12 +288,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.6rem;
     }
 
     .hero-logo {
-      width: 84px;
-      height: 84px;
+      width: 72px;
+      height: 72px;
       object-fit: contain;
       border: none;
       animation: spinInPlace 22s linear infinite;
@@ -301,27 +301,28 @@
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      font-size: clamp(1.9rem, 4.2vw, 2.65rem);
       font-weight: 800;
       letter-spacing: -0.03em;
-      margin-bottom: 0.7rem;
-      line-height: 1.15;
+      margin-bottom: 0.5rem;
+      line-height: 1.12;
     }
 
     .hero p {
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       color: var(--text-muted);
-      margin-bottom: 1.35rem;
+      margin-bottom: 0.95rem;
+      line-height: 1.5;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.62rem 1.15rem;
+      padding: 0.58rem 1.1rem;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       text-decoration: none;
       cursor: pointer;
       transition: background-color 0.16s ease, border-color 0.16s ease, filter 0.16s ease;
@@ -353,18 +354,18 @@
       border-color: var(--border-hover);
     }
 
-    /* Official Release Countdown Banner (Below Hero, Above Tip of the Day) */
+    /* Official Release Countdown Banner (Below Hero, fits cleanly in viewport) */
     .countdown-banner {
       background: rgba(210, 153, 34, 0.1);
       border: 1px solid rgba(210, 153, 34, 0.38);
       border-left: 4px solid #d29922;
       border-radius: 10px;
-      padding: 1.05rem 1.25rem;
-      margin-bottom: 1.15rem;
+      padding: 0.88rem 1.15rem;
+      margin-bottom: 2.15rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1.25rem;
+      gap: 1.1rem;
       flex-wrap: wrap;
     }
 
@@ -377,7 +378,7 @@
     .countdown-banner__info {
       display: flex;
       flex-direction: column;
-      gap: 0.38rem;
+      gap: 0.28rem;
       flex: 1;
       min-width: 240px;
     }
@@ -405,20 +406,20 @@
     }
 
     .gh-warning-badge svg {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       fill: currentColor;
       flex-shrink: 0;
     }
 
     .countdown-banner__tag {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 600;
       color: #e3b341;
       background: rgba(210, 153, 34, 0.16);
       border: 1px solid rgba(210, 153, 34, 0.35);
-      padding: 0.14rem 0.5rem;
+      padding: 0.12rem 0.48rem;
       border-radius: 6px;
       line-height: 1.3;
     }
@@ -430,14 +431,14 @@
     }
 
     .countdown-banner__text {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
     .countdown-banner__sub {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
 
@@ -453,7 +454,7 @@
     .countdown-grid {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
     }
 
@@ -461,8 +462,8 @@
       background: rgba(210, 153, 34, 0.08);
       border: 1px solid rgba(210, 153, 34, 0.3);
       border-radius: 8px;
-      padding: 0.45rem 0.65rem;
-      min-width: 58px;
+      padding: 0.4rem 0.6rem;
+      min-width: 55px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -477,7 +478,7 @@
 
     .countdown-unit__num {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 700;
       color: #e3b341;
       line-height: 1.15;
@@ -488,21 +489,21 @@
     }
 
     .countdown-unit__label {
-      font-size: 0.65rem;
+      font-size: 0.63rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--text-muted);
-      margin-top: 0.15rem;
+      margin-top: 0.12rem;
     }
 
-    /* Tip of the Day Card */
+    /* Tip of the Day Card (Nested inside Documentation Status) */
     .tip-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1.05rem 1.25rem;
-      margin-bottom: 2.35rem;
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.85rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -513,7 +514,7 @@
     .tip-card__body {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.32rem;
       flex: 1;
       min-width: 250px;
     }
@@ -550,10 +551,10 @@
     }
 
     .tip-text {
-      font-size: 0.91rem;
+      font-size: 0.9rem;
       font-style: italic;
       color: var(--text);
-      line-height: 1.52;
+      line-height: 1.5;
     }
 
     .tip-text strong {
@@ -562,7 +563,7 @@
     }
 
     .tip-credit {
-      font-size: 0.81rem;
+      font-size: 0.8rem;
       font-weight: 500;
       color: var(--text-muted);
       margin-top: 0.05rem;
@@ -577,8 +578,8 @@
 
     /* Sections */
     .section {
-      margin-bottom: 2.35rem;
-      scroll-margin-top: 78px;
+      margin-bottom: 2.3rem;
+      scroll-margin-top: 74px;
     }
 
     .section:last-child {
@@ -1594,7 +1595,7 @@
       <a href="/articles.html" class="btn btn-primary">Browse All Articles</a>
     </section>
 
-    <!-- Official Release Countdown Box (Underneath Title, Above Tip of the Day) -->
+    <!-- Official Release Countdown Box (Fits completely within the viewport) -->
     <section class="countdown-banner" aria-label="Official Release Countdown">
       <div class="countdown-banner__info">
         <div class="countdown-banner__top">
@@ -1632,22 +1633,6 @@
           <span class="countdown-unit__label">Secs</span>
         </div>
       </div>
-    </section>
-
-    <!-- Tip of the Day -->
-    <section class="tip-card" aria-label="Tip of the Day">
-      <div class="tip-card__body">
-        <div class="tip-card__header">
-          <span class="tip-heading">Tip of the Day</span>
-          <span class="topic-tag" id="tipTag">Drivetrain</span>
-        </div>
-        <p class="tip-text" id="tipText">
-          "Spin every drivetrain wheel by hand with the motor disconnected, and if it stops in under two seconds, check for pinched shaft collars, bent axles, rusted shafts and a degraded beam hole before progressing with your build."
-        </p>
-        <div class="tip-credit" id="tipCredit">- And I Wonder | 252A</div>
-      </div>
-
-      <a href="/drivetrains/" class="btn btn-secondary tip-btn" id="tipLink">Read Guide →</a>
     </section>
 
     <!-- Wiki Stats & Popular Guides Section -->
@@ -1778,7 +1763,7 @@
       </div>
     </section>
 
-    <!-- Documentation Status Section -->
+    <!-- Documentation Status Section (Includes Tip of the Day) -->
     <section class="section" data-nav-section="Documentation Status" aria-labelledby="article-status-heading">
       <div class="section-header">
         <div>
@@ -1786,6 +1771,22 @@
           <p>Current publishing progress across VEX IQ subsystem guides.</p>
         </div>
         <span class="section-side-tag">Stable &amp; Beta Builds</span>
+      </div>
+
+      <!-- Tip of the Day -->
+      <div class="tip-card" aria-label="Tip of the Day">
+        <div class="tip-card__body">
+          <div class="tip-card__header">
+            <span class="tip-heading">Tip of the Day</span>
+            <span class="topic-tag" id="tipTag">Drivetrain</span>
+          </div>
+          <p class="tip-text" id="tipText">
+            "Spin every drivetrain wheel by hand with the motor disconnected, and if it stops in under two seconds, check for pinched shaft collars, bent axles, rusted shafts and a degraded beam hole before progressing with your build."
+          </p>
+          <div class="tip-credit" id="tipCredit">- And I Wonder | 252A</div>
+        </div>
+
+        <a href="/drivetrains/" class="btn btn-secondary tip-btn" id="tipLink">Read Guide →</a>
       </div>
 
       <div class="status-grid">
