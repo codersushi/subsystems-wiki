@@ -8,9 +8,16 @@
   <link rel="icon" type="image/svg+xml" href="/drivetrains/assets/favicon.svg" />
 
   <script>
-    // Apply saved theme immediately before first paint so the loading screen matches
+    // Apply saved theme immediately and force scroll position to the top of the page
     (function () {
       try {
+        if ('scrollRestoration' in history) {
+          history.scrollRestoration = 'manual';
+        }
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        window.scrollTo(0, 0);
         var saved = localStorage.getItem('subwiki-theme') || 'dark';
         document.documentElement.setAttribute('data-theme', saved);
       } catch (e) {}
@@ -78,7 +85,7 @@
       overflow: hidden;
     }
 
-    /* Custom 1-Second Loading Screen */
+    /* 1.5-Second Custom Loading Screen */
     @keyframes loaderRingSpin {
       from {
         transform: rotate(0deg);
@@ -90,7 +97,7 @@
 
     @keyframes loaderPulseText {
       0%, 100% {
-        opacity: 0.55;
+        opacity: 0.6;
       }
       50% {
         opacity: 1;
@@ -1672,13 +1679,13 @@
 </head>
 <body class="is-loading">
 
-  <!-- 1-Second Custom Loading Screen -->
-  <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Loading Subsystems Wiki">
+  <!-- 1.5-Second Custom Loading Screen -->
+  <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Initializing VEX IQ subsystems">
     <div class="loader-emblem-box">
       <div class="loader-spinner-ring" aria-hidden="true"></div>
       <img src="/drivetrains/assets/favicon.svg" onerror="this.onerror=null;this.src='assets/favicon.svg';" alt="Subsystems Wiki Logo" class="loader-favicon" />
     </div>
-    <div class="loader-splash-text">...loading subsystems...</div>
+    <div class="loader-splash-text">Initializing VEX IQ subsystems...</div>
   </div>
 
   <!-- Condensed Single-Row Header -->
@@ -2071,18 +2078,39 @@
   </footer>
 
   <script>
-    // 1-Second Custom Loading Screen
+    // Always reset scroll position to the top on load / refresh / bfcache restore
+    function resetScrollToTop() {
+      try {
+        if ('scrollRestoration' in history) {
+          history.scrollRestoration = 'manual';
+        }
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      } catch (e) {}
+    }
+
+    resetScrollToTop();
+    window.addEventListener('DOMContentLoaded', resetScrollToTop);
+    window.addEventListener('load', resetScrollToTop);
+    window.addEventListener('pageshow', resetScrollToTop);
+    window.addEventListener('beforeunload', resetScrollToTop);
+
+    // 1.5-Second Custom Loading Screen
     (function initPageLoader() {
       const loader = document.getElementById('pageLoader');
       if (!loader) return;
 
       setTimeout(() => {
+        resetScrollToTop();
         loader.classList.add('fade-out');
         document.body.classList.remove('is-loading');
+        requestAnimationFrame(resetScrollToTop);
         setTimeout(() => {
           loader.remove();
-        }, 320);
-      }, 1000);
+          resetScrollToTop();
+        }, 300);
+      }, 1500);
     })();
 
     // Light / Dark Mode Toggle
