@@ -2225,21 +2225,23 @@
       const loader = document.getElementById('pageLoader');
       if (!loader) return;
 
-      const isMaintenance = new URLSearchParams(window.location.search).has('maintenance');
+     const isMaintenance = new URLSearchParams(window.location.search).has('maintenance');
       const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
       const isReload = navEntry
         ? navEntry.type === 'reload'
         : (performance.navigation && performance.navigation.type === 1);
-      const hasVisited = sessionStorage.getItem('subwiki-loaded');
 
-      // Show loader on first visit, true page reload, or ?maintenance
-      if (hasVisited && !isReload && !isMaintenance) {
+      // True only if the user clicked a link from another page on this same site
+      const fromInternalPage =
+        document.referrer &&
+        document.referrer.startsWith(window.location.origin);
+
+      // Show loader on fresh tab open, reload, or ?maintenance
+      if (fromInternalPage && !isReload && !isMaintenance) {
         loader.remove();
         document.body.classList.remove('is-loading');
         return;
       }
-
-      sessionStorage.setItem('subwiki-loaded', '1');
 
       function showMaintenanceScreen() {
         loader.classList.add('is-error');
