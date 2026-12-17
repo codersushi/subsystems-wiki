@@ -192,8 +192,8 @@
       color: var(--text-muted);
     }
 
-    .loader-retry-btn {
-      margin-top: 0.85rem;
+  .loader-retry-btn {
+      margin-top: -0.25rem; /* pulls it closer to the text above */
       background: var(--accent);
       color: #ffffff;
       border: none;
@@ -2215,8 +2215,16 @@
       const loader = document.getElementById('pageLoader');
       if (!loader) return;
 
-      function showMaintenanceScreen() {
+    function showMaintenanceScreen() {
         loader.classList.add('is-error');
+        const imgEl = loader.querySelector('.loader-favicon');
+        if (imgEl) {
+          imgEl.src = 'error.png';
+          imgEl.onerror = () => {
+            imgEl.onerror = null;
+            imgEl.src = '/drivetrains/assets/error.png';
+          };
+        }
         const textEl = loader.querySelector('.loader-splash-text');
         if (textEl) {
           textEl.innerHTML =
