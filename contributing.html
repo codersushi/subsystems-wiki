@@ -386,7 +386,7 @@
       max-width: 680px;
     }
 
-    /* Tip-of-the-Day Styled Banner */
+    /* Tip-of-the-Day Styled Banner (fixed single-row spacing) */
     .tip-banner {
       background: var(--tip-bg);
       border: 1px solid var(--tip-border);
@@ -394,11 +394,15 @@
       border-radius: 10px;
       padding: 1.15rem 1.35rem;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 1.5rem;
       margin-bottom: 2rem;
+    }
+
+    .tip-banner > div:first-child {
+      flex: 1;
+      min-width: 0;
     }
 
     .tip-banner__label {
@@ -427,8 +431,16 @@
 
     .cta-actions {
       display: inline-flex;
-      flex-wrap: wrap;
+      flex-shrink: 0;
       gap: 0.65rem;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .tip-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
 
     /* Sections */
@@ -483,25 +495,42 @@
       border-color: var(--border-hover);
     }
 
+    /* Darker, readable blue accent cards */
     .info-card--accent {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.38);
+      color: var(--text);
     }
 
     a.info-card--accent:hover {
-      background: #6179ff;
-      border-color: #6179ff;
+      background: rgba(59, 130, 246, 0.22);
+      border-color: rgba(59, 130, 246, 0.58);
     }
 
-    .info-card--accent p {
-      color: rgba(255, 255, 255, 0.88);
-    }
-
-    .info-card--accent .info-card__badge {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.28);
+    .info-card.info-card--accent h3 {
       color: #ffffff;
+    }
+
+    .info-card.info-card--accent p {
+      color: rgba(236, 239, 244, 0.85);
+    }
+
+    .info-card.info-card--accent .info-card__badge {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: rgba(59, 130, 246, 0.42);
+      color: #93c5fd;
+    }
+
+    [data-theme="light"] .info-card.info-card--accent h3 {
+      color: #181b22;
+    }
+
+    [data-theme="light"] .info-card.info-card--accent p {
+      color: #334155;
+    }
+
+    [data-theme="light"] .info-card.info-card--accent .info-card__badge {
+      color: #1d4ed8;
     }
 
     .info-card--disabled {
