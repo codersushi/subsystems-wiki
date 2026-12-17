@@ -1,0 +1,38 @@
+name: Bug / Error Report
+description: Report a typo, broken link, outdated rule, or inaccurate diagram.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: issue-type
+    attributes:
+      label: What kind of issue is this?
+      options:
+        - Typo / Grammar
+        - Broken link or image
+        - Outdated rule / Info error
+        - Layout / Visual bug
+    validations:
+      required: true
+
+  - type: input
+    id: page
+    attributes:
+      label: Page URL or Name
+      placeholder: e.g. /drivetrains/ or articles.html
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: What is wrong?
+      placeholder: Describe what you noticed and what it should say instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested Fix (Optional)
+      placeholder: If you already know the fix, drop it here.
