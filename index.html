@@ -2301,7 +2301,7 @@
 
       let activeIndex = -1;
 
-    function updateActiveSection() {
+  function updateActiveSection() {
         const triggerY = window.scrollY + window.innerHeight * 0.36;
         const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 40);
         let currentIdx = -1;
@@ -2327,6 +2327,20 @@
           nextBtn.classList.toggle('hidden', atLastSection);
         }
       }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          const targetIdx = activeIndex + 1;
+          if (targetIdx < sections.length) {
+            sections[targetIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveSection, { passive: true });
+      window.addEventListener('resize', updateActiveSection);
+      updateActiveSection();
+    })();
 
     // Smoothly speed up hero emblem rotation on hover without angle glitching
     const heroLogo = document.querySelector('.hero-logo');
