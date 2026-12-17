@@ -1,17 +1,25 @@
 name: Bug / Error Report
-description: Report a typo, broken link, outdated rule, or inaccurate diagram.
-title: "[Bug] "
+description: Report a typo, broken link, outdated rule, inaccurate diagram, or site bug.
+title: ""
 labels: ["bug"]
+assignees: ["codersushi"]
 body:
   - type: dropdown
     id: issue-type
     attributes:
       label: What kind of issue is this?
+      description: Pick the closest match.
       options:
         - Typo / Grammar
-        - Broken link or image
+        - Broken link or missing image
         - Outdated rule / Info error
-        - Layout / Visual bug
+        - Inaccurate diagram or gear ratio / math
+        - Layout / Visual bug (desktop)
+        - Mobile / Small screen issue
+        - Dark / Light mode contrast issue
+        - Loading screen / Performance issue
+        - Search or filter not working
+        - Other (please describe below)
     validations:
       required: true
 
@@ -19,7 +27,8 @@ body:
     id: page
     attributes:
       label: Page URL or Name
-      placeholder: e.g. /drivetrains/ or articles.html
+      description: Which page did you notice this on?
+      placeholder: e.g. /drivetrains/, /intakes/, or articles.html
     validations:
       required: true
 
@@ -27,7 +36,8 @@ body:
     id: details
     attributes:
       label: What is wrong?
-      placeholder: Describe what you noticed and what it should say instead.
+      description: Describe what you noticed and what it should say or do instead. Screenshots are super helpful!
+      placeholder: Describe the issue here...
     validations:
       required: true
 
@@ -35,4 +45,5 @@ body:
     id: fix
     attributes:
       label: Suggested Fix (Optional)
-      placeholder: If you already know the fix, drop it here.
+      description: If you already know the fix or have a correction, drop it below.
+      placeholder: Share your suggested fix here...
