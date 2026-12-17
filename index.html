@@ -2210,15 +2210,12 @@
       if (e.persisted) resetScrollToTop();
     });
     
-  // 1.2-Second Custom Loading Screen with 5-Second Timeout Fallback
+ // 1.2-Second Custom Loading Screen with 5-Second Timeout Fallback + ?maintenance shortcut
     (function initPageLoader() {
       const loader = document.getElementById('pageLoader');
       if (!loader) return;
 
-      let finished = false;
-
-      const maintenanceTimer = setTimeout(() => {
-        if (finished || !document.body.contains(loader)) return;
+      function showMaintenanceScreen() {
         loader.classList.add('is-error');
         const textEl = loader.querySelector('.loader-splash-text');
         if (textEl) {
@@ -2231,9 +2228,24 @@
           retryBtn.type = 'button';
           retryBtn.className = 'loader-retry-btn';
           retryBtn.textContent = 'Retry';
-          retryBtn.addEventListener('click', () => window.location.reload());
+          retryBtn.addEventListener('click', () => {
+            window.location.href = window.location.pathname;
+          });
           loader.appendChild(retryBtn);
         }
+      }
+
+      // Shortcut: visit with ?maintenance in the URL to preview instantly
+      if (new URLSearchParams(window.location.search).has('maintenance')) {
+        showMaintenanceScreen();
+        return;
+      }
+
+      let finished = false;
+
+      const maintenanceTimer = setTimeout(() => {
+        if (finished || !document.body.contains(loader)) return;
+        showMaintenanceScreen();
       }, 5000);
 
       setTimeout(() => {
@@ -2249,6 +2261,7 @@
         }, 300);
       }, 1200);
     })();
+    
     // Left / Right Arrow Keys Cycle Through Top Navigation Tabs
     (function initTabArrowCycling() {
       const tabLinks = Array.from(document.querySelectorAll('.md-tabs__list .md-tabs__link'));
