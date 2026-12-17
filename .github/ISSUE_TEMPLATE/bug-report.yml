@@ -6,10 +6,9 @@ body:
   - type: dropdown
     id: issue-area
     attributes:
-      label: What kind of issue is this?
+      label: What page is this issue related to?
       description: Select the area or label that best matches this issue.
       options:
-        - documentation
         - drivetrain
         - homepage
     validations:
@@ -18,7 +17,7 @@ body:
   - type: dropdown
     id: issue-type
     attributes:
-      label: Specific problem
+      label: Specific Problem
       description: Pick the closest match.
       options:
         - Typo / Grammar
@@ -37,16 +36,16 @@ body:
   - type: input
     id: page
     attributes:
-      label: Page URL or Name
-      description: Which page did you notice this on?
-      placeholder: e.g. /drivetrains/, /intakes/, or articles.html
+      label: What is the Page URL?
+      description: Paste the link to the page where you found this issue.
+      placeholder: e.g. https://subsystems-wiki.pages.dev/
     validations:
       required: true
 
   - type: textarea
     id: details
     attributes:
-      label: What is wrong?
+      label: What is the issue?
       description: Describe what you noticed and what it should say or do instead. Screenshots are super helpful!
       placeholder: Describe the issue here...
     validations:
@@ -55,6 +54,6 @@ body:
   - type: textarea
     id: fix
     attributes:
-      label: Suggested Fix (Optional)
-      description: If you already know the fix or have a correction, drop it below.
-      placeholder: Share your suggested fix here...
+      label: How should we fix this? (Optional)
+      description: If you have a suggested fix or correction in mind, share it below.
+      placeholder: Share your idea here...
