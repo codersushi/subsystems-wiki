@@ -1,7 +1,6 @@
 name: Bug / Error Report
 description: Report a typo, broken link, outdated rule, inaccurate diagram, or site bug.
-title: ""
-labels: ["bug"]
+type: "Bug"
 assignees: ["codersushi"]
 body:
   - type: dropdown
