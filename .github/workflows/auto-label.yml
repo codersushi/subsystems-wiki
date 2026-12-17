@@ -16,7 +16,6 @@ jobs:
           script: |
             const body = context.payload.issue.body || '';
             const labelMap = {
-              'documentation': 'documentation',
               'drivetrain': 'drivetrain',
               'homepage': 'homepage'
             };
