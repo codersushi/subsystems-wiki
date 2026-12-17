@@ -48,6 +48,19 @@
       padding: 0;
     }
 
+    /* Hide native scrollbar so only the custom overlay scrollbar renders */
+    html {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
@@ -58,6 +71,49 @@
       color: var(--text);
       line-height: 1.55;
       transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    /* Custom Overlay Scrollbar strictly below the 58px header */
+    .custom-scrollbar {
+      position: fixed;
+      top: calc(58px + 12px);
+      bottom: 12px;
+      right: 4px;
+      width: 8px;
+      z-index: 999;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .custom-scrollbar.is-visible {
+      opacity: 1;
+    }
+
+    .custom-scrollbar-thumb {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      border-radius: 999px;
+      background-color: #ffffff;
+      opacity: 0.9;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .custom-scrollbar-thumb:hover {
+      opacity: 1;
+    }
+
+    [data-theme="light"] .custom-scrollbar-thumb {
+      background-color: #181b22;
+      opacity: 0.55;
+    }
+
+    [data-theme="light"] .custom-scrollbar-thumb:hover {
+      opacity: 0.8;
     }
 
     /* Condensed Single-Bar Header */
@@ -192,24 +248,24 @@
     .container {
       max-width: 1020px;
       margin: 0 auto;
-      padding: 2.25rem 1.25rem 3rem;
+      padding: 2rem 1.25rem 1.75rem;
     }
 
-    /* Page Header */
+    /* Page Header (Matched to main page scale) */
     .page-header {
-      margin-bottom: 1.85rem;
+      margin-bottom: 1.5rem;
     }
 
     .page-header h1 {
-      font-size: clamp(1.85rem, 4vw, 2.4rem);
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.15;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.55rem;
     }
 
     .page-header p {
-      font-size: 1rem;
+      font-size: 1.05rem;
       color: var(--text-muted);
       max-width: 660px;
     }
@@ -221,7 +277,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1.75rem;
     }
 
     .search-box {
@@ -296,7 +352,11 @@
 
     /* Sections */
     .section {
-      margin-bottom: 2.35rem;
+      margin-bottom: 2rem;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
     }
 
     .section-header {
@@ -522,7 +582,7 @@
       text-align: center;
       color: var(--text-muted);
       font-size: 0.92rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1.75rem;
     }
 
     /* Suggest a Guide Banner */
@@ -583,6 +643,11 @@
 </head>
 <body>
 
+  <!-- Custom Overlay Scrollbar -->
+  <div class="custom-scrollbar" id="customScrollbar" aria-hidden="true">
+    <div class="custom-scrollbar-thumb" id="customScrollbarThumb"></div>
+  </div>
+
   <!-- Condensed Single-Row Header -->
   <header class="md-header">
     <div class="md-header__inner">
@@ -616,7 +681,7 @@
     <section class="page-header">
       <h1>Articles &amp; Subsystem Guides</h1>
       <p>
-        Explore every published VEX IQ engineering guide alongside upcoming subsystems currently being built, tested, and documented.
+        Browse our catalog of published articles and upcoming guides.
       </p>
     </section>
 
@@ -626,7 +691,7 @@
         <svg viewBox="0 0 16 16" aria-hidden="true">
           <path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/>
         </svg>
-        <input type="text" id="articleSearch" class="search-input" placeholder="Search guides, gear ratios, intakes..." aria-label="Search articles" />
+        <input type="text" id="articleSearch" class="search-input" placeholder="Search for Specific Guides..." aria-label="Search articles" />
       </div>
 
       <div class="filter-group" role="group" aria-label="Filter articles by status">
@@ -679,7 +744,7 @@
       <div class="section-header">
         <div>
           <h2 id="upcoming-guides-heading">Upcoming Subsystems</h2>
-          <p>Guides currently in CAD prototyping, physical testing, or drafting.</p>
+          <p>Guides and articles currently in drafting or pre-release stages.</p>
         </div>
         <span class="section-side-tag">Roadmap</span>
       </div>
@@ -890,6 +955,8 @@
       liveSection.style.display = liveVisible > 0 ? 'block' : 'none';
       upcomingSection.style.display = upcomingVisible > 0 ? 'block' : 'none';
       emptyState.style.display = (liveVisible + upcomingVisible === 0) ? 'block' : 'none';
+
+      if (window.updateCustomScrollbar) window.updateCustomScrollbar();
     }
 
     searchInput.addEventListener('input', filterArticles);
@@ -902,6 +969,87 @@
         filterArticles();
       });
     });
+
+    // Custom Overlay Scrollbar Logic
+    (function initCustomScrollbar() {
+      const track = document.getElementById('customScrollbar');
+      const thumb = document.getElementById('customScrollbarThumb');
+      if (!track || !thumb) return;
+
+      let hideTimer = null;
+      let isDragging = false;
+      let startY = 0;
+      let startScrollTop = 0;
+
+      function updateScrollbar() {
+        const docHeight = document.documentElement.scrollHeight;
+        const winHeight = window.innerHeight;
+        const maxScroll = docHeight - winHeight;
+
+        if (maxScroll <= 1) {
+          track.classList.remove('is-visible');
+          return;
+        }
+
+        const trackHeight = track.clientHeight;
+        const thumbHeight = Math.max((winHeight / docHeight) * trackHeight, 36);
+        const maxThumbTop = trackHeight - thumbHeight;
+        const scrollRatio = window.scrollY / maxScroll;
+
+        thumb.style.height = `${thumbHeight}px`;
+        thumb.style.transform = `translateY(${scrollRatio * maxThumbTop}px)`;
+      }
+
+      window.updateCustomScrollbar = updateScrollbar;
+
+      function showScrollbar() {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (maxScroll <= 1) return;
+        updateScrollbar();
+        track.classList.add('is-visible');
+        clearTimeout(hideTimer);
+        if (!isDragging) {
+          hideTimer = setTimeout(() => {
+            track.classList.remove('is-visible');
+          }, 900);
+        }
+      }
+
+      window.addEventListener('scroll', showScrollbar, { passive: true });
+      window.addEventListener('resize', updateScrollbar);
+
+      thumb.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        isDragging = true;
+        startY = e.clientY;
+        startScrollTop = window.scrollY;
+        clearTimeout(hideTimer);
+        track.classList.add('is-visible');
+      });
+
+      document.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const docHeight = document.documentElement.scrollHeight;
+        const winHeight = window.innerHeight;
+        const trackHeight = track.clientHeight;
+        const thumbHeight = thumb.offsetHeight;
+        const maxThumbTop = Math.max(trackHeight - thumbHeight, 1);
+        const maxScroll = docHeight - winHeight;
+        const deltaY = e.clientY - startY;
+        const scrollDelta = (deltaY / maxThumbTop) * maxScroll;
+        window.scrollTo({ top: startScrollTop + scrollDelta, behavior: 'instant' });
+      });
+
+      document.addEventListener('mouseup', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        hideTimer = setTimeout(() => {
+          track.classList.remove('is-visible');
+        }, 900);
+      });
+
+      updateScrollbar();
+    })();
   </script>
 </body>
 </html>
