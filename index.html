@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Subsystems Wiki | VEX IQ Engineering Guide</title>
+  <title>Subsystems Wiki | VIQRC Docs</title>
   <meta name="description" content="Student-built and maintained robotics documentation that breaks down VEX IQ engineering principles, coding strategies, and build techniques into clear guides for any team." />
   <link rel="icon" type="image/svg+xml" href="/drivetrains/assets/favicon.svg" />
 
+  <!-- Prefetch other pages in the background so switching tabs feels instant -->
+  <link rel="prefetch" href="articles.html">
+  <link rel="prefetch" href="about.html">
+  <link rel="prefetch" href="contributing.html">
+  
   <script>
     // Apply saved theme immediately and force scroll position to the top of the page
     (function () {
@@ -2217,12 +2222,24 @@
       if (e.persisted) resetScrollToTop();
     });
     
- // 1.2-Second Custom Loading Screen with 5-Second Timeout Fallback + ?maintenance shortcut
+    // Custom Loading Screen: ONLY plays on actual page reload (or ?maintenance)
     (function initPageLoader() {
       const loader = document.getElementById('pageLoader');
       if (!loader) return;
 
-    function showMaintenanceScreen() {
+      const isMaintenance = new URLSearchParams(window.location.search).has('maintenance');
+      const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      const isReload = navEntry
+        ? navEntry.type === 'reload'
+        : (performance.navigation && performance.navigation.type === 1);
+
+      if (!isReload && !isMaintenance) {
+        loader.remove();
+        document.body.classList.remove('is-loading');
+        return;
+      }
+
+      function showMaintenanceScreen() {
         loader.classList.add('is-error');
         const imgEl = loader.querySelector('.loader-favicon');
         if (imgEl) {
