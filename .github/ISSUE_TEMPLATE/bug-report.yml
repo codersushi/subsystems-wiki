@@ -4,9 +4,21 @@ type: "Bug"
 assignees: ["codersushi"]
 body:
   - type: dropdown
-    id: issue-type
+    id: issue-area
     attributes:
       label: What kind of issue is this?
+      description: Select the area or label that best matches this issue.
+      options:
+        - documentation
+        - drivetrain
+        - homepage
+    validations:
+      required: true
+
+  - type: dropdown
+    id: issue-type
+    attributes:
+      label: Specific problem
       description: Pick the closest match.
       options:
         - Typo / Grammar
