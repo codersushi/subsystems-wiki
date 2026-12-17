@@ -154,9 +154,8 @@
     }
 
     .loader-favicon {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
+      width: 64px;   /* match whatever size your regular loading icon uses */
+      height: 64px;
       object-fit: contain;
       display: block;
     }
@@ -178,9 +177,8 @@
     }
 
     .page-loader.is-error .loader-favicon {
-      border-radius: 0;
-      width: 68px;
-      height: 68px;
+      width: 64px;
+      height: 64px;
       object-fit: contain;
     }
 
@@ -2232,12 +2230,16 @@
       const isReload = navEntry
         ? navEntry.type === 'reload'
         : (performance.navigation && performance.navigation.type === 1);
+      const hasVisited = sessionStorage.getItem('subwiki-loaded');
 
-      if (!isReload && !isMaintenance) {
+      // Show loader on first visit, true page reload, or ?maintenance
+      if (hasVisited && !isReload && !isMaintenance) {
         loader.remove();
         document.body.classList.remove('is-loading');
         return;
       }
+
+      sessionStorage.setItem('subwiki-loaded', '1');
 
       function showMaintenanceScreen() {
         loader.classList.add('is-error');
