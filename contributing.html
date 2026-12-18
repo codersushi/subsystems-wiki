@@ -137,12 +137,6 @@
       display: block;
     }
 
-    .page-loader.is-error .loader-favicon {
-      width: 64px;
-      height: 64px;
-      object-fit: contain;
-    }
-
     .loader-splash-text {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.88rem;
@@ -386,7 +380,7 @@
       max-width: 680px;
     }
 
-    /* Tip-of-the-Day Styled Banner (fixed single-row spacing) */
+    /* Tip-of-the-Day Styled Banner */
     .tip-banner {
       background: var(--tip-bg);
       border: 1px solid var(--tip-border);
@@ -445,7 +439,7 @@
 
     /* Sections */
     .section {
-      margin-bottom: 2rem;
+      margin-bottom: 2.25rem;
     }
 
     .section-header {
@@ -515,22 +509,12 @@
       color: rgba(236, 239, 244, 0.85);
     }
 
-    .info-card.info-card--accent .info-card__badge {
-      background: rgba(59, 130, 246, 0.2);
-      border-color: rgba(59, 130, 246, 0.42);
-      color: #93c5fd;
-    }
-
     [data-theme="light"] .info-card.info-card--accent h3 {
       color: #181b22;
     }
 
     [data-theme="light"] .info-card.info-card--accent p {
       color: #334155;
-    }
-
-    [data-theme="light"] .info-card.info-card--accent .info-card__badge {
-      color: #1d4ed8;
     }
 
     .info-card--disabled {
@@ -546,16 +530,59 @@
       gap: 0.5rem;
     }
 
-    .info-card__badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 600;
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .card-menu-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
       color: var(--text-muted);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
+      opacity: 0.8;
+      flex-shrink: 0;
+    }
+
+    .info-card:hover .card-menu-icons {
+      opacity: 1;
+      color: var(--text);
+    }
+
+    .badge-orange {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #fdba74;
+      background: rgba(249, 115, 22, 0.16);
+      border: 1px solid rgba(249, 115, 22, 0.42);
       padding: 0.16rem 0.5rem;
       border-radius: 6px;
       width: fit-content;
+    }
+
+    .badge-green {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.42);
+      padding: 0.16rem 0.5rem;
+      border-radius: 6px;
+      width: fit-content;
+    }
+
+    [data-theme="light"] .badge-orange {
+      color: #c2410c;
+      background: rgba(249, 115, 22, 0.12);
+    }
+
+    [data-theme="light"] .badge-green {
+      color: #15803d;
+      background: rgba(34, 197, 94, 0.12);
     }
 
     .badge-wip {
@@ -578,6 +605,105 @@
       font-size: 0.88rem;
       color: var(--text-muted);
       line-height: 1.5;
+    }
+
+    /* Step Flow: What Happens After You Submit? */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 760px) {
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--tip-title);
+      background: var(--tip-bg);
+      border: 1px solid var(--tip-border);
+      border-radius: 6px;
+      padding: 0.15rem 0.5rem;
+      width: fit-content;
+    }
+
+    .step-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .step-card p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Two-column Guidelines Grid */
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 760px) {
+      .policy-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .policy-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .policy-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .policy-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .policy-card ul {
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .policy-card code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.08rem 0.35rem;
+      color: var(--text);
     }
 
     .btn {
@@ -708,14 +834,26 @@
     <!-- Ways to Contribute -->
     <section class="section" aria-labelledby="ways-heading">
       <div class="section-header">
-        <h2>Ways to Contribute</h2>
+        <h2 id="ways-heading">Ways to Contribute</h2>
         <p>Pick the option that best matches what you want to help with.</p>
       </div>
 
       <div class="cards-grid">
         <a href="https://github.com/codersushi/subsystems-wiki/issues/new?template=bug-report.yml" target="_blank" rel="noopener noreferrer" class="info-card info-card--accent">
           <div class="card-badges">
-            <span class="info-card__badge">BUG / FIX</span>
+            <div class="badge-group">
+              <span class="badge-orange">GitHub Account Required</span>
+            </div>
+            <span class="card-menu-icons" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="5" cy="12" r="2"></circle>
+                <circle cx="12" cy="12" r="2"></circle>
+                <circle cx="19" cy="12" r="2"></circle>
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
           </div>
           <h3>Report Errors</h3>
           <p>Spotted an outdated rule, broken link, typo, or inaccurate gear-ratio diagram? Open a GitHub issue with the page name and fix.</p>
@@ -723,7 +861,19 @@
 
         <a href="https://tally.so/r/LDGaKp" target="_blank" rel="noopener noreferrer" class="info-card info-card--accent">
           <div class="card-badges">
-            <span class="info-card__badge">REQUEST</span>
+            <div class="badge-group">
+              <span class="badge-green">GitHub Account Not Required</span>
+            </div>
+            <span class="card-menu-icons" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="5" cy="12" r="2"></circle>
+                <circle cx="12" cy="12" r="2"></circle>
+                <circle cx="19" cy="12" r="2"></circle>
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
           </div>
           <h3>Suggest a Subsystem</h3>
           <p>Want a guide on intakes, lifts, pneumatics, or autonomous routines? Share the topic and key questions it should answer.</p>
@@ -731,11 +881,82 @@
 
         <div class="info-card info-card--disabled" aria-disabled="true">
           <div class="card-badges">
-            <span class="info-card__badge">ARTICLE</span>
-            <span class="badge-wip">WIP</span>
+            <div class="badge-group">
+              <span class="badge-wip">WIP</span>
+            </div>
+            <span class="card-menu-icons" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="5" cy="12" r="2"></circle>
+                <circle cx="12" cy="12" r="2"></circle>
+                <circle cx="19" cy="12" r="2"></circle>
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
           </div>
           <h3>Write a Guide</h3>
           <p>Draft a complete engineering walkthrough using clear headings, real build examples, and photos or diagrams of your mechanism.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- What Happens After You Submit? -->
+    <section class="section" aria-labelledby="after-submit-heading">
+      <div class="section-header">
+        <h2 id="after-submit-heading">What Happens After You Submit?</h2>
+        <p>Here is how a suggestion goes from the form to a published wiki guide.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">STEP 1</span>
+          <h3>Submit the Form</h3>
+          <p>Fill out the Tally suggestion form with the subsystem topic, key questions, and any optional reference links.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">STEP 2</span>
+          <h3>Bot Opens an Issue</h3>
+          <p>Our <code>subsystems-wiki</code> bot automatically creates a tracking issue on GitHub tagged with <code>article-suggestion</code>.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">STEP 3</span>
+          <h3>Review &amp; Publish</h3>
+          <p>The maintainers review the request, research or draft the guide, and credit your team when it goes live.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Credit & Attribution Policy + Image & CAD Upload Rules -->
+    <section class="section" aria-labelledby="policies-heading">
+      <div class="section-header">
+        <h2 id="policies-heading">Submission Guidelines</h2>
+        <p>Quick details on crediting teams and preparing reference files.</p>
+      </div>
+
+      <div class="policy-grid">
+        <div class="policy-card">
+          <h3>Credit &amp; Attribution Policy</h3>
+          <p>
+            Whenever you submit ideas, photos, or CAD models, we want to make sure your team gets proper credit on the wiki.
+          </p>
+          <ul>
+            <li>Include attribution using the <code>&lt;Team Number | Team Name&gt;</code> format.</li>
+            <li>Credit every item individually—including yourself if you built or modeled it.</li>
+            <li>Accepted references will be credited directly on the published article page.</li>
+          </ul>
+        </div>
+
+        <div class="policy-card">
+          <h3>Image &amp; CAD Upload Rules</h3>
+          <p>
+            To keep submissions organized and easy for maintainers to review, please bundle your files before submitting:
+          </p>
+          <ul>
+            <li>Place all reference photos, diagrams, and CAD files into a <strong>single Google Drive folder</strong>.</li>
+            <li>Set the folder's sharing permissions to <strong>Anyone with the link</strong>.</li>
+            <li>Paste that folder link into the reference field on the Tally form.</li>
+          </ul>
         </div>
       </div>
     </section>
