@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About Us | Subsystems Wiki</title>
-  <meta name="description" content="Learn about the mission, story, and maintainers behind Subsystems Wiki—a community-driven VEX IQ engineering resource." />
+  <meta name="description" content="Learn about the story and team behind Subsystems Wiki, a free and semi-open source VEX IQ engineering resource." />
   <link rel="icon" type="image/svg+xml" href="/drivetrains/assets/favicon.svg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -470,7 +470,7 @@
 
     /* Page Header */
     .page-header {
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
     }
 
     .page-header h1 {
@@ -485,56 +485,6 @@
       font-size: 1.05rem;
       color: var(--text-muted);
       max-width: 680px;
-    }
-
-    /* Mission Callout Banner */
-    .tip-banner {
-      background: var(--tip-bg);
-      border: 1px solid var(--tip-border);
-      border-left: 4px solid var(--tip-accent);
-      border-radius: 10px;
-      padding: 1.15rem 1.35rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-      margin-bottom: 2rem;
-    }
-
-    .tip-banner > div:first-child {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .tip-banner__label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--tip-title);
-      margin-bottom: 0.3rem;
-    }
-
-    .tip-banner__label svg {
-      width: 17px;
-      height: 17px;
-      stroke: currentColor;
-      fill: none;
-      flex-shrink: 0;
-    }
-
-    .tip-banner p {
-      font-size: 0.92rem;
-      color: var(--text);
-      opacity: 0.9;
-    }
-
-    @media (max-width: 720px) {
-      .tip-banner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
     }
 
     /* Sections */
@@ -553,13 +503,7 @@
       letter-spacing: -0.02em;
     }
 
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-top: 0.15rem;
-    }
-
-    /* Three-Column Feature / Values Grid */
+    /* Three-Column Values Grid */
     .values-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -579,7 +523,36 @@
       padding: 1.25rem 1.3rem;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.5rem;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    /* Blue accent card theme (matched to Contributing tab) */
+    .info-card--accent {
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.38);
+      color: var(--text);
+    }
+
+    .info-card--accent:hover {
+      background: rgba(59, 130, 246, 0.22);
+      border-color: rgba(59, 130, 246, 0.58);
+    }
+
+    .info-card.info-card--accent h3 {
+      color: #ffffff;
+    }
+
+    .info-card.info-card--accent p {
+      color: rgba(236, 239, 244, 0.85);
+    }
+
+    [data-theme="light"] .info-card.info-card--accent h3 {
+      color: #181b22;
+    }
+
+    [data-theme="light"] .info-card.info-card--accent p {
+      color: #334155;
     }
 
     .info-card h3 {
@@ -591,19 +564,6 @@
       font-size: 0.88rem;
       color: var(--text-muted);
       line-height: 1.5;
-    }
-
-    .pill-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--tip-title);
-      background: var(--tip-bg);
-      border: 1px solid var(--tip-border);
-      border-radius: 6px;
-      padding: 0.15rem 0.5rem;
-      width: fit-content;
-      margin-bottom: 0.15rem;
     }
 
     /* Team Grid */
@@ -664,26 +624,6 @@
       line-height: 1.5;
     }
 
-    /* Inline code block (matches Overview & Contributing) */
-    .inline-code {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      font-weight: 600;
-      background-color: #161822;
-      color: #448aff;
-      border: 1px solid #2b3042;
-      padding: 0.14rem 0.48rem;
-      border-radius: 6px;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-    }
-
-    [data-theme="light"] .inline-code {
-      background-color: #eef2ff;
-      color: #2563eb;
-      border-color: #c7d2fe;
-    }
-
     /* Story / Text Block */
     .story-card {
       background: var(--bg-card);
@@ -692,13 +632,13 @@
       padding: 1.35rem 1.45rem;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.9rem;
     }
 
     .story-card p {
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       color: var(--text-muted);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     /* CTA Footer Strip */
@@ -842,40 +782,28 @@
     <section class="page-header" id="top-section">
       <h1>About Us</h1>
       <p>
-        Subsystems Wiki is a student-run engineering reference built to make VEX IQ robot design clear, practical, and accessible for every team.
+        Subsystems Wiki is a student-run engineering reference built to make VEX IQ robot design clear, practical, and open to every team.
       </p>
-    </section>
-
-    <!-- Mission Banner -->
-    <section aria-label="Our mission">
-      <div class="tip-banner">
-        <div>
-          <div class="tip-banner__label">
-            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="16" x2="12" y2="12"></line>
-              <line x1="12" y1="8" x2="12.01" y2="8"></line>
-            </svg>
-            <span>Our Mission</span>
-          </div>
-          <p>Turn trial-and-error robotics knowledge into structured, easy-to-follow guides that help both rookie and veteran teams build better mechanisms faster.</p>
-        </div>
-      </div>
     </section>
 
     <!-- Our Story -->
     <section class="section" data-nav-section="Our Story" aria-labelledby="story-heading">
       <div class="section-header">
         <h2 id="story-heading">Our Story</h2>
-        <p>Why we started building a dedicated wiki for VEX IQ subsystems.</p>
       </div>
 
       <div class="story-card">
         <p>
-          Great engineering ideas in VEX IQ are often scattered across forum threads, Discord messages, and videos. When new teams try to figure out gear ratios, chassis bracing, or intake compression, it can be hard to find a single clear starting point.
+          I used to be on an IQ team, and my gosh, it was hard to find high-quality information about best practices, effective ways to build, and unspoken rules that teams use but never share. In my early years in robotics, I used to copy robots without understanding how they worked.
         </p>
         <p>
-          We created <strong>Subsystems Wiki</strong> as a semi-open source hub where mechanisms are broken down cleanly—with real build context, honest tradeoffs, and proper credit to the teams who innovate them using the <span class="inline-code">&lt;Team Number | Team Name&gt;</span> format.
+          However, now that I finally understand how things work through many years of experience, I realize how much of an advantage teams with a good source of quality information have. To put it simply, great engineering ideas in VEX IQ are often scattered across forum threads, discord messages, and videos in the internet. For this reason, when new teams try to figure out gear ratios, chassis bracing, or intake compression, it can be hard to find a single clear starting point.
+        </p>
+        <p>
+          I created Subsystems Wiki, a completely free, semi-open-source documentation site, with the hope that this knowledge base can help both brand-new and veteran teams not just copy but fully understand what they are building, coding, or CADing!
+        </p>
+        <p>
+          If you actually read through this, thanks :D
         </p>
       </div>
     </section>
@@ -884,26 +812,22 @@
     <section class="section" data-nav-section="What We Value" aria-labelledby="values-heading">
       <div class="section-header">
         <h2 id="values-heading">What We Value</h2>
-        <p>The core principles behind every guide we publish.</p>
       </div>
 
       <div class="values-grid">
-        <div class="info-card">
-          <span class="pill-tag">01 // CLARITY</span>
+        <div class="info-card info-card--accent">
           <h3>Easy to Understand</h3>
-          <p>Engineering concepts explained with plain language, clear headings, and real examples instead of unnecessary jargon.</p>
+          <p>Engineering concepts explained in plain language with clear headings and real examples, so you can actually learn how things work instead of wading through jargon.</p>
         </div>
 
-        <div class="info-card">
-          <span class="pill-tag">02 // ACCURACY</span>
-          <h3>Tested on the Field</h3>
-          <p>Guides focus on mechanisms, ratios, and layouts that actually hold up under competition stress and match cycles.</p>
+        <div class="info-card info-card--accent">
+          <h3>Free &amp; No Restrictions</h3>
+          <p>All information on Subsystems Wiki is completely free and available all the time, for everyone and anyone. No paywalls, no accounts required, just open robotics knowledge.</p>
         </div>
 
-        <div class="info-card">
-          <span class="pill-tag">03 // CREDIT</span>
+        <div class="info-card info-card--accent">
           <h3>Community Attribution</h3>
-          <p>Every team, builder, and CAD designer whose work is referenced gets credited directly on the article page.</p>
+          <p>Whenever we reference a team, builder, or CAD designer's work, we make sure they get proper credit right on the article page.</p>
         </div>
       </div>
     </section>
@@ -912,16 +836,15 @@
     <section class="section" data-nav-section="The Team" aria-labelledby="team-heading">
       <div class="section-header">
         <h2 id="team-heading">The Team</h2>
-        <p>The maintainers keeping Subsystems Wiki organized and up to date.</p>
       </div>
 
       <div class="team-grid">
         <div class="team-card">
-          <div class="team-avatar">CS</div>
+          <div class="team-avatar">SC</div>
           <div class="team-info">
-            <h3>codersushi</h3>
+            <h3>SushiTheCoder (codersushi)</h3>
             <div class="team-role">Founder &amp; Lead Maintainer</div>
-            <p>Manages the wiki architecture, site design, automation bots, and technical review for new subsystem guides.</p>
+            <p>Manages the site design, wiki structure, automation bots, and technical review for new subsystem guides.</p>
           </div>
         </div>
 
