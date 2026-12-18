@@ -44,8 +44,8 @@
       --header-bg: #4051b5;
       --header-text: #ffffff;
       --grid-line: rgba(150, 158, 175, 0.16);
-      --tip-bg: rgba(59, 130, 246, 0.08);
-      --tip-border: rgba(59, 130, 246, 0.3);
+      --tip-bg: #eef5ff;
+      --tip-border: #b8d4ff;
       --tip-accent: #2563eb;
       --tip-title: #2563eb;
     }
@@ -625,6 +625,16 @@
       color: #334155;
     }
 
+    [data-theme="light"] .info-card--accent {
+      background: #e6f0ff;
+      border-color: #99c2ff;
+    }
+
+    [data-theme="light"] a.info-card--accent:hover {
+      background: #d6e6ff;
+      border-color: #6ea8fe;
+    }
+
     .info-card--disabled {
       opacity: 0.6;
       cursor: not-allowed;
@@ -671,12 +681,14 @@
 
     [data-theme="light"] .badge-orange {
       color: #c2410c;
-      background: rgba(249, 115, 22, 0.12);
+      background: #ffedd5;
+      border-color: #fdba74;
     }
 
     [data-theme="light"] .badge-green {
       color: #15803d;
-      background: rgba(34, 197, 94, 0.12);
+      background: #dcfce7;
+      border-color: #86efac;
     }
 
     .badge-wip {
