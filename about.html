@@ -1346,6 +1346,71 @@
       });
     })();
 
+    // Left / Right Arrow Keys Cycle Through Top Navigation Tabs
+    (function initTabArrowCycling() {
+      const tabLinks = Array.from(document.querySelectorAll('.md-tabs__list .md-tabs__link'));
+      if (!tabLinks.length) return;
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+
+        const target = e.target;
+        const tagName = target && target.tagName ? target.tagName.toUpperCase() : '';
+        if (tagName === 'INPUT' || tagName === 'TEXTAREA' || tagName === 'SELECT' || (target && target.isContentEditable)) {
+          return;
+        }
+
+        let currentIdx = tabLinks.findIndex(link => link.classList.contains('active'));
+        if (currentIdx === -1) currentIdx = 0;
+
+        e.preventDefault();
+        const step = e.key === 'ArrowRight' ? 1 : -1;
+        const nextIdx = (currentIdx + step + tabLinks.length) % tabLinks.length;
+        window.location.href = tabLinks[nextIdx].href;
+      });
+    })();
+
+    // Mobile Navigation Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+    const hamburgerPath = 'M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z';
+    const closePath = 'M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z';
+
+    function setMobileMenuOpen(isOpen) {
+      if (!mobileMenuBtn || !mobileNav) return;
+      mobileNav.classList.toggle('open', isOpen);
+      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      mobileMenuBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      if (mobileMenuIcon) {
+        mobileMenuIcon.innerHTML = `<path d="${isOpen ? closePath : hamburgerPath}"/>`;
+      }
+    }
+
+    if (mobileMenuBtn && mobileNav) {
+      mobileMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMobileMenuOpen(!mobileNav.classList.contains('open'));
+      });
+
+      mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setMobileMenuOpen(false));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (mobileNav.classList.contains('open') && !mobileNav.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+          setMobileMenuOpen(false);
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 640 && mobileNav.classList.contains('open')) {
+          setMobileMenuOpen(false);
+        }
+      });
+    }
+    
     // Light / Dark Mode Toggle (Synced across all pages)
     const htmlEl = document.documentElement;
     const toggleBtn = document.getElementById('themeToggle');
