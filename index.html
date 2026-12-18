@@ -154,7 +154,7 @@
     }
 
     .loader-favicon {
-      width: 64px;   /* match whatever size your regular loading icon uses */
+      width: 64px;
       height: 64px;
       object-fit: contain;
       display: block;
@@ -202,8 +202,8 @@
       color: var(--text-muted);
     }
 
-  .loader-retry-btn {
-      margin-top: -0.25rem; /* pulls it closer to the text above */
+    .loader-retry-btn {
+      margin-top: -0.25rem;
       background: var(--accent);
       color: #ffffff;
       border: none;
@@ -526,9 +526,9 @@
     }
 
     [data-theme="light"] .countdown-banner {
-      background: rgba(154, 103, 0, 0.08);
-      border-color: rgba(154, 103, 0, 0.32);
-      border-left-color: #9a6700;
+      background: #fff8e6;
+      border-color: #f0d080;
+      border-left-color: #b47800;
     }
 
     .countdown-banner__info {
@@ -582,8 +582,8 @@
 
     [data-theme="light"] .countdown-banner__tag {
       color: #9a6700;
-      background: rgba(154, 103, 0, 0.12);
-      border-color: rgba(154, 103, 0, 0.3);
+      background: #ffefc2;
+      border-color: #e6c260;
     }
 
     .countdown-banner__text {
@@ -628,8 +628,8 @@
     }
 
     [data-theme="light"] .countdown-unit {
-      background: rgba(154, 103, 0, 0.06);
-      border-color: rgba(154, 103, 0, 0.25);
+      background: #fffdf5;
+      border-color: #ebd08a;
     }
 
     .countdown-unit__num {
@@ -670,8 +670,8 @@
     }
 
     [data-theme="light"] .tip-card {
-      background: rgba(9, 105, 218, 0.08);
-      border-color: rgba(9, 105, 218, 0.32);
+      background: #eef5ff;
+      border-color: #b8d4ff;
       border-left-color: #0969da;
     }
 
@@ -726,8 +726,8 @@
 
     [data-theme="light"] .topic-tag {
       color: #0969da;
-      background: rgba(9, 105, 218, 0.12);
-      border-color: rgba(9, 105, 218, 0.3);
+      background: #dbeaff;
+      border-color: #a6cbff;
     }
 
     .tip-text {
@@ -766,14 +766,14 @@
     }
 
     [data-theme="light"] .tip-btn {
-      background: rgba(9, 105, 218, 0.1);
-      border-color: rgba(9, 105, 218, 0.3);
+      background: #dbeaff;
+      border-color: #99c2ff;
       color: #0969da;
     }
 
     [data-theme="light"] .tip-btn:hover {
-      background: rgba(9, 105, 218, 0.18);
-      border-color: rgba(9, 105, 218, 0.48);
+      background: #c7dfff;
+      border-color: #6ea8fe;
       color: #0550ae;
     }
 
@@ -1728,70 +1728,70 @@
     }
 
     /* Hide native browser scrollbar */
-  html {
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE/Edge */
-  }
-  
-  html::-webkit-scrollbar,
-  body::-webkit-scrollbar {
-    display: none; /* Chrome, Safari, Opera */
-  }
-  
-/* Custom Scrollbar (Starts strictly below the 58px header with extra gap) */
-.custom-scrollbar-track {
-  position: fixed;
-  top: 70px;    /* 58px header + 12px gap */
-  right: 5px;
-  bottom: 12px; /* 12px gap at the bottom */
-  width: 7px;
-  z-index: 95;
-  border-radius: 999px;
-  background: transparent;
-  transition: background-color 0.16s ease, width 0.16s ease;
-}
+    html {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
+    }
+    
+    /* Custom Scrollbar (Starts strictly below the 58px header with extra gap) */
+    .custom-scrollbar-track {
+      position: fixed;
+      top: 70px;
+      right: 5px;
+      bottom: 12px;
+      width: 7px;
+      z-index: 95;
+      border-radius: 999px;
+      background: transparent;
+      transition: background-color 0.16s ease, width 0.16s ease;
+    }
 
-.custom-scrollbar-track:hover,
-.custom-scrollbar-track.dragging {
-  width: 9px;
-  background: rgba(255, 255, 255, 0.06);
-}
+    .custom-scrollbar-track:hover,
+    .custom-scrollbar-track.dragging {
+      width: 9px;
+      background: rgba(255, 255, 255, 0.06);
+    }
 
-[data-theme="light"] .custom-scrollbar-track:hover,
-[data-theme="light"] .custom-scrollbar-track.dragging {
-  background: rgba(24, 27, 34, 0.06);
-}
+    [data-theme="light"] .custom-scrollbar-track:hover,
+    [data-theme="light"] .custom-scrollbar-track.dragging {
+      background: rgba(24, 27, 34, 0.06);
+    }
 
-.custom-scrollbar-thumb {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  min-height: 36px;
-  border-radius: 999px;
-  background: #ffffff;
-  cursor: grab;
-  transition: background-color 0.16s ease;
-}
+    .custom-scrollbar-thumb {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      min-height: 36px;
+      border-radius: 999px;
+      background: #ffffff;
+      cursor: grab;
+      transition: background-color 0.16s ease;
+    }
 
-[data-theme="light"] .custom-scrollbar-thumb {
-  background: #181b22;
-}
+    [data-theme="light"] .custom-scrollbar-thumb {
+      background: #181b22;
+    }
 
-.custom-scrollbar-thumb:hover,
-.custom-scrollbar-track.dragging .custom-scrollbar-thumb {
-  background: var(--accent);
-}
+    .custom-scrollbar-thumb:hover,
+    .custom-scrollbar-track.dragging .custom-scrollbar-thumb {
+      background: var(--accent);
+    }
 
-.custom-scrollbar-thumb:active {
-  cursor: grabbing;
-}
+    .custom-scrollbar-thumb:active {
+      cursor: grabbing;
+    }
 
-@media (pointer: coarse) {
-  .custom-scrollbar-track {
-    display: none;
-  }
-}
+    @media (pointer: coarse) {
+      .custom-scrollbar-track {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body class="is-loading">
@@ -1850,10 +1850,10 @@
     </nav>
   </header>
   
-      <!-- Custom Scrollbar (Below Header) -->
-    <div class="custom-scrollbar-track" id="customScrollbarTrack" aria-hidden="true">
-      <div class="custom-scrollbar-thumb" id="customScrollbarThumb"></div>
-    </div>
+  <!-- Custom Scrollbar (Below Header) -->
+  <div class="custom-scrollbar-track" id="customScrollbarTrack" aria-hidden="true">
+    <div class="custom-scrollbar-thumb" id="customScrollbarThumb"></div>
+  </div>
 
   <!-- Right-Center Section Indicator Dots -->
   <nav class="section-dots-nav" id="sectionDotsNav" aria-label="Section navigation dots"></nav>
@@ -2173,21 +2173,42 @@
         <details class="faq-item">
           <summary>Who is Subsystems Wiki made for?</summary>
           <p>
-            Subsystems Wiki is for everyone! Whether you are a seasoned competitor, or just starting out, this wiki will definitely teach you a new trick or two! <a href="/articles.html">Click here</a> to check out our articles!
+            Subsystems Wiki is for anyone in VEX IQ. Whether it is your first season or you have already been to Worlds, these guides are built to help you pick up new ideas and actually understand how your robot works. <a href="/articles.html">Click here</a> to browse our articles.
           </p>
         </details>
 
         <details class="faq-item">
-          <summary>Are the CAD assemblies and Designs free for any team to use?</summary>
+          <summary>Are the CAD assemblies and designs free for any team to use?</summary>
           <p>
-            Yes. Every diagram and reference CAD assembly on this site is free to study, adapt, and build on your own robot. Make sure to document your own design choices and testing in your engineering notebook.
+            Yes. Every diagram and reference CAD assembly on this site is completely free to study, adapt, and build on your own robot. Just make sure you document your own design choices and testing in your engineering notebook instead of copying blindly.
           </p>
         </details>
 
         <details class="faq-item">
           <summary>How can I suggest a new subsystem or fix an error?</summary>
           <p>
-            Open an issue or pull request on our GitHub repository, or read the Contributing tab at the top of the page for formatting instructions.
+            You can open an issue or submit a pull request on our GitHub repository, or check out the <a href="/contributing.html">Contributing tab</a> at the top of the page for formatting instructions and guidelines.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why is the site still in beta, and when is the full release?</summary>
+          <p>
+            We are currently writing new guides, polishing the layout, and collecting feedback from teams before calling it finished. Our target for the full release is the start of the 2027 - 2028 VIQRC season, which you can track in the countdown banner near the top of this page.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I share a robot tip or get my team credited on the wiki?</summary>
+          <p>
+            Definitely. A lot of the best tips in VEX IQ come straight from teams testing things out on the field. If you send in a tip, photo, or CAD file that gets added to a guide or the Tip of the Day box, we will credit your team name and number.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is Subsystems Wiki officially affiliated with VEX Robotics or the REC Foundation?</summary>
+          <p>
+            No, Subsystems Wiki is a completely independent, student-run project. It is not officially endorsed by or affiliated with VEX Robotics or the REC Foundation. We are just students and mentors sharing what we have learned to help other teams.
           </p>
         </details>
       </div>
@@ -2200,7 +2221,7 @@
   </footer>
 
   <script>
-   // Instantly reset scroll position to top behind the loading screen (never visible on reload)
+    // Instantly reset scroll position to top behind the loading screen (never visible on reload)
     function resetScrollToTop() {
       try {
         if ('scrollRestoration' in history) {
@@ -2225,7 +2246,7 @@
       const loader = document.getElementById('pageLoader');
       if (!loader) return;
 
-     const isMaintenance = new URLSearchParams(window.location.search).has('maintenance');
+      const isMaintenance = new URLSearchParams(window.location.search).has('maintenance');
       const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
       const isReload = navEntry
         ? navEntry.type === 'reload'
@@ -2419,7 +2440,7 @@
 
       let activeIndex = -1;
 
-  function updateActiveSection() {
+      function updateActiveSection() {
         const triggerY = window.scrollY + window.innerHeight * 0.36;
         const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 40);
         let currentIdx = -1;
@@ -2589,7 +2610,7 @@
       const linkEl = document.getElementById('tipLink');
 
       const HISTORY_KEY = 'subwiki-tip-history';
-      const COOLDOWN_COUNT = 3;
+      const COOLDOWN_COUNT = 5;
       let recentHistory = [];
 
       try {
@@ -2918,7 +2939,7 @@
       return renderInlineMarkdown(normalized);
     }
 
-    // Deterministic Release Emoji Reactions
+    // Deterministic Release Emoji Reactions (reduced to 1-2 per release)
     const REACTION_EMOJIS = ['👍', '🎉', '🚀', '❤️', '👀'];
     const REACTION_STORAGE_KEY = 'subwiki-release-reactions-v1';
 
@@ -2950,7 +2971,7 @@
       const userPicked = new Set(Array.isArray(userMap[releaseId]) ? userMap[releaseId] : []);
       const baseSeed = hashString(String(releaseId));
 
-      const activeCount = 2 + (baseSeed % 3);
+      const activeCount = 1 + (baseSeed % 2);
       const indexed = REACTION_EMOJIS.map((emoji, idx) => ({
         emoji,
         idx,
@@ -2975,12 +2996,12 @@
           return;
         }
 
-        const initial = 1 + (hashString(`${releaseId}:init:${idx}`) % 5);
+        const initial = 1 + (hashString(`${releaseId}:init:${idx}`) % 3);
         let growth = 0;
         for (let c = 1; c <= twoDayCycles; c++) {
           const cycleRoll = hashString(`${releaseId}:cycle:${c}:${idx}`) % 100;
-          if (cycleRoll < 55) {
-            growth += 1 + (cycleRoll % 2);
+          if (cycleRoll < 30) {
+            growth += 1;
           }
         }
         counts[emoji] = initial + growth + (userPicked.has(emoji) ? 1 : 0);
@@ -3165,86 +3186,85 @@
     })();
 
     // Custom Scrollbar Controller (Strictly Below 58px Header)
-(function initCustomScrollbar() {
-  const track = document.getElementById('customScrollbarTrack');
-  const thumb = document.getElementById('customScrollbarThumb');
-  if (!track || !thumb) return;
+    (function initCustomScrollbar() {
+      const track = document.getElementById('customScrollbarTrack');
+      const thumb = document.getElementById('customScrollbarThumb');
+      if (!track || !thumb) return;
 
-  let isDragging = false;
-  let dragStartY = 0;
-  let dragStartScrollTop = 0;
+      let isDragging = false;
+      let dragStartY = 0;
+      let dragStartScrollTop = 0;
 
-  function updateThumb() {
-    const doc = document.documentElement;
-    const scrollHeight = doc.scrollHeight;
-    const clientHeight = doc.clientHeight;
-    const maxScroll = scrollHeight - clientHeight;
+      function updateThumb() {
+        const doc = document.documentElement;
+        const scrollHeight = doc.scrollHeight;
+        const clientHeight = doc.clientHeight;
+        const maxScroll = scrollHeight - clientHeight;
 
-    if (maxScroll <= 1) {
-      track.style.display = 'none';
-      return;
-    }
+        if (maxScroll <= 1) {
+          track.style.display = 'none';
+          return;
+        }
 
-    track.style.display = '';
-    const trackHeight = track.clientHeight;
-    const thumbHeight = Math.max(36, (clientHeight / scrollHeight) * trackHeight);
-    const maxThumbTop = trackHeight - thumbHeight;
-    const scrollRatio = window.scrollY / maxScroll;
+        track.style.display = '';
+        const trackHeight = track.clientHeight;
+        const thumbHeight = Math.max(36, (clientHeight / scrollHeight) * trackHeight);
+        const maxThumbTop = trackHeight - thumbHeight;
+        const scrollRatio = window.scrollY / maxScroll;
 
-    thumb.style.height = `${thumbHeight}px`;
-    thumb.style.transform = `translateY(${scrollRatio * maxThumbTop}px)`;
-  }
+        thumb.style.height = `${thumbHeight}px`;
+        thumb.style.transform = `translateY(${scrollRatio * maxThumbTop}px)`;
+      }
 
-  thumb.addEventListener('mousedown', (e) => {
-    e.preventDefault();
-    isDragging = true;
-    dragStartY = e.clientY;
-    dragStartScrollTop = window.scrollY;
-    track.classList.add('dragging');
-    document.body.style.userSelect = 'none';
-  });
+      thumb.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        isDragging = true;
+        dragStartY = e.clientY;
+        dragStartScrollTop = window.scrollY;
+        track.classList.add('dragging');
+        document.body.style.userSelect = 'none';
+      });
 
-  document.addEventListener('mousemove', (e) => {
-    if (!isDragging) return;
-    const doc = document.documentElement;
-    const maxScroll = doc.scrollHeight - doc.clientHeight;
-    const trackHeight = track.clientHeight;
-    const thumbHeight = thumb.offsetHeight;
-    const maxThumbTop = Math.max(1, trackHeight - thumbHeight);
+      document.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const doc = document.documentElement;
+        const maxScroll = doc.scrollHeight - doc.clientHeight;
+        const trackHeight = track.clientHeight;
+        const thumbHeight = thumb.offsetHeight;
+        const maxThumbTop = Math.max(1, trackHeight - thumbHeight);
 
-    const deltaY = e.clientY - dragStartY;
-    const scrollDelta = (deltaY / maxThumbTop) * maxScroll;
-    window.scrollTo({ top: dragStartScrollTop + scrollDelta, behavior: 'auto' });
-  });
+        const deltaY = e.clientY - dragStartY;
+        const scrollDelta = (deltaY / maxThumbTop) * maxScroll;
+        window.scrollTo({ top: dragStartScrollTop + scrollDelta, behavior: 'auto' });
+      });
 
-  document.addEventListener('mouseup', () => {
-    if (!isDragging) return;
-    isDragging = false;
-    track.classList.remove('dragging');
-    document.body.style.userSelect = '';
-  });
+      document.addEventListener('mouseup', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        track.classList.remove('dragging');
+        document.body.style.userSelect = '';
+      });
 
-  track.addEventListener('mousedown', (e) => {
-    if (e.target === thumb) return;
-    const rect = track.getBoundingClientRect();
-    const clickY = e.clientY - rect.top;
-    const thumbHeight = thumb.offsetHeight;
-    const maxThumbTop = Math.max(1, track.clientHeight - thumbHeight);
-    const targetThumbTop = Math.min(maxThumbTop, Math.max(0, clickY - thumbHeight / 2));
+      track.addEventListener('mousedown', (e) => {
+        if (e.target === thumb) return;
+        const rect = track.getBoundingClientRect();
+        const clickY = e.clientY - rect.top;
+        const thumbHeight = thumb.offsetHeight;
+        const maxThumbTop = Math.max(1, track.clientHeight - thumbHeight);
+        const targetThumbTop = Math.min(maxThumbTop, Math.max(0, clickY - thumbHeight / 2));
 
-    const doc = document.documentElement;
-    const maxScroll = doc.scrollHeight - doc.clientHeight;
-    window.scrollTo({ top: (targetThumbTop / maxThumbTop) * maxScroll, behavior: 'smooth' });
-  });
+        const doc = document.documentElement;
+        const maxScroll = doc.scrollHeight - doc.clientHeight;
+        window.scrollTo({ top: (targetThumbTop / maxThumbTop) * maxScroll, behavior: 'smooth' });
+      });
 
-  window.addEventListener('scroll', updateThumb, { passive: true });
-  window.addEventListener('resize', updateThumb);
-  if ('ResizeObserver' in window) {
-    new ResizeObserver(updateThumb).observe(document.body);
-  }
-  updateThumb();
-})();
-    
+      window.addEventListener('scroll', updateThumb, { passive: true });
+      window.addEventListener('resize', updateThumb);
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(updateThumb).observe(document.body);
+      }
+      updateThumb();
+    })();
   </script>
 </body>
 </html>
