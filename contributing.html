@@ -57,6 +57,7 @@
     }
 
     html {
+      scroll-behavior: smooth;
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
@@ -224,6 +225,86 @@
 
     [data-theme="light"] .custom-scrollbar-thumb:hover {
       opacity: 0.8;
+    }
+
+    /* Side Vertical Section Dots Pill (matches Overview) */
+    .section-dots {
+      position: fixed;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.75rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(26, 29, 36, 0.78);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      z-index: 90;
+    }
+
+    [data-theme="light"] .section-dots {
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .section-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #667085;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .section-dot:hover {
+      background: var(--text);
+      transform: scale(1.2);
+    }
+
+    .section-dot.is-active {
+      background: var(--accent);
+      transform: scale(1.28);
+    }
+
+    @media (max-width: 1120px) {
+      .section-dots {
+        display: none;
+      }
+    }
+
+    /* Floating Blue Scroll-Down Button (matches Overview) */
+    .scroll-down-btn {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(82, 108, 254, 0.35);
+      z-index: 95;
+      transition: transform 0.16s ease, opacity 0.2s ease, background-color 0.16s ease;
+    }
+
+    .scroll-down-btn:hover {
+      background: #6179ff;
+      transform: translateY(2px);
+    }
+
+    .scroll-down-btn.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
     }
 
     /* Header */
@@ -440,6 +521,7 @@
     /* Sections */
     .section {
       margin-bottom: 2.25rem;
+      scroll-margin-top: 78px;
     }
 
     .section-header {
@@ -537,20 +619,6 @@
       flex-wrap: wrap;
     }
 
-    .card-menu-icons {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.2rem;
-      color: var(--text-muted);
-      opacity: 0.8;
-      flex-shrink: 0;
-    }
-
-    .info-card:hover .card-menu-icons {
-      opacity: 1;
-      color: var(--text);
-    }
-
     .badge-orange {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
@@ -607,7 +675,7 @@
       line-height: 1.5;
     }
 
-    /* Step Flow: What Happens After You Submit? */
+    /* Step Flow */
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -651,6 +719,25 @@
       font-size: 0.87rem;
       color: var(--text-muted);
       line-height: 1.5;
+    }
+
+    /* Blue inline code / label block (matches Overview style) */
+    .code-blue {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #60a5fa;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.38);
+      border-radius: 5px;
+      padding: 0.08rem 0.4rem;
+      white-space: nowrap;
+    }
+
+    [data-theme="light"] .code-blue {
+      color: #1d4ed8;
+      background: rgba(59, 130, 246, 0.1);
+      border-color: rgba(59, 130, 246, 0.3);
     }
 
     /* Two-column Guidelines Grid */
@@ -773,6 +860,22 @@
     <div class="custom-scrollbar-thumb" id="customScrollbarThumb"></div>
   </div>
 
+  <!-- Vertical 4-Dot Section Indicator (matches Overview) -->
+  <nav class="section-dots" aria-label="Page sections">
+    <button class="section-dot is-active" type="button" data-target="top-section" aria-label="Top"></button>
+    <button class="section-dot" type="button" data-target="ways-section" aria-label="Ways to Contribute"></button>
+    <button class="section-dot" type="button" data-target="after-submit-section" aria-label="What Happens After You Suggest a Guide/Article?"></button>
+    <button class="section-dot" type="button" data-target="policies-section" aria-label="Submission Guidelines"></button>
+  </nav>
+
+  <!-- Floating Blue Scroll-Down Button (matches Overview) -->
+  <button class="scroll-down-btn" id="scrollDownBtn" type="button" aria-label="Scroll to next section">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="12" y1="5" x2="12" y2="19"></line>
+      <polyline points="19 12 12 19 5 12"></polyline>
+    </svg>
+  </button>
+
   <!-- Condensed Single-Row Header -->
   <header class="md-header">
     <div class="md-header__inner">
@@ -803,7 +906,7 @@
   <main class="container">
 
     <!-- Page Header -->
-    <section class="page-header">
+    <section class="page-header" id="top-section">
       <h1>Contributing</h1>
       <p>
         Subsystems Wiki is a semi-open source project. Whether you are fixing a typo, requesting a new mechanism, or writing a full engineering guide, contributions are always welcome!
@@ -832,7 +935,7 @@
     </section>
 
     <!-- Ways to Contribute -->
-    <section class="section" aria-labelledby="ways-heading">
+    <section class="section" id="ways-section" aria-labelledby="ways-heading">
       <div class="section-header">
         <h2 id="ways-heading">Ways to Contribute</h2>
         <p>Pick the option that best matches what you want to help with.</p>
@@ -844,16 +947,6 @@
             <div class="badge-group">
               <span class="badge-orange">GitHub Account Required</span>
             </div>
-            <span class="card-menu-icons" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                <circle cx="5" cy="12" r="2"></circle>
-                <circle cx="12" cy="12" r="2"></circle>
-                <circle cx="19" cy="12" r="2"></circle>
-              </svg>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </span>
           </div>
           <h3>Report Errors</h3>
           <p>Spotted an outdated rule, broken link, typo, or inaccurate gear-ratio diagram? Open a GitHub issue with the page name and fix.</p>
@@ -864,16 +957,6 @@
             <div class="badge-group">
               <span class="badge-green">GitHub Account Not Required</span>
             </div>
-            <span class="card-menu-icons" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                <circle cx="5" cy="12" r="2"></circle>
-                <circle cx="12" cy="12" r="2"></circle>
-                <circle cx="19" cy="12" r="2"></circle>
-              </svg>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </span>
           </div>
           <h3>Suggest a Subsystem</h3>
           <p>Want a guide on intakes, lifts, pneumatics, or autonomous routines? Share the topic and key questions it should answer.</p>
@@ -884,16 +967,6 @@
             <div class="badge-group">
               <span class="badge-wip">WIP</span>
             </div>
-            <span class="card-menu-icons" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                <circle cx="5" cy="12" r="2"></circle>
-                <circle cx="12" cy="12" r="2"></circle>
-                <circle cx="19" cy="12" r="2"></circle>
-              </svg>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </span>
           </div>
           <h3>Write a Guide</h3>
           <p>Draft a complete engineering walkthrough using clear headings, real build examples, and photos or diagrams of your mechanism.</p>
@@ -901,10 +974,10 @@
       </div>
     </section>
 
-    <!-- What Happens After You Submit? -->
-    <section class="section" aria-labelledby="after-submit-heading">
+    <!-- What Happens After You Suggest a Guide/Article? -->
+    <section class="section" id="after-submit-section" aria-labelledby="after-submit-heading">
       <div class="section-header">
-        <h2 id="after-submit-heading">What Happens After You Submit?</h2>
+        <h2 id="after-submit-heading">What Happens After You Suggest a Guide/Article?</h2>
         <p>Here is how a suggestion goes from the form to a published wiki guide.</p>
       </div>
 
@@ -917,7 +990,7 @@
         <div class="step-card">
           <span class="step-num">STEP 2</span>
           <h3>Bot Opens an Issue</h3>
-          <p>Our <code>subsystems-wiki</code> bot automatically creates a tracking issue on GitHub tagged with <code>article-suggestion</code>.</p>
+          <p>Our <span class="code-blue">subsystems-wiki</span> bot automatically creates a tracking issue on GitHub tagged with <span class="code-blue">article-suggestion</span>.</p>
         </div>
         <div class="step-card">
           <span class="step-num">STEP 3</span>
@@ -928,7 +1001,7 @@
     </section>
 
     <!-- Credit & Attribution Policy + Image & CAD Upload Rules -->
-    <section class="section" aria-labelledby="policies-heading">
+    <section class="section" id="policies-section" aria-labelledby="policies-heading">
       <div class="section-header">
         <h2 id="policies-heading">Submission Guidelines</h2>
         <p>Quick details on crediting teams and preparing reference files.</p>
@@ -942,7 +1015,7 @@
           </p>
           <ul>
             <li>Include attribution using the <code>&lt;Team Number | Team Name&gt;</code> format.</li>
-            <li>Credit every item individually—including yourself if you built or modeled it.</li>
+            <li>Credit every item individually, including yourself if you built or modeled it.</li>
             <li>Accepted references will be credited directly on the published article page.</li>
           </ul>
         </div>
@@ -1032,6 +1105,59 @@
       const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       applyTheme(next);
     });
+
+    // Section Dots & Floating Blue Scroll-Down Button
+    (function initSectionNav() {
+      const sectionIds = ['top-section', 'ways-section', 'after-submit-section', 'policies-section'];
+      const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+      const dots = Array.from(document.querySelectorAll('.section-dot'));
+      const scrollDownBtn = document.getElementById('scrollDownBtn');
+
+      function updateActiveDot() {
+        const scrollPos = window.scrollY + window.innerHeight * 0.35;
+        let activeIndex = 0;
+
+        sections.forEach((sec, idx) => {
+          if (sec.offsetTop <= scrollPos) {
+            activeIndex = idx;
+          }
+        });
+
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle('is-active', idx === activeIndex);
+        });
+
+        const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 24);
+        if (scrollDownBtn) {
+          scrollDownBtn.classList.toggle('is-hidden', atBottom);
+        }
+      }
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const target = document.getElementById(dot.dataset.target);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      if (scrollDownBtn) {
+        scrollDownBtn.addEventListener('click', () => {
+          const currentScroll = window.scrollY + 80;
+          const nextSection = sections.find((sec) => sec.offsetTop > currentScroll);
+          if (nextSection) {
+            nextSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveDot, { passive: true });
+      window.addEventListener('resize', updateActiveDot);
+      updateActiveDot();
+    })();
 
     // Custom Overlay Scrollbar Logic
     (function initCustomScrollbar() {
