@@ -6,7 +6,19 @@
   <title>Articles | Subsystems Wiki</title>
   <meta name="description" content="Browse all published, beta, and upcoming VEX IQ subsystem engineering guides on Subsystems Wiki." />
   <link rel="icon" type="image/svg+xml" href="/drivetrains/assets/favicon.svg" />
+  <link rel="prefetch" href="index.html">
+  <link rel="prefetch" href="about.html">
+  <link rel="prefetch" href="contributing.html">
 
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('subwiki-theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
+  
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
@@ -460,6 +472,69 @@
       display: block;
     }
 
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    .mobile-nav {
+      display: none;
+      background-color: #35449c;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.5rem 1.25rem 0.85rem;
+    }
+
+    .mobile-nav.open {
+      display: block;
+    }
+
+    .mobile-nav__list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .mobile-nav__link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.58rem 0.75rem;
+      border-radius: 7px;
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mobile-nav__link:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .mobile-nav__link.active {
+      background-color: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .md-nav-wrap nav {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (min-width: 641px) {
+      .mobile-nav,
+      .mobile-nav.open {
+        display: none !important;
+      }
+    }
+
     /* Main Container */
     .container {
       max-width: 1020px;
@@ -892,8 +967,22 @@
             <path d="M12 8a4 4 0 0 0-4 4a4 4 0 0 0 4 4a4 4 0 0 0 4-4a4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6a6 6 0 0 1 6-6a6 6 0 0 1 6 6a6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69L8.69 4H4v4.69L.69 12L4 15.31V20h4.69L12 23.31L15.31 20H20v-4.69L23.31 12L20 8.69Z"/>
           </svg>
         </button>
+        <button class="theme-toggle mobile-menu-btn" id="mobileMenuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg id="mobileMenuIcon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/>
+          </svg>
+        </button>
       </div>
     </div>
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <ul class="mobile-nav__list">
+        <li><a href="/" class="mobile-nav__link">Overview</a></li>
+        <li><a href="/about.html" class="mobile-nav__link">About Us</a></li>
+        <li><a href="/articles.html" class="mobile-nav__link active">Articles</a></li>
+        <li><a href="/contributing.html" class="mobile-nav__link">Contributing</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main class="container">
@@ -1158,6 +1247,71 @@
       });
     })();
 
+    // Left / Right Arrow Keys Cycle Through Top Navigation Tabs
+    (function initTabArrowCycling() {
+      const tabLinks = Array.from(document.querySelectorAll('.md-tabs__list .md-tabs__link'));
+      if (!tabLinks.length) return;
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+
+        const target = e.target;
+        const tagName = target && target.tagName ? target.tagName.toUpperCase() : '';
+        if (tagName === 'INPUT' || tagName === 'TEXTAREA' || tagName === 'SELECT' || (target && target.isContentEditable)) {
+          return;
+        }
+
+        let currentIdx = tabLinks.findIndex(link => link.classList.contains('active'));
+        if (currentIdx === -1) currentIdx = 0;
+
+        e.preventDefault();
+        const step = e.key === 'ArrowRight' ? 1 : -1;
+        const nextIdx = (currentIdx + step + tabLinks.length) % tabLinks.length;
+        window.location.href = tabLinks[nextIdx].href;
+      });
+    })();
+
+    // Mobile Navigation Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+    const hamburgerPath = 'M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z';
+    const closePath = 'M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z';
+
+    function setMobileMenuOpen(isOpen) {
+      if (!mobileMenuBtn || !mobileNav) return;
+      mobileNav.classList.toggle('open', isOpen);
+      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      mobileMenuBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      if (mobileMenuIcon) {
+        mobileMenuIcon.innerHTML = `<path d="${isOpen ? closePath : hamburgerPath}"/>`;
+      }
+    }
+
+    if (mobileMenuBtn && mobileNav) {
+      mobileMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMobileMenuOpen(!mobileNav.classList.contains('open'));
+      });
+
+      mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setMobileMenuOpen(false));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (mobileNav.classList.contains('open') && !mobileNav.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+          setMobileMenuOpen(false);
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 640 && mobileNav.classList.contains('open')) {
+          setMobileMenuOpen(false);
+        }
+      });
+    }
+    
     // Light / Dark Mode Toggle (Synced with index.html)
     const htmlEl = document.documentElement;
     const toggleBtn = document.getElementById('themeToggle');
