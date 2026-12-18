@@ -545,17 +545,19 @@
     .about-hero__caption {
       position: absolute;
       left: 0;
+      right: 0;
       bottom: 0;
-      max-width: 85%;
+      width: 100%;
       background: rgba(19, 21, 26, 0.88);
       backdrop-filter: blur(6px);
       border-top: 1px solid rgba(96, 165, 250, 0.35);
-      border-right: 1px solid rgba(96, 165, 250, 0.35);
-      border-top-right-radius: 8px;
       padding: 0.55rem 0.95rem;
       font-size: 0.8rem;
       font-style: italic;
       color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     [data-theme="light"] .about-hero__caption {
@@ -647,8 +649,26 @@
 
     .story-card .story-signature {
       font-style: normal;
-      color: var(--text);
+      font-weight: 700;
+      color: #60a5fa;
       margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    [data-theme="light"] .story-card .story-signature {
+      color: #2563eb;
+    }
+
+    .story-signature-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(96, 165, 250, 0.65);
+      display: block;
+      flex-shrink: 0;
     }
 
     /* Three-Column Values Grid (Brighter, less transparent blue) */
@@ -1042,7 +1062,14 @@
           If you actually read through this, thanks :D"
         </p>
         <p class="story-signature">
-          - @codersushi, 13155U | Vextronix
+          <span>-</span>
+          <img
+            class="story-signature-avatar"
+            src="/drivetrains/assets/codersushi.png"
+            onerror="this.onerror=null;this.src='drivetrains/assets/codersushi.png';"
+            alt="@codersushi profile picture"
+          />
+          <span>@codersushi, 13155U | Vextronix</span>
         </p>
       </div>
     </section>
