@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About Us | Subsystems Wiki</title>
-  <meta name="description" content="Learn about the story and team behind Subsystems Wiki, a free and semi-open source VEX IQ engineering resource." />
+  <meta name="description" content="Learn about the story, credentials, and team behind Subsystems Wiki, a free and semi-open source VEX IQ engineering resource." />
   <link rel="icon" type="image/svg+xml" href="/drivetrains/assets/favicon.svg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,10 +26,10 @@
       --header-bg: #3f51b5;
       --header-text: #ffffff;
       --grid-line: rgba(200, 206, 218, 0.055);
-      --tip-bg: rgba(30, 58, 138, 0.18);
-      --tip-border: rgba(59, 130, 246, 0.35);
+      --tip-bg: rgba(30, 58, 138, 0.28);
+      --tip-border: rgba(96, 165, 250, 0.55);
       --tip-accent: #3b82f6;
-      --tip-title: #60a5fa;
+      --tip-title: #93c5fd;
     }
 
     [data-theme="light"] {
@@ -44,10 +44,10 @@
       --header-bg: #4051b5;
       --header-text: #ffffff;
       --grid-line: rgba(150, 158, 175, 0.16);
-      --tip-bg: rgba(59, 130, 246, 0.08);
-      --tip-border: rgba(59, 130, 246, 0.3);
+      --tip-bg: rgba(59, 130, 246, 0.14);
+      --tip-border: rgba(37, 99, 235, 0.45);
       --tip-accent: #2563eb;
-      --tip-title: #2563eb;
+      --tip-title: #1d4ed8;
     }
 
     * {
@@ -503,7 +503,50 @@
       letter-spacing: -0.02em;
     }
 
-    /* Three-Column Values Grid */
+    /* Better Formatted "Our Story" Card */
+    .story-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid #3b82f6;
+      border-radius: 12px;
+      padding: 1.6rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .story-lead {
+      font-size: 1.03rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .story-card p:not(.story-lead):not(.story-signoff) {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .story-card strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .story-signoff {
+      margin-top: 0.25rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: #60a5fa;
+    }
+
+    [data-theme="light"] .story-signoff {
+      color: #2563eb;
+    }
+
+    /* Three-Column Values Grid (Brighter, less transparent blue) */
     .values-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -524,19 +567,19 @@
       display: flex;
       flex-direction: column;
       gap: 0.5rem;
-      transition: background-color 0.16s ease, border-color 0.16s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
     }
 
-    /* Blue accent card theme (matched to Contributing tab) */
     .info-card--accent {
-      background: rgba(59, 130, 246, 0.14);
-      border: 1px solid rgba(59, 130, 246, 0.38);
+      background: rgba(59, 130, 246, 0.28);
+      border: 1px solid rgba(96, 165, 250, 0.65);
       color: var(--text);
     }
 
     .info-card--accent:hover {
-      background: rgba(59, 130, 246, 0.22);
-      border-color: rgba(59, 130, 246, 0.58);
+      background: rgba(59, 130, 246, 0.38);
+      border-color: rgba(147, 197, 253, 0.85);
+      transform: translateY(-2px);
     }
 
     .info-card.info-card--accent h3 {
@@ -544,26 +587,94 @@
     }
 
     .info-card.info-card--accent p {
-      color: rgba(236, 239, 244, 0.85);
+      color: rgba(241, 245, 249, 0.92);
+    }
+
+    [data-theme="light"] .info-card--accent {
+      background: rgba(59, 130, 246, 0.16);
+      border-color: rgba(37, 99, 235, 0.5);
+    }
+
+    [data-theme="light"] .info-card--accent:hover {
+      background: rgba(59, 130, 246, 0.24);
+      border-color: rgba(37, 99, 235, 0.72);
     }
 
     [data-theme="light"] .info-card.info-card--accent h3 {
-      color: #181b22;
+      color: #0f172a;
     }
 
     [data-theme="light"] .info-card.info-card--accent p {
-      color: #334155;
+      color: #1e293b;
     }
 
     .info-card h3 {
-      font-size: 1.03rem;
+      font-size: 1.04rem;
       font-weight: 700;
     }
 
     .info-card p {
       font-size: 0.88rem;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.55;
+    }
+
+    /* Credentials Grid */
+    .credentials-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 820px) {
+      .credentials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .credentials-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .stat-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(96, 165, 250, 0.55);
+    }
+
+    .stat-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #60a5fa;
+      line-height: 1.2;
+    }
+
+    [data-theme="light"] .stat-number {
+      color: #2563eb;
+    }
+
+    .stat-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .stat-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
     }
 
     /* Team Grid */
@@ -593,16 +704,22 @@
       width: 44px;
       height: 44px;
       border-radius: 10px;
-      background: var(--tip-bg);
-      border: 1px solid var(--tip-border);
-      color: var(--tip-title);
+      background: rgba(59, 130, 246, 0.28);
+      border: 1px solid rgba(96, 165, 250, 0.65);
+      color: #93c5fd;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.9rem;
+      font-size: 1.05rem;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+    }
+
+    [data-theme="light"] .team-avatar {
+      background: rgba(59, 130, 246, 0.16);
+      border-color: rgba(37, 99, 235, 0.5);
+      color: #1d4ed8;
     }
 
     .team-info h3 {
@@ -622,23 +739,6 @@
       font-size: 0.87rem;
       color: var(--text-muted);
       line-height: 1.5;
-    }
-
-    /* Story / Text Block */
-    .story-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.35rem 1.45rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-    }
-
-    .story-card p {
-      font-size: 0.93rem;
-      color: var(--text-muted);
-      line-height: 1.65;
     }
 
     /* CTA Footer Strip */
@@ -793,16 +893,19 @@
       </div>
 
       <div class="story-card">
-        <p>
-          I used to be on an IQ team, and my gosh, it was hard to find high-quality information about best practices, effective ways to build, and unspoken rules that teams use but never share. In my early years in robotics, I used to copy robots without understanding how they worked.
+        <p class="story-lead">
+          I used to be on an IQ team, and my gosh, it was hard to find high-quality information about best practices, effective ways to build, and unspoken rules that teams use but never share.
         </p>
         <p>
-          However, now that I finally understand how things work through many years of experience, I realize how much of an advantage teams with a good source of quality information have. To put it simply, great engineering ideas in VEX IQ are often scattered across forum threads, discord messages, and videos in the internet. For this reason, when new teams try to figure out gear ratios, chassis bracing, or intake compression, it can be hard to find a single clear starting point.
+          In my early years in robotics, I used to copy robots without understanding how they worked. However, now that I finally understand how things work through many years of experience, I realize how much of an advantage teams with a good source of quality information have.
         </p>
         <p>
-          I created Subsystems Wiki, a completely free, semi-open-source documentation site, with the hope that this knowledge base can help both brand-new and veteran teams not just copy but fully understand what they are building, coding, or CADing!
+          To put it simply, great engineering ideas in VEX IQ are often scattered across forum threads, discord messages, and videos in the internet. For this reason, when new teams try to figure out gear ratios, chassis bracing, or intake compression, it can be hard to find a single clear starting point.
         </p>
         <p>
+          I created <strong>Subsystems Wiki</strong>, a completely free, semi-open-source documentation site, with the hope that this knowledge base can help both brand-new and veteran teams not just copy but fully understand what they are building, coding, or CADing!
+        </p>
+        <p class="story-signoff">
           If you actually read through this, thanks :D
         </p>
       </div>
@@ -832,6 +935,63 @@
       </div>
     </section>
 
+    <!-- Credentials -->
+    <section class="section" data-nav-section="Credentials" aria-labelledby="credentials-heading">
+      <div class="section-header">
+        <h2 id="credentials-heading">Credentials</h2>
+      </div>
+
+      <div class="credentials-grid">
+        <div class="stat-card">
+          <div class="stat-number">3 yrs</div>
+          <div class="stat-label">VIQRC Experience</div>
+          <div class="stat-sub">VEX IQ Robotics Competition</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-number">2 yrs</div>
+          <div class="stat-label">V5RC Experience</div>
+          <div class="stat-sub">VEX V5 Robotics Competition</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-number">12</div>
+          <div class="stat-label">IQ Awards</div>
+          <div class="stat-sub">Earned in VIQRC</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-number">5</div>
+          <div class="stat-label">V5 Awards</div>
+          <div class="stat-sub">Earned in V5RC</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-number">2×</div>
+          <div class="stat-label">IQ Worlds</div>
+          <div class="stat-sub">World Championship qualifier</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-number">3×</div>
+          <div class="stat-label">IQ States</div>
+          <div class="stat-sub">State Championship qualifier</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-number">1×</div>
+          <div class="stat-label">V5 States</div>
+          <div class="stat-sub">State Championship qualifier</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-number">5</div>
+          <div class="stat-label">IQ Teams Mentored</div>
+          <div class="stat-sub">Helping younger teams grow</div>
+        </div>
+      </div>
+    </section>
+
     <!-- Maintainers / Team -->
     <section class="section" data-nav-section="The Team" aria-labelledby="team-heading">
       <div class="section-header">
@@ -840,9 +1000,9 @@
 
       <div class="team-grid">
         <div class="team-card">
-          <div class="team-avatar">SC</div>
+          <div class="team-avatar">@</div>
           <div class="team-info">
-            <h3>SushiTheCoder (codersushi)</h3>
+            <h3>@codersushi</h3>
             <div class="team-role">Founder &amp; Lead Maintainer</div>
             <p>Manages the site design, wiki structure, automation bots, and technical review for new subsystem guides.</p>
           </div>
