@@ -602,7 +602,7 @@
     .container {
       max-width: 1020px;
       margin: 0 auto;
-      padding: 2.5rem 1.25rem 2.25rem;
+      padding: 1.5rem 1.25rem 2rem;
     }
 
     /* Sections */
@@ -621,7 +621,7 @@
       letter-spacing: -0.02em;
     }
 
-    /* Story Card (Clean, no tip border, uniform gray with bold white highlights) */
+    /* Story Card (Clean, no tip border, italicized gray text with bold white un-italicized highlights) */
     .story-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -636,11 +636,19 @@
       font-size: 0.94rem;
       color: var(--text-muted);
       line-height: 1.7;
+      font-style: italic;
     }
 
     .story-card strong {
       color: var(--text);
       font-weight: 600;
+      font-style: normal;
+    }
+
+    .story-card .story-signature {
+      font-style: normal;
+      color: var(--text);
+      margin-top: 1rem;
     }
 
     /* Three-Column Values Grid (Brighter, less transparent blue) */
@@ -1019,7 +1027,7 @@
     <section class="section" data-nav-section="Story" aria-label="Story">
       <div class="story-card">
         <p>
-          I used to be on an IQ team, and my gosh, it was hard to find high-quality information about <strong>best practices, effective ways to build, and unspoken rules</strong> that teams use but never share.
+          "I used to be on an IQ team, and my gosh, it was hard to find high-quality information about <strong>best practices, effective ways to build, and unspoken rules</strong> that teams use but never share.
         </p>
         <p>
           In my early years in robotics, I used to copy robots without understanding how they worked. However, now that I finally understand how things work through many years of experience, I realize how much of an advantage teams with a good source of quality information have.
@@ -1031,7 +1039,10 @@
           I created <strong>Subsystems Wiki</strong>, a completely free, semi-open-source documentation site, with the hope that this knowledge base can help both brand-new and veteran teams not just copy but <strong>fully understand what they are building, coding, or CADing</strong>!
         </p>
         <p>
-          If you actually read through this, thanks :D
+          If you actually read through this, thanks :D"
+        </p>
+        <p class="story-signature">
+          - @codersushi, 13155U | Vextronix
         </p>
       </div>
     </section>
