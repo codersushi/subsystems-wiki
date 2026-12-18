@@ -9,7 +9,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -227,84 +227,110 @@
       opacity: 0.8;
     }
 
-    /* Side Vertical Section Dots Pill (matches Overview) */
-    .section-dots {
+    /* Right-Center Section Indicator Dots (from index (3).html) */
+    .section-dots-nav {
       position: fixed;
-      right: 22px;
+      right: 1rem;
       top: 50%;
       transform: translateY(-50%);
+      z-index: 90;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.7rem;
-      padding: 0.75rem 0.55rem;
-      border-radius: 999px;
-      background: rgba(26, 29, 36, 0.78);
-      border: 1px solid var(--border);
+      gap: 0.6rem;
+      padding: 0.45rem 0.35rem;
+      background: rgba(26, 29, 36, 0.72);
       backdrop-filter: blur(8px);
-      z-index: 90;
+      border: 1px solid var(--border);
+      border-radius: 999px;
     }
 
-    [data-theme="light"] .section-dots {
+    [data-theme="light"] .section-dots-nav {
       background: rgba(255, 255, 255, 0.85);
     }
 
-    .section-dot {
-      width: 8px;
-      height: 8px;
+    .section-dot-btn {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: #667085;
       border: none;
-      cursor: pointer;
       padding: 0;
-      transition: background-color 0.18s ease, transform 0.18s ease;
+      background-color: var(--text-muted);
+      opacity: 0.48;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
     }
 
-    .section-dot:hover {
-      background: var(--text);
-      transform: scale(1.2);
+    .section-dot-btn:hover {
+      opacity: 0.85;
+      transform: scale(1.25);
     }
 
-    .section-dot.is-active {
-      background: var(--accent);
-      transform: scale(1.28);
+    .section-dot-btn.active {
+      background-color: #ffffff;
+      opacity: 1;
+      transform: scale(1.45);
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
     }
 
-    @media (max-width: 1120px) {
-      .section-dots {
-        display: none;
+    [data-theme="light"] .section-dot-btn.active {
+      background-color: var(--primary);
+      box-shadow: 0 0 6px rgba(64, 81, 181, 0.35);
+    }
+
+    @media (max-width: 760px) {
+      .section-dots-nav {
+        right: 0.5rem;
+        gap: 0.5rem;
+        padding: 0.4rem 0.28rem;
       }
     }
 
-    /* Floating Blue Scroll-Down Button (matches Overview) */
-    .scroll-down-btn {
+    /* Bright Blue Circular Downward Next-Header Button (from index (3).html) */
+    .next-section-btn {
       position: fixed;
-      right: 24px;
-      bottom: 24px;
-      width: 46px;
-      height: 46px;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      background: var(--accent);
+      background-color: var(--accent);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #ffffff;
-      border: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(82, 108, 254, 0.35);
-      z-index: 95;
-      transition: transform 0.16s ease, opacity 0.2s ease, background-color 0.16s ease;
+      box-shadow: 0 6px 20px rgba(82, 108, 254, 0.45);
+      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, opacity 0.2s ease;
     }
 
-    .scroll-down-btn:hover {
-      background: #6179ff;
-      transform: translateY(2px);
+    .next-section-btn:hover {
+      background-color: #657dff;
+      box-shadow: 0 8px 24px rgba(82, 108, 254, 0.65);
+      transform: translateX(-50%) translateY(2px);
     }
 
-    .scroll-down-btn.is-hidden {
+    .next-section-btn:active {
+      transform: translateX(-50%) scale(0.94);
+    }
+
+    .next-section-btn.hidden {
       opacity: 0;
       pointer-events: none;
-      transform: translateY(8px);
+      transform: translateX(-50%) translateY(10px);
+    }
+
+    .next-section-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     /* Header */
@@ -721,23 +747,24 @@
       line-height: 1.5;
     }
 
-    /* Blue inline code / label block (matches Overview style) */
-    .code-blue {
+    /* Inline code block (matches Overview release-blurb code format) */
+    .inline-code {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      color: #60a5fa;
-      background: rgba(59, 130, 246, 0.16);
-      border: 1px solid rgba(59, 130, 246, 0.38);
-      border-radius: 5px;
-      padding: 0.08rem 0.4rem;
+      background-color: #161822;
+      color: #448aff;
+      border: 1px solid #2b3042;
+      padding: 0.14rem 0.48rem;
+      border-radius: 6px;
+      letter-spacing: -0.01em;
       white-space: nowrap;
     }
 
-    [data-theme="light"] .code-blue {
-      color: #1d4ed8;
-      background: rgba(59, 130, 246, 0.1);
-      border-color: rgba(59, 130, 246, 0.3);
+    [data-theme="light"] .inline-code {
+      background-color: #eef2ff;
+      color: #2563eb;
+      border-color: #c7d2fe;
     }
 
     /* Two-column Guidelines Grid */
@@ -781,16 +808,6 @@
       gap: 0.35rem;
       font-size: 0.88rem;
       color: var(--text-muted);
-    }
-
-    .policy-card code {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 0.08rem 0.35rem;
-      color: var(--text);
     }
 
     .btn {
@@ -860,19 +877,13 @@
     <div class="custom-scrollbar-thumb" id="customScrollbarThumb"></div>
   </div>
 
-  <!-- Vertical 4-Dot Section Indicator (matches Overview) -->
-  <nav class="section-dots" aria-label="Page sections">
-    <button class="section-dot is-active" type="button" data-target="top-section" aria-label="Top"></button>
-    <button class="section-dot" type="button" data-target="ways-section" aria-label="Ways to Contribute"></button>
-    <button class="section-dot" type="button" data-target="after-submit-section" aria-label="What Happens After You Suggest a Guide/Article?"></button>
-    <button class="section-dot" type="button" data-target="policies-section" aria-label="Submission Guidelines"></button>
-  </nav>
+  <!-- Right-Center Section Indicator Dots (exact match to index (3).html) -->
+  <nav class="section-dots-nav" id="sectionDotsNav" aria-label="Section navigation dots"></nav>
 
-  <!-- Floating Blue Scroll-Down Button (matches Overview) -->
-  <button class="scroll-down-btn" id="scrollDownBtn" type="button" aria-label="Scroll to next section">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <line x1="12" y1="5" x2="12" y2="19"></line>
-      <polyline points="19 12 12 19 5 12"></polyline>
+  <!-- Bright Blue Circular Downward Next-Header Arrow (exact match to index (3).html) -->
+  <button type="button" class="next-section-btn" id="nextSectionBtn" aria-label="Scroll to next section" title="Jump to next section">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 5v14M6 13l6 6 6-6" />
     </svg>
   </button>
 
@@ -935,7 +946,7 @@
     </section>
 
     <!-- Ways to Contribute -->
-    <section class="section" id="ways-section" aria-labelledby="ways-heading">
+    <section class="section" data-nav-section="Ways to Contribute" aria-labelledby="ways-heading">
       <div class="section-header">
         <h2 id="ways-heading">Ways to Contribute</h2>
         <p>Pick the option that best matches what you want to help with.</p>
@@ -975,7 +986,7 @@
     </section>
 
     <!-- What Happens After You Suggest a Guide/Article? -->
-    <section class="section" id="after-submit-section" aria-labelledby="after-submit-heading">
+    <section class="section" data-nav-section="What Happens After You Suggest a Guide/Article?" aria-labelledby="after-submit-heading">
       <div class="section-header">
         <h2 id="after-submit-heading">What Happens After You Suggest a Guide/Article?</h2>
         <p>Here is how a suggestion goes from the form to a published wiki guide.</p>
@@ -990,7 +1001,7 @@
         <div class="step-card">
           <span class="step-num">STEP 2</span>
           <h3>Bot Opens an Issue</h3>
-          <p>Our <span class="code-blue">subsystems-wiki</span> bot automatically creates a tracking issue on GitHub tagged with <span class="code-blue">article-suggestion</span>.</p>
+          <p>Our <span class="inline-code">subsystems-wiki</span> bot automatically creates a tracking issue on GitHub tagged with <span class="inline-code">article-suggestion</span>.</p>
         </div>
         <div class="step-card">
           <span class="step-num">STEP 3</span>
@@ -1001,7 +1012,7 @@
     </section>
 
     <!-- Credit & Attribution Policy + Image & CAD Upload Rules -->
-    <section class="section" id="policies-section" aria-labelledby="policies-heading">
+    <section class="section" data-nav-section="Submission Guidelines" aria-labelledby="policies-heading">
       <div class="section-header">
         <h2 id="policies-heading">Submission Guidelines</h2>
         <p>Quick details on crediting teams and preparing reference files.</p>
@@ -1014,7 +1025,7 @@
             Whenever you submit ideas, photos, or CAD models, we want to make sure your team gets proper credit on the wiki.
           </p>
           <ul>
-            <li>Include attribution using the <code>&lt;Team Number | Team Name&gt;</code> format.</li>
+            <li>Include attribution using the <span class="inline-code">&lt;Team Number | Team Name&gt;</span> format.</li>
             <li>Credit every item individually, including yourself if you built or modeled it.</li>
             <li>Accepted references will be credited directly on the published article page.</li>
           </ul>
@@ -1106,57 +1117,69 @@
       applyTheme(next);
     });
 
-    // Section Dots & Floating Blue Scroll-Down Button
-    (function initSectionNav() {
-      const sectionIds = ['top-section', 'ways-section', 'after-submit-section', 'policies-section'];
-      const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
-      const dots = Array.from(document.querySelectorAll('.section-dot'));
-      const scrollDownBtn = document.getElementById('scrollDownBtn');
+    // Section Indicator Dots & Downward Next-Header Navigation (from index (3).html)
+    (function initSectionNavigation() {
+      const sections = Array.from(document.querySelectorAll('section[data-nav-section]'));
+      const dotsNav = document.getElementById('sectionDotsNav');
+      const nextBtn = document.getElementById('nextSectionBtn');
 
-      function updateActiveDot() {
-        const scrollPos = window.scrollY + window.innerHeight * 0.35;
-        let activeIndex = 0;
+      if (!sections.length || !dotsNav) return;
+
+      const dotButtons = sections.map((sec, idx) => {
+        const label = sec.getAttribute('data-nav-section') || `Section ${idx + 1}`;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'section-dot-btn';
+        btn.setAttribute('aria-label', `Jump to ${label}`);
+        btn.setAttribute('title', label);
+        btn.addEventListener('click', () => {
+          sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        dotsNav.appendChild(btn);
+        return btn;
+      });
+
+      let activeIndex = -1;
+
+      function updateActiveSection() {
+        const triggerY = window.scrollY + window.innerHeight * 0.36;
+        const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 40);
+        let currentIdx = -1;
 
         sections.forEach((sec, idx) => {
-          if (sec.offsetTop <= scrollPos) {
-            activeIndex = idx;
+          if (triggerY >= sec.offsetTop) {
+            currentIdx = idx;
           }
         });
 
-        dots.forEach((dot, idx) => {
-          dot.classList.toggle('is-active', idx === activeIndex);
+        if (atBottom) {
+          currentIdx = sections.length - 1;
+        }
+
+        activeIndex = currentIdx;
+
+        dotButtons.forEach((btn, idx) => {
+          btn.classList.toggle('active', idx === activeIndex);
         });
 
-        const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 24);
-        if (scrollDownBtn) {
-          scrollDownBtn.classList.toggle('is-hidden', atBottom);
+        if (nextBtn) {
+          const atLastSection = activeIndex >= sections.length - 1 || atBottom;
+          nextBtn.classList.toggle('hidden', atLastSection);
         }
       }
 
-      dots.forEach((dot) => {
-        dot.addEventListener('click', () => {
-          const target = document.getElementById(dot.dataset.target);
-          if (target) {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
-      });
-
-      if (scrollDownBtn) {
-        scrollDownBtn.addEventListener('click', () => {
-          const currentScroll = window.scrollY + 80;
-          const nextSection = sections.find((sec) => sec.offsetTop > currentScroll);
-          if (nextSection) {
-            nextSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          } else {
-            window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          const targetIdx = activeIndex + 1;
+          if (targetIdx < sections.length) {
+            sections[targetIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
         });
       }
 
-      window.addEventListener('scroll', updateActiveDot, { passive: true });
-      window.addEventListener('resize', updateActiveDot);
-      updateActiveDot();
+      window.addEventListener('scroll', updateActiveSection, { passive: true });
+      window.addEventListener('resize', updateActiveSection);
+      updateActiveSection();
     })();
 
     // Custom Overlay Scrollbar Logic
