@@ -5,6 +5,7 @@ copyright: Copyright &copy; 2026 Subsystems Wiki
 
 theme:
   name: material
+  custom_dir: docs/overrides
   logo: assets/logo.svg
   favicon: assets/favicon.svg
   palette:
