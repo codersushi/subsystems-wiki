@@ -3,3 +3,6 @@
 
 /404.html
   Cache-Control: no-store, max-age=0
+
+/index.html
+  Cache-Control: no-store, max-age=0

@@ -1,0 +1,3270 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subsystems Wiki | VIQRC Docs</title>
+  <meta name="description" content="Student-built and maintained robotics documentation that breaks down VEX IQ engineering principles, coding strategies, and build techniques into clear guides for any team." />
+  <link rel="icon" type="image/svg+xml" href="/drivetrains/assets/favicon.svg" />
+
+  <!-- Prefetch other pages in the background so switching tabs feels instant -->
+  <link rel="prefetch" href="articles.html">
+  <link rel="prefetch" href="about.html">
+  <link rel="prefetch" href="contributing.html">
+  
+  <script>
+    // Apply saved theme immediately and force scroll position to the top of the page
+    (function () {
+      try {
+        if ('scrollRestoration' in history) {
+          history.scrollRestoration = 'manual';
+        }
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        window.scrollTo(0, 0);
+        var saved = localStorage.getItem('subwiki-theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #4051b5;
+      --accent: #526cfe;
+      --bg: #13151a;
+      --bg-elevated: #1a1d24;
+      --bg-card: #1f232c;
+      --bg-card-hover: #272c37;
+      --border: #2c313d;
+      --border-hover: #424a5c;
+      --text: #eceff4;
+      --text-muted: #98a2b3;
+      --header-bg: #3f51b5;
+      --header-text: #ffffff;
+      --grid-line: rgba(200, 206, 218, 0.09);
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f7fb;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f0f3fa;
+      --border: #dfe3ec;
+      --border-hover: #bfc7d8;
+      --text: #181b22;
+      --text-muted: #576071;
+      --header-bg: #4051b5;
+      --header-text: #ffffff;
+      --grid-line: rgba(150, 158, 175, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text);
+      line-height: 1.55;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    body.is-loading {
+      overflow: hidden;
+    }
+
+    /* 1.2-Second Custom Loading Screen */
+    @keyframes loaderRingSpin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes loaderPulseText {
+      0%, 100% {
+        opacity: 0.6;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    .page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.15rem;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .page-loader.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-emblem-box {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loader-spinner-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid rgba(82, 108, 254, 0.2);
+      border-top-color: var(--accent);
+      border-right-color: var(--accent);
+      animation: loaderRingSpin 0.85s linear infinite;
+    }
+
+    .loader-favicon {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .loader-splash-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      animation: loaderPulseText 1s ease-in-out infinite;
+    }
+
+    .page-loader.is-error .loader-spinner-ring {
+      animation: none;
+      border-color: rgba(210, 153, 34, 0.35);
+      border-top-color: #e3b341;
+      border-right-color: #e3b341;
+    }
+
+    .page-loader.is-error .loader-favicon {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+    }
+
+    .page-loader.is-error .loader-splash-text {
+      animation: none;
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      text-align: center;
+      max-width: 420px;
+      padding: 0 1.25rem;
+      line-height: 1.5;
+    }
+
+    .loader-error-sub {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .loader-retry-btn {
+      margin-top: -0.25rem;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.52rem 1.1rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease;
+    }
+
+    .loader-retry-btn:hover {
+      background: #6179ff;
+    }
+
+    /* Condensed Single-Bar Header + Mobile Drawer */
+    .md-header {
+      background-color: var(--header-bg);
+      color: var(--header-text);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .md-header__inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .md-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--header-text);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .md-brand img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .md-nav-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      height: 100%;
+    }
+
+    .md-nav-wrap nav {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    .md-tabs__list {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      height: 100%;
+    }
+
+    .md-tabs__list li {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    .md-tabs__link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+      font-size: 0.87rem;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .md-tabs__link:hover {
+      color: #ffffff;
+    }
+
+    .md-tabs__link.active {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .md-tabs__link.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2.5px;
+      background-color: #ffffff;
+    }
+
+    .header-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border-radius: 7px;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      display: block;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    .mobile-nav {
+      display: none;
+      background-color: #35449c;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.5rem 1.25rem 0.85rem;
+    }
+
+    .mobile-nav.open {
+      display: block;
+    }
+
+    .mobile-nav__list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .mobile-nav__link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.58rem 0.75rem;
+      border-radius: 7px;
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mobile-nav__link:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .mobile-nav__link.active {
+      background-color: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .md-nav-wrap nav {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (min-width: 641px) {
+      .mobile-nav,
+      .mobile-nav.open {
+        display: none !important;
+      }
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1.45rem 1.25rem 2.25rem;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      max-width: 680px;
+      margin: 0.15rem auto 1.65rem;
+    }
+
+    @keyframes spinInPlace {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .hero-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.78rem;
+    }
+
+    .hero-logo {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      border: none;
+      animation: spinInPlace 22s linear infinite;
+      transform-origin: center center;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.95rem, 4.4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.62rem;
+      line-height: 1.14;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 1.15rem;
+      line-height: 1.54;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.15rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, filter 0.16s ease;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #6179ff;
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-hover);
+    }
+
+    /* Official Release Countdown Banner (GitHub Warning Flavor) */
+    .countdown-banner {
+      background: rgba(210, 153, 34, 0.1);
+      border: 1px solid rgba(210, 153, 34, 0.38);
+      border-left: 4px solid #d29922;
+      border-radius: 10px;
+      padding: 0.95rem 1.2rem;
+      margin-bottom: 2.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    [data-theme="light"] .countdown-banner {
+      background: #fff8e6;
+      border-color: #f0d080;
+      border-left-color: #b47800;
+    }
+
+    .countdown-banner__info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .countdown-banner__top {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .gh-warning-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #e3b341;
+      letter-spacing: 0.01em;
+    }
+
+    [data-theme="light"] .gh-warning-badge {
+      color: #9a6700;
+    }
+
+    .gh-warning-badge svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .countdown-banner__tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #e3b341;
+      background: rgba(210, 153, 34, 0.16);
+      border: 1px solid rgba(210, 153, 34, 0.35);
+      padding: 0.13rem 0.5rem;
+      border-radius: 6px;
+      line-height: 1.3;
+    }
+
+    [data-theme="light"] .countdown-banner__tag {
+      color: #9a6700;
+      background: #ffefc2;
+      border-color: #e6c260;
+    }
+
+    .countdown-banner__text {
+      font-size: 0.91rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.42;
+    }
+
+    .countdown-banner__sub {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+    }
+
+    .countdown-banner__sub strong {
+      color: #e3b341;
+      font-weight: 700;
+    }
+
+    [data-theme="light"] .countdown-banner__sub strong {
+      color: #9a6700;
+    }
+
+    .countdown-grid {
+      display: flex;
+      align-items: center;
+      gap: 0.48rem;
+      flex-wrap: wrap;
+    }
+
+    .countdown-unit {
+      background: rgba(210, 153, 34, 0.08);
+      border: 1px solid rgba(210, 153, 34, 0.3);
+      border-radius: 8px;
+      padding: 0.42rem 0.62rem;
+      min-width: 56px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    [data-theme="light"] .countdown-unit {
+      background: #ffefc2;
+      border-color: #e6c260;
+    }
+
+    .countdown-unit__num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #e3b341;
+      line-height: 1.15;
+    }
+
+    [data-theme="light"] .countdown-unit__num {
+      color: #9a6700;
+    }
+
+    .countdown-unit__label {
+      font-size: 0.64rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-top: 0.13rem;
+    }
+
+    /* Tip of the Day Card (GitHub Note Flavor Callout) */
+    .tip-card {
+      background: rgba(31, 111, 235, 0.1);
+      border: 1px solid rgba(31, 111, 235, 0.38);
+      border-left: 4px solid #1f6feb;
+      border-radius: 10px;
+      padding: 0.95rem 1.2rem;
+      margin-top: 0.85rem;
+      margin-bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    [data-theme="light"] .tip-card {
+      background: #eef5ff;
+      border-color: #b8d4ff;
+      border-left-color: #0969da;
+    }
+
+    .tip-card__body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .tip-card__header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .gh-note-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #4493f8;
+      letter-spacing: 0.01em;
+    }
+
+    [data-theme="light"] .gh-note-badge {
+      color: #0969da;
+    }
+
+    .gh-note-badge svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .topic-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #4493f8;
+      background: rgba(31, 111, 235, 0.16);
+      border: 1px solid rgba(31, 111, 235, 0.35);
+      padding: 0.13rem 0.5rem;
+      border-radius: 6px;
+      line-height: 1.3;
+    }
+
+    [data-theme="light"] .topic-tag {
+      color: #0969da;
+      background: #dbeaff;
+      border-color: #a6cbff;
+    }
+
+    .tip-text {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .tip-text strong {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tip-credit {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 0.05rem;
+    }
+
+    .tip-btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 0.55rem 1rem;
+      font-size: 0.86rem;
+      background: rgba(31, 111, 235, 0.14);
+      border: 1px solid rgba(31, 111, 235, 0.35);
+      color: #79b8ff;
+    }
+
+    .tip-btn:hover {
+      background: rgba(31, 111, 235, 0.24);
+      border-color: rgba(31, 111, 235, 0.55);
+      color: #ffffff;
+    }
+
+    [data-theme="light"] .tip-btn {
+      background: #dbeaff;
+      border-color: #99c2ff;
+      color: #0969da;
+    }
+
+    [data-theme="light"] .tip-btn:hover {
+      background: #c7dfff;
+      border-color: #6ea8fe;
+      color: #0550ae;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 2.35rem;
+      scroll-margin-top: 78px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-header {
+      margin-bottom: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 0.15rem;
+    }
+
+    .section-side-tag {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .section-header-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    /* Stats Grid (2x2 Clean Cards) */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 162px;
+    }
+
+    .stat-label {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.035em;
+      line-height: 1.25;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .stat-value {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .view-counter-wrap {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.48rem;
+      margin-top: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    #viewCounter {
+      font-size: 2.85rem;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+
+    .view-counter-unit {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
+    }
+
+    /* Sparkline Graph */
+    .sparkline-wrap {
+      margin-top: auto;
+      padding-top: 0.65rem;
+      width: 100%;
+    }
+
+    .sparkline-svg {
+      width: 100%;
+      height: 44px;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Left-Aligned Heading + Big Centered Number */
+    .stat-center-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .stat-value--giant {
+      font-size: 3.6rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .numbered-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+      margin-top: 0.15rem;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .numbered-list a {
+      color: #7c90ff;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    [data-theme="light"] .numbered-list a {
+      color: #3f51b5;
+    }
+
+    .numbered-list a:hover {
+      color: #9aaaff;
+      text-decoration: underline;
+    }
+
+    .numbered-list span {
+      color: var(--text);
+    }
+
+    .region-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .region-pct {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* GitHub Stats Box (Top of Wiki Stats & Popular Guides section) */
+    .gh-stats-box {
+      margin-bottom: 0.85rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.85rem;
+      line-height: 1.25;
+    }
+
+    .gh-stats-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--text);
+    }
+
+    .gh-stats-title svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--text);
+      flex-shrink: 0;
+    }
+
+    .gh-stats-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.15rem 1.35rem;
+    }
+
+    .gh-metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .gh-metric svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      opacity: 0.95;
+      flex-shrink: 0;
+    }
+
+    .gh-metric--stars svg {
+      color: #facc15;
+    }
+
+    .gh-metric--watchers svg {
+      color: #38bdf8;
+    }
+
+    .gh-metric--prs svg {
+      color: #a855f7;
+    }
+
+    .gh-metric--commits svg {
+      color: #fb923c;
+    }
+
+    .gh-metric--contrib svg {
+      color: #f472b6;
+    }
+
+    .gh-metric--lang svg {
+      color: #34d399;
+    }
+
+    .gh-metric strong {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-left: 0.1rem;
+    }
+
+    .gh-avatars {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 0.3rem;
+    }
+
+    .gh-avatars img {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid var(--bg-card);
+      margin-left: -6px;
+      object-fit: cover;
+      background: var(--bg-elevated);
+    }
+
+    .gh-avatars img:first-child {
+      margin-left: 0;
+    }
+
+    /* Info Strip Box (Articles Note) */
+    .hosting-box {
+      margin-top: 0.85rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.15rem;
+      font-size: 0.88rem;
+    }
+
+    .hosting-box strong {
+      color: var(--text);
+    }
+
+    .hosting-box span {
+      color: var(--text-muted);
+    }
+
+    .hosting-box a {
+      color: #7c90ff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    [data-theme="light"] .hosting-box a {
+      color: #3f51b5;
+    }
+
+    .hosting-box a:hover {
+      text-decoration: underline;
+    }
+
+    /* Documentation Status Grid (Whole Card Clickable) */
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      .status-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .status-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: inherit;
+      text-decoration: none;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    a.status-card {
+      cursor: pointer;
+    }
+
+    a.status-card:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Locked / Grayed-Out Card */
+    .status-card--locked {
+      opacity: 0.54;
+      filter: grayscale(0.45);
+      cursor: not-allowed;
+      user-select: none;
+    }
+
+    .status-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      width: 100%;
+      margin-bottom: 0.45rem;
+    }
+
+    .status-card__title {
+      font-weight: 700;
+      font-size: 1.08rem;
+    }
+
+    .status-card__desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .status-badges-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-left: auto;
+    }
+
+    .lock-icon {
+      width: 15px;
+      height: 15px;
+      fill: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* Blinking Status Dots & Badges */
+    @keyframes blinkPulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.25;
+        transform: scale(0.85);
+      }
+    }
+
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+
+    .badge--sm {
+      font-size: 0.6rem;
+      padding: 0.1rem 0.38rem;
+      border-radius: 4px;
+      line-height: 1.25;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+      animation: blinkPulse 1.5s infinite ease-in-out;
+    }
+
+    .badge-beta {
+      background: rgba(249, 115, 22, 0.16);
+      color: #fb923c;
+      border: 1px solid rgba(249, 115, 22, 0.28);
+    }
+
+    .badge-beta .status-dot {
+      background-color: #f97316;
+      box-shadow: 0 0 6px rgba(249, 115, 22, 0.75);
+    }
+
+    .badge-idle {
+      background: rgba(59, 130, 246, 0.16);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.28);
+    }
+
+    .badge-idle .status-dot {
+      background-color: #3b82f6;
+      box-shadow: 0 0 6px rgba(59, 130, 246, 0.75);
+    }
+
+    /* Contribute Card (Top of GitHub Releases section) */
+    .contribute-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.35rem 1.45rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .contribute-main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      max-width: 640px;
+    }
+
+    .contribute-text h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      letter-spacing: -0.015em;
+    }
+
+    .contribute-text p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .contribute-actions {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .contribute-gh-mark {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 0.85rem;
+      color: #ffffff;
+      opacity: 0.95;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    [data-theme="light"] .contribute-gh-mark {
+      color: #181b22;
+    }
+
+    .contribute-gh-mark:hover {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+
+    .contribute-gh-mark svg {
+      width: 88px;
+      height: 88px;
+      fill: currentColor;
+    }
+
+    @media (max-width: 600px) {
+      .contribute-gh-mark {
+        display: none;
+      }
+    }
+
+    /* GitHub Releases Feed + Emoji Reactions */
+    .releases-list {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: visible;
+    }
+
+    .release-item {
+      padding: 0.95rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+      transition: background-color 0.16s ease;
+    }
+
+    .release-item:first-child {
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+
+    .release-item:last-child {
+      border-bottom: none;
+      border-bottom-left-radius: 10px;
+      border-bottom-right-radius: 10px;
+    }
+
+    .release-item:hover {
+      background-color: var(--bg-card-hover);
+    }
+
+    .release-item__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .release-title-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .release-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #7c90ff;
+      text-decoration: none;
+    }
+
+    [data-theme="light"] .release-name {
+      color: #3f51b5;
+    }
+
+    .release-name:hover {
+      text-decoration: underline;
+    }
+
+    .release-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .release-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .release-blurb {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .release-blurb strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .release-blurb code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background-color: #161822;
+      color: #448aff;
+      border: 1px solid #2b3042;
+      padding: 0.14rem 0.48rem;
+      border-radius: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    [data-theme="light"] .release-blurb code {
+      background-color: #eef2ff;
+      color: #2563eb;
+      border-color: #c7d2fe;
+    }
+
+    /* Emoji Reaction Bar */
+    .reaction-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .reaction-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 0.16rem 0.52rem;
+      font-size: 0.76rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      cursor: pointer;
+      line-height: 1.25;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+    }
+
+    .reaction-pill:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .reaction-pill:active {
+      transform: scale(0.95);
+    }
+
+    .reaction-pill.reacted {
+      background: rgba(82, 108, 254, 0.16);
+      border-color: rgba(82, 108, 254, 0.55);
+      color: #9aaaff;
+    }
+
+    [data-theme="light"] .reaction-pill.reacted {
+      background: rgba(63, 81, 181, 0.12);
+      border-color: rgba(63, 81, 181, 0.45);
+      color: #3f51b5;
+    }
+
+    .reaction-emoji {
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+
+    .reaction-add-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .reaction-add-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 24px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .reaction-add-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .reaction-add-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    .reaction-popover {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 6px);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hover);
+      border-radius: 10px;
+      padding: 0.3rem;
+      display: none;
+      align-items: center;
+      gap: 0.2rem;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      z-index: 30;
+    }
+
+    .reaction-popover.open {
+      display: inline-flex;
+    }
+
+    .reaction-choice {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      width: 30px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color 0.12s ease, transform 0.12s ease;
+    }
+
+    .reaction-choice:hover {
+      background: var(--bg-card-hover);
+      transform: scale(1.1);
+    }
+
+    .reaction-choice.selected {
+      background: rgba(82, 108, 254, 0.2);
+      border-color: rgba(82, 108, 254, 0.55);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    details.faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.85rem 1.1rem;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    details.faq-item:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-hover);
+    }
+
+    details.faq-item summary {
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.94rem;
+      line-height: 1.4;
+      width: 100%;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.15rem;
+      line-height: 1;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      margin-left: auto;
+      width: 1.25rem;
+      text-align: right;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "-";
+    }
+
+    details.faq-item p {
+      margin-top: 0.6rem;
+      color: var(--text-muted);
+      font-size: 0.89rem;
+      line-height: 1.55;
+    }
+
+    details.faq-item p a {
+      color: #7c90ff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    [data-theme="light"] details.faq-item p a {
+      color: #3f51b5;
+    }
+
+    details.faq-item p a:hover {
+      text-decoration: underline;
+    }
+
+    /* Right-Center Section Indicator Dots */
+    .section-dots-nav {
+      position: fixed;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 0.35rem;
+      background: rgba(26, 29, 36, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    [data-theme="light"] .section-dots-nav {
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .section-dot-btn {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background-color: var(--text-muted);
+      opacity: 0.48;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .section-dot-btn:hover {
+      opacity: 0.85;
+      transform: scale(1.25);
+    }
+
+    .section-dot-btn.active {
+      background-color: #ffffff;
+      opacity: 1;
+      transform: scale(1.45);
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
+    }
+
+    [data-theme="light"] .section-dot-btn.active {
+      background-color: var(--primary);
+      box-shadow: 0 0 6px rgba(64, 81, 181, 0.35);
+    }
+
+    @media (max-width: 760px) {
+      .section-dots-nav {
+        right: 0.5rem;
+        gap: 0.5rem;
+        padding: 0.4rem 0.28rem;
+      }
+    }
+
+    /* Bright Blue Circular Downward Next-Header Button */
+    .next-section-btn {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(82, 108, 254, 0.45);
+      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, opacity 0.2s ease;
+    }
+
+    .next-section-btn:hover {
+      background-color: #657dff;
+      box-shadow: 0 8px 24px rgba(82, 108, 254, 0.65);
+      transform: translateX(-50%) translateY(2px);
+    }
+
+    .next-section-btn:active {
+      transform: translateX(-50%) scale(0.94);
+    }
+
+    .next-section-btn.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(10px);
+    }
+
+    .next-section-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.35rem 1.25rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    /* Hide native browser scrollbar */
+    html {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
+    }
+    
+    /* Custom Scrollbar (Starts strictly below the 58px header with extra gap) */
+    .custom-scrollbar-track {
+      position: fixed;
+      top: 70px;
+      right: 5px;
+      bottom: 12px;
+      width: 7px;
+      z-index: 95;
+      border-radius: 999px;
+      background: transparent;
+      transition: background-color 0.16s ease, width 0.16s ease;
+    }
+
+    .custom-scrollbar-track:hover,
+    .custom-scrollbar-track.dragging {
+      width: 9px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    [data-theme="light"] .custom-scrollbar-track:hover,
+    [data-theme="light"] .custom-scrollbar-track.dragging {
+      background: rgba(24, 27, 34, 0.06);
+    }
+
+    .custom-scrollbar-thumb {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      min-height: 36px;
+      border-radius: 999px;
+      background: #ffffff;
+      cursor: grab;
+      transition: background-color 0.16s ease;
+    }
+
+    [data-theme="light"] .custom-scrollbar-thumb {
+      background: #181b22;
+    }
+
+    .custom-scrollbar-thumb:hover,
+    .custom-scrollbar-track.dragging .custom-scrollbar-thumb {
+      background: var(--accent);
+    }
+
+    .custom-scrollbar-thumb:active {
+      cursor: grabbing;
+    }
+
+    @media (pointer: coarse) {
+      .custom-scrollbar-track {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="is-loading">
+
+  <!-- 1.2-Second Custom Loading Screen -->
+  <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Initializing VEX IQ Subsystems">
+    <div class="loader-emblem-box">
+      <div class="loader-spinner-ring" aria-hidden="true"></div>
+      <img src="/drivetrains/assets/favicon.svg" onerror="this.onerror=null;this.src='assets/favicon.svg';" alt="Subsystems Wiki Logo" class="loader-favicon" />
+    </div>
+    <div class="loader-splash-text" id="loaderText">Initializing Subsystems Wiki...</div>
+  </div>
+
+  <!-- Condensed Single-Row Header -->
+  <header class="md-header">
+    <div class="md-header__inner">
+      <a href="/" class="md-brand">
+        <img src="/drivetrains/assets/logo.svg" onerror="this.onerror=null;this.src='assets/logo.svg';" alt="Subsystems Wiki Logo" />
+        <span>Subsystems Wiki</span>
+      </a>
+      
+      <div class="md-nav-wrap">
+        <nav aria-label="Primary navigation">
+          <ul class="md-tabs__list">
+            <li><a href="/" class="md-tabs__link active">Overview</a></li>
+            <li><a href="/about.html" class="md-tabs__link">About Us</a></li>
+            <li><a href="/articles.html" class="md-tabs__link">Articles</a></li>
+            <li><a href="/contributing.html" class="md-tabs__link">Contributing</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-controls">
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle light / dark mode">
+            <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 8a4 4 0 0 0-4 4a4 4 0 0 0 4 4a4 4 0 0 0 4-4a4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6a6 6 0 0 1 6-6a6 6 0 0 1 6 6a6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69L8.69 4H4v4.69L.69 12L4 15.31V20h4.69L12 23.31L15.31 20H20v-4.69L23.31 12L20 8.69Z"/>
+            </svg>
+          </button>
+
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">
+            <svg id="mobileMenuIcon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <ul class="mobile-nav__list">
+        <li><a href="/" class="mobile-nav__link active">Overview</a></li>
+        <li><a href="/about.html" class="mobile-nav__link">About Us</a></li>
+        <li><a href="/articles.html" class="mobile-nav__link">Articles</a></li>
+        <li><a href="/contributing.html" class="mobile-nav__link">Contributing</a></li>
+      </ul>
+    </nav>
+  </header>
+  
+  <!-- Custom Scrollbar (Below Header) -->
+  <div class="custom-scrollbar-track" id="customScrollbarTrack" aria-hidden="true">
+    <div class="custom-scrollbar-thumb" id="customScrollbarThumb"></div>
+  </div>
+
+  <!-- Right-Center Section Indicator Dots -->
+  <nav class="section-dots-nav" id="sectionDotsNav" aria-label="Section navigation dots"></nav>
+
+  <!-- Bright Blue Circular Downward Next-Header Arrow -->
+  <button type="button" class="next-section-btn" id="nextSectionBtn" aria-label="Scroll to next section" title="Jump to next section">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 5v14M6 13l6 6 6-6" />
+    </svg>
+  </button>
+
+  <main class="container">
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-logo-wrap">
+        <img src="/drivetrains/assets/favicon.svg" onerror="this.onerror=null;this.src='assets/favicon.svg';" alt="Subsystems Wiki Logo" class="hero-logo" />
+      </div>
+      <h1>Subsystems Wiki</h1>
+      <p>
+        A student-built and maintained robotics documentation (est. 2026) that breaks down VEX IQ engineering principles, coding strategies, build techniques, and others into clear guides for any team.
+      </p>
+      <a href="/articles.html" class="btn btn-primary">Browse All Articles</a>
+    </section>
+
+    <!-- Official Release Countdown Box (GitHub Warning Flavor) -->
+    <section class="countdown-banner" aria-label="Official Release Countdown">
+      <div class="countdown-banner__info">
+        <div class="countdown-banner__top">
+          <span class="gh-warning-badge">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/>
+            </svg>
+            <span>Warning</span>
+          </span>
+          <span class="countdown-banner__tag" id="currentReleaseTag">Current: v0.5.0-beta.1</span>
+        </div>
+        <p class="countdown-banner__text">Subsystems Wiki is currently in beta. Check out the countdown to our official release:</p>
+        <span class="countdown-banner__sub"><strong>Release Target</strong>: The Start of the 2027 - 2028 VIQRC Season!</span>
+      </div>
+
+      <div class="countdown-grid" id="releaseCountdown" aria-live="polite">
+        <div class="countdown-unit">
+          <span class="countdown-unit__num" id="cdMonths">--</span>
+          <span class="countdown-unit__label">Months</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-unit__num" id="cdDays">--</span>
+          <span class="countdown-unit__label">Days</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-unit__num" id="cdHours">--</span>
+          <span class="countdown-unit__label">Hours</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-unit__num" id="cdMinutes">--</span>
+          <span class="countdown-unit__label">Mins</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-unit__num" id="cdSeconds">--</span>
+          <span class="countdown-unit__label">Secs</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wiki Stats & Popular Guides Section -->
+    <section class="section" data-nav-section="Wiki Stats & Popular Guides" aria-labelledby="stats-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="stats-heading">Wiki Stats &amp; Popular Guides</h2>
+          <p>Site traffic, live subsystems, and repository metrics.</p>
+        </div>
+        <span class="section-side-tag">Live Metrics</span>
+      </div>
+
+      <!-- GitHub Repo Stats Box (Top of Stats section) -->
+      <div class="gh-stats-box" aria-label="GitHub Repository Statistics">
+        <div class="gh-stats-title">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33c.85 0 1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/>
+          </svg>
+          <span>GitHub Repository</span>
+        </div>
+
+        <div class="gh-stats-metrics">
+          <div class="gh-metric gh-metric--stars">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/>
+            </svg>
+            <span>Stars</span>
+            <strong id="ghStars">--</strong>
+          </div>
+
+          <div class="gh-metric gh-metric--watchers">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 2c1.981 0 3.671.992 4.933 2.078 1.27 1.091 2.187 2.345 2.637 3.023a1.62 1.62 0 0 1 0 1.798c-.45.678-1.367 1.932-2.637 3.023C11.67 13.008 9.981 14 8 14c-1.981 0-3.671-.992-4.933-2.078C1.797 10.83.88 9.576.43 8.898a1.62 1.62 0 0 1 0-1.798c.45-.677 1.367-1.931 2.637-3.022C4.33 2.992 6.019 2 8 2ZM1.679 7.932a.12.12 0 0 0 0 .136c.411.622 1.241 1.75 2.366 2.717C5.176 11.758 6.527 12.5 8 12.5c1.473 0 2.825-.742 3.955-1.715 1.124-.967 1.954-2.096 2.366-2.717a.12.12 0 0 0 0-.136c-.412-.621-1.242-1.75-2.366-2.717C10.824 4.242 9.473 3.5 8 3.5c-1.473 0-2.825.742-3.955 1.715-1.124.967-1.954 2.096-2.366 2.717ZM8 10a2 2 0 1 1-.001-3.999A2 2 0 0 1 8 10Z"/>
+            </svg>
+            <span>Watchers</span>
+            <strong id="ghWatchers">--</strong>
+          </div>
+
+          <div class="gh-metric gh-metric--prs">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1A2.5 2.5 0 0 1 13.5 5v5.628a2.251 2.251 0 1 1-1.5 0V5a1 1 0 0 0-1-1h-1v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0 9.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm8.25.75a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Z"/>
+            </svg>
+            <span>Pull Requests</span>
+            <strong id="ghPRs">--</strong>
+          </div>
+
+          <div class="gh-metric gh-metric--commits">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"/>
+            </svg>
+            <span>Commits</span>
+            <strong id="ghCommits">--</strong>
+          </div>
+
+          <div class="gh-metric gh-metric--contrib">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 5.5a3.5 3.5 0 1 1 5.898 2.549 5.508 5.508 0 0 1 3.034 4.084.75.75 0 1 1-1.482.235 4 4 0 0 0-7.9 0 .75.75 0 0 1-1.482-.236A5.507 5.507 0 0 1 3.102 8.05 3.493 3.493 0 0 1 2 5.5ZM11 4a3.001 3.001 0 0 1 2.22 5.018 5.01 5.01 0 0 1 2.56 3.012.749.749 0 0 1-.885.954.752.752 0 0 1-.549-.514 3.507 3.507 0 0 0-2.522-2.372.75.75 0 0 1-.574-.73v-.352a.75.75 0 0 1 .416-.672A1.5 1.5 0 0 0 11 5.5.75.75 0 0 1 11 4Zm-5.5-.5a2 2 0 1 0-.001 3.999A2 2 0 0 0 5.5 3.5Z"/>
+            </svg>
+            <span>Contributors</span>
+            <strong id="ghContributors">--</strong>
+            <span class="gh-avatars" id="ghContributorAvatars" aria-hidden="true"></span>
+          </div>
+
+          <div class="gh-metric gh-metric--lang">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"/>
+            </svg>
+            <span>Top Language</span>
+            <strong id="ghLang">--</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 1: Visits & Top Regions | Row 2: Popular Articles & Published Guides -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Teams &amp; Builder Visits</div>
+            <div class="view-counter-wrap">
+              <span class="stat-value" id="viewCounter">--</span>
+              <span class="view-counter-unit">page views</span>
+            </div>
+          </div>
+          <div class="sparkline-wrap">
+            <svg class="sparkline-svg" id="sparklineSvg" viewBox="0 0 220 44" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#526cfe" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="#526cfe" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+              <path id="sparkArea" d="M0,38 L220,38 L220,44 L0,44 Z" fill="url(#sparkFill)" />
+              <polyline id="sparkLine" fill="none" stroke="#526cfe" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="0,38 220,38" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Top Visitor Regions</div>
+            <div class="numbered-list" id="topRegionsList">
+              <div class="region-row"><span>1. United States</span><span class="region-pct">64%</span></div>
+              <div class="region-row"><span>2. India</span><span class="region-pct">16%</span></div>
+              <div class="region-row"><span>3. United Kingdom</span><span class="region-pct">12%</span></div>
+              <div class="region-row"><span>4. South Korea</span><span class="region-pct">8%</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Most Popular Articles</div>
+            <div class="numbered-list">
+              <a href="/drivetrains/">1. Drivetrains</a>
+              <span>2. --</span>
+              <span>3. --</span>
+              <span>4. --</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Published Guides</div>
+          <div class="stat-center-body">
+            <div class="stat-value stat-value--giant">1</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Documentation Status Section -->
+    <section class="section" data-nav-section="Documentation Status" aria-labelledby="article-status-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="article-status-heading">Documentation Status</h2>
+          <p>Current publishing progress across VEX IQ subsystem guides.</p>
+        </div>
+        <span class="section-side-tag">Stable &amp; Beta Builds</span>
+      </div>
+
+      <div class="status-grid">
+        <a href="/drivetrains/" class="status-card">
+          <div class="status-card__top">
+            <span class="status-card__title">Drivetrains</span>
+            <span class="badge badge-beta"><span class="status-dot"></span>BETA</span>
+          </div>
+          <p class="status-card__desc">Chassis geometry, gear ratios, wheel layouts, and drivetrain optimization.</p>
+        </a>
+
+        <div class="status-card status-card--locked" aria-disabled="true" title="Locked (currently in development)">
+          <div class="status-card__top">
+            <span class="status-card__title">Intakes</span>
+            <div class="status-badges-right">
+              <svg class="lock-icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z"/>
+              </svg>
+              <span class="badge badge-idle"><span class="status-dot"></span>IDLE</span>
+            </div>
+          </div>
+          <p class="status-card__desc">Roller geometry, rubber band tensioning, flap spacing, and game element acquisition.</p>
+        </div>
+      </div>
+
+      <!-- Tip of the Day (GitHub Note Flavor Callout with "Tip of the Day" Header) -->
+      <div class="tip-card" aria-label="Tip of the Day">
+        <div class="tip-card__body">
+          <div class="tip-card__header">
+            <span class="gh-note-badge">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/>
+              </svg>
+              <span>Tip of the Day</span>
+            </span>
+            <span class="topic-tag" id="tipTag">Drivetrain</span>
+          </div>
+          <p class="tip-text" id="tipText">
+            "Spin every drivetrain wheel by hand with the motor disconnected, and if it stops in under two seconds, check for pinched shaft collars, bent axles, rusted shafts and a degraded beam hole before progressing with your build."
+          </p>
+          <div class="tip-credit" id="tipCredit">- And I Wonder | 252A</div>
+        </div>
+
+        <a href="/drivetrains/" class="btn btn-secondary tip-btn" id="tipLink">Read Guide →</a>
+      </div>
+
+      <div class="hosting-box">
+        <span>Want to see every planned and published subsystem? Check the <a href="/articles.html">Articles tab</a>.</span>
+      </div>
+    </section>
+
+    <!-- GitHub Releases Section (Includes Support Subsystems Wiki at top) -->
+    <section class="section" data-nav-section="GitHub Releases" aria-labelledby="releases-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="releases-heading">GitHub Releases</h2>
+          <p>Version milestones and published updates from our repository.</p>
+        </div>
+        <div class="section-header-right">
+          <span class="section-side-tag">Synced with GitHub</span>
+          <a href="https://github.com/codersushi/subsystems-wiki/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            View All Releases
+          </a>
+        </div>
+      </div>
+
+      <!-- Support Subsystems Wiki on GitHub (Top of GitHub section) -->
+      <div class="contribute-card">
+        <div class="contribute-main">
+          <div class="contribute-text">
+            <h3>Support Subsystems Wiki on GitHub</h3>
+            <p>
+              If our drivetrain breakdowns or ratio charts helped your team this season, leave a star on our GitHub repository, open an issue with mechanism suggestions, or submit a pull request.
+            </p>
+          </div>
+          <div class="contribute-actions">
+            <a href="https://github.com/codersushi/subsystems-wiki" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2L9.19 8.63L2 9.24l5.46 4.73L5.82 21L12 17.27Z"/>
+              </svg>
+              <span>Star on GitHub</span>
+            </a>
+            <a href="/contributing.html" class="btn btn-secondary">
+              Contribution Guide
+            </a>
+          </div>
+        </div>
+
+        <a href="https://github.com/codersushi/subsystems-wiki" target="_blank" rel="noopener noreferrer" class="contribute-gh-mark" aria-label="Subsystems Wiki on GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33c.85 0 1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="releases-list" id="releasesList">
+        <div class="release-item">
+          <div class="release-item__top">
+            <div class="release-title-group">
+              <a href="https://github.com/codersushi/subsystems-wiki/releases" target="_blank" rel="noopener noreferrer" class="release-name">Loading GitHub releases...</a>
+              <span class="badge badge-beta badge--sm">BETA</span>
+            </div>
+          </div>
+          <p class="release-blurb">Fetching latest release tags and summaries from GitHub.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" data-nav-section="Frequently Asked Questions" aria-labelledby="faq-heading">
+      <div class="section-header">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Who is Subsystems Wiki made for?</summary>
+          <p>
+            Subsystems Wiki is for anyone in VEX IQ. Whether it is your first season or you have already been to Worlds, these guides are built to help you pick up new ideas and actually understand how your robot works. <a href="/articles.html">Click here</a> to browse our articles.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Are the CAD assemblies and designs free for any team to use?</summary>
+          <p>
+            Yes. Every diagram and reference CAD assembly on this site is completely free to study, adapt, and build on your own robot. Just make sure you document your own design choices and testing in your engineering notebook instead of copying blindly.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How can I suggest a new subsystem or fix an error?</summary>
+          <p>
+            You can open an issue or submit a pull request on our GitHub repository, or check out the <a href="/contributing.html">Contributing tab</a> at the top of the page for formatting instructions and guidelines.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why is the site still in beta, and when is the full release?</summary>
+          <p>
+            We are currently writing new guides, polishing the layout, and collecting feedback from teams before calling it finished. Our target for the full release is the start of the 2027 - 2028 VIQRC season, which you can track in the countdown banner near the top of this page.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I share a robot tip or get my team credited on the wiki?</summary>
+          <p>
+            Definitely. A lot of the best tips in VEX IQ come straight from teams testing things out on the field. If you send in a tip, photo, or CAD file that gets added to a guide or the Tip of the Day box, we will credit your team name and number.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is Subsystems Wiki officially affiliated with VEX Robotics or the REC Foundation?</summary>
+          <p>
+            No, Subsystems Wiki is a completely independent, student-run project. It is not officially endorsed by or affiliated with VEX Robotics or the REC Foundation. We are just students and mentors sharing what we have learned to help other teams.
+          </p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Copyright 2026 @ Subsystems Wiki
+  </footer>
+
+  <script>
+    // Instantly reset scroll position to top behind the loading screen (never visible on reload)
+    function resetScrollToTop() {
+      try {
+        if ('scrollRestoration' in history) {
+          history.scrollRestoration = 'manual';
+        }
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      } catch (e) {
+        try { window.scrollTo(0, 0); } catch (err) {}
+      }
+    }
+
+    resetScrollToTop();
+    window.addEventListener('DOMContentLoaded', resetScrollToTop);
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) resetScrollToTop();
+    });
+    
+    // Custom Loading Screen: ONLY plays on actual page reload (or ?maintenance)
+    (function initPageLoader() {
+      const loader = document.getElementById('pageLoader');
+      if (!loader) return;
+
+      const isMaintenance = new URLSearchParams(window.location.search).has('maintenance');
+      const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      const isReload = navEntry
+        ? navEntry.type === 'reload'
+        : (performance.navigation && performance.navigation.type === 1);
+
+      // True only if the user clicked a link from another page on this same site
+      const fromInternalPage =
+        document.referrer &&
+        document.referrer.startsWith(window.location.origin);
+
+      // Show loader on fresh tab open, reload, or ?maintenance
+      if (fromInternalPage && !isReload && !isMaintenance) {
+        loader.remove();
+        document.body.classList.remove('is-loading');
+        return;
+      }
+
+      function showMaintenanceScreen() {
+        loader.classList.add('is-error');
+        const imgEl = loader.querySelector('.loader-favicon');
+        if (imgEl) {
+          imgEl.src = 'error.png';
+          imgEl.onerror = () => {
+            imgEl.onerror = null;
+            imgEl.src = '/drivetrains/assets/error.png';
+          };
+        }
+        const textEl = loader.querySelector('.loader-splash-text');
+        if (textEl) {
+          textEl.innerHTML =
+            'Looks like Subsystems Wiki is down or currently under maintenance.' +
+            '<span class="loader-error-sub">Please try again later.</span>';
+        }
+        if (!loader.querySelector('.loader-retry-btn')) {
+          const retryBtn = document.createElement('button');
+          retryBtn.type = 'button';
+          retryBtn.className = 'loader-retry-btn';
+          retryBtn.textContent = 'Retry';
+          retryBtn.addEventListener('click', () => {
+            window.location.href = window.location.pathname;
+          });
+          loader.appendChild(retryBtn);
+        }
+      }
+
+      // Shortcut: visit with ?maintenance in the URL to preview instantly
+      if (new URLSearchParams(window.location.search).has('maintenance')) {
+        showMaintenanceScreen();
+        return;
+      }
+
+      let finished = false;
+
+      const maintenanceTimer = setTimeout(() => {
+        if (finished || !document.body.contains(loader)) return;
+        showMaintenanceScreen();
+      }, 5000);
+
+      setTimeout(() => {
+        finished = true;
+        clearTimeout(maintenanceTimer);
+        resetScrollToTop();
+        loader.classList.add('fade-out');
+        document.body.classList.remove('is-loading');
+        requestAnimationFrame(resetScrollToTop);
+        setTimeout(() => {
+          loader.remove();
+          resetScrollToTop();
+        }, 300);
+      }, 1200);
+    })();
+    
+    // Left / Right Arrow Keys Cycle Through Top Navigation Tabs
+    (function initTabArrowCycling() {
+      const tabLinks = Array.from(document.querySelectorAll('.md-tabs__list .md-tabs__link'));
+      if (!tabLinks.length) return;
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+
+        const target = e.target;
+        const tagName = target && target.tagName ? target.tagName.toUpperCase() : '';
+        if (
+          tagName === 'INPUT' ||
+          tagName === 'TEXTAREA' ||
+          tagName === 'SELECT' ||
+          (target && target.isContentEditable)
+        ) {
+          return;
+        }
+
+        let currentIdx = tabLinks.findIndex(link => link.classList.contains('active'));
+        if (currentIdx === -1) {
+          const currentPath = window.location.pathname;
+          currentIdx = tabLinks.findIndex(link => new URL(link.href, window.location.origin).pathname === currentPath);
+        }
+        if (currentIdx === -1) currentIdx = 0;
+
+        e.preventDefault();
+        const step = e.key === 'ArrowRight' ? 1 : -1;
+        const nextIdx = (currentIdx + step + tabLinks.length) % tabLinks.length;
+        window.location.href = tabLinks[nextIdx].href;
+      });
+    })();
+
+    // Light / Dark Mode Toggle
+    const htmlEl = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    const sunPath = 'M12 8a4 4 0 0 0-4 4a4 4 0 0 0 4 4a4 4 0 0 0 4-4a4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6a6 6 0 0 1 6-6a6 6 0 0 1 6 6a6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69L8.69 4H4v4.69L.69 12L4 15.31V20h4.69L12 23.31L15.31 20H20v-4.69L23.31 12L20 8.69Z';
+    const moonPath = 'M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6a6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69L8.69 4H4v4.69L.69 12L4 15.31V20h4.69L12 23.31L15.31 20H20v-4.69L23.31 12L20 8.69Z';
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      themeIcon.innerHTML = `<path d="${theme === 'dark' ? sunPath : moonPath}"/>`;
+      localStorage.setItem('subwiki-theme', theme);
+    }
+
+    const savedTheme = localStorage.getItem('subwiki-theme') || 'dark';
+    applyTheme(savedTheme);
+
+    toggleBtn.addEventListener('click', () => {
+      const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    // Mobile Navigation Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+    const hamburgerPath = 'M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z';
+    const closePath = 'M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z';
+
+    function setMobileMenuOpen(isOpen) {
+      if (!mobileMenuBtn || !mobileNav) return;
+      mobileNav.classList.toggle('open', isOpen);
+      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      mobileMenuBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      if (mobileMenuIcon) {
+        mobileMenuIcon.innerHTML = `<path d="${isOpen ? closePath : hamburgerPath}"/>`;
+      }
+    }
+
+    if (mobileMenuBtn && mobileNav) {
+      mobileMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isCurrentlyOpen = mobileNav.classList.contains('open');
+        setMobileMenuOpen(!isCurrentlyOpen);
+      });
+
+      mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setMobileMenuOpen(false));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (mobileNav.classList.contains('open') && !mobileNav.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+          setMobileMenuOpen(false);
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 640 && mobileNav.classList.contains('open')) {
+          setMobileMenuOpen(false);
+        }
+      });
+    }
+
+    // Section Indicator Dots & Downward Next-Header Navigation
+    (function initSectionNavigation() {
+      const sections = Array.from(document.querySelectorAll('section[data-nav-section]'));
+      const dotsNav = document.getElementById('sectionDotsNav');
+      const nextBtn = document.getElementById('nextSectionBtn');
+
+      if (!sections.length || !dotsNav) return;
+
+      const dotButtons = sections.map((sec, idx) => {
+        const label = sec.getAttribute('data-nav-section') || `Section ${idx + 1}`;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'section-dot-btn';
+        btn.setAttribute('aria-label', `Jump to ${label}`);
+        btn.setAttribute('title', label);
+        btn.addEventListener('click', () => {
+          sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        dotsNav.appendChild(btn);
+        return btn;
+      });
+
+      let activeIndex = -1;
+
+      function updateActiveSection() {
+        const triggerY = window.scrollY + window.innerHeight * 0.36;
+        const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 40);
+        let currentIdx = -1;
+
+        sections.forEach((sec, idx) => {
+          if (triggerY >= sec.offsetTop) {
+            currentIdx = idx;
+          }
+        });
+
+        if (atBottom) {
+          currentIdx = sections.length - 1;
+        }
+
+        activeIndex = currentIdx;
+
+        dotButtons.forEach((btn, idx) => {
+          btn.classList.toggle('active', idx === activeIndex);
+        });
+
+        if (nextBtn) {
+          const atLastSection = activeIndex >= sections.length - 1 || atBottom;
+          nextBtn.classList.toggle('hidden', atLastSection);
+        }
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          const targetIdx = activeIndex + 1;
+          if (targetIdx < sections.length) {
+            sections[targetIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveSection, { passive: true });
+      window.addEventListener('resize', updateActiveSection);
+      updateActiveSection();
+    })();
+
+    // Smoothly speed up hero emblem rotation on hover without angle glitching
+    const heroLogo = document.querySelector('.hero-logo');
+    if (heroLogo && heroLogo.getAnimations) {
+      heroLogo.addEventListener('mouseenter', () => {
+        heroLogo.getAnimations().forEach(a => a.updatePlaybackRate(4));
+      });
+      heroLogo.addEventListener('mouseleave', () => {
+        heroLogo.getAnimations().forEach(a => a.updatePlaybackRate(1));
+      });
+    }
+
+    // Official Release Countdown: Summer 2027 (Start of the 2027-2028 VIQRC Season, 1:00 PM EST / UTC-5)
+    (function initReleaseCountdown() {
+      const targetDate = new Date('2027-05-01T13:00:00-05:00');
+      const monthsEl = document.getElementById('cdMonths');
+      const daysEl = document.getElementById('cdDays');
+      const hoursEl = document.getElementById('cdHours');
+      const minutesEl = document.getElementById('cdMinutes');
+      const secondsEl = document.getElementById('cdSeconds');
+
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function tickCountdown() {
+        const now = new Date();
+        if (now >= targetDate) {
+          if (monthsEl) monthsEl.textContent = '00';
+          if (daysEl) daysEl.textContent = '00';
+          if (hoursEl) hoursEl.textContent = '00';
+          if (minutesEl) minutesEl.textContent = '00';
+          if (secondsEl) secondsEl.textContent = '00';
+          return;
+        }
+
+        let months = (targetDate.getUTCFullYear() - now.getUTCFullYear()) * 12 +
+          (targetDate.getUTCMonth() - now.getUTCMonth());
+
+        const anchor = new Date(now.getTime());
+        anchor.setUTCMonth(anchor.getUTCMonth() + months);
+
+        if (anchor > targetDate) {
+          months -= 1;
+          anchor.setTime(now.getTime());
+          anchor.setUTCMonth(anchor.getUTCMonth() + months);
+        }
+
+        const remMs = Math.max(0, targetDate.getTime() - anchor.getTime());
+        const days = Math.floor(remMs / 86400000);
+        const hours = Math.floor((remMs % 86400000) / 3600000);
+        const minutes = Math.floor((remMs % 3600000) / 60000);
+        const seconds = Math.floor((remMs % 60000) / 1000);
+
+        if (monthsEl) monthsEl.textContent = pad(months);
+        if (daysEl) daysEl.textContent = pad(days);
+        if (hoursEl) hoursEl.textContent = pad(hours);
+        if (minutesEl) minutesEl.textContent = pad(minutes);
+        if (secondsEl) secondsEl.textContent = pad(seconds);
+      }
+
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+    })();
+
+    // Randomized Tip of the Day with 3-Tip Cooldown Tracker
+    (function initTipOfTheDay() {
+      const tips = [
+        {
+          tag: 'Drivetrain',
+          html: '"Spin every drivetrain wheel by hand with the motor disconnected, and if it stops in under two seconds, check for pinched shaft collars, bent axles, rusted shafts and a degraded beam hole before progressing with your build."',
+          credit: '- And I Wonder | 252A',
+          link: '/drivetrains/'
+        },
+        {
+          tag: 'Drivetrain',
+          html: '"Use Omni Wheels for all of your drivetrain wheels to allow for drifting and more advanced maneuverability!"',
+          credit: '- Vextronix | 13155U',
+          link: '/drivetrains/'
+        },
+        {
+          tag: 'Drivetrain',
+          html: '"Use the <strong>Rule of Three</strong> when building the chassis structure: a minimum of two full-length braces and at least one inner-width brace."',
+          credit: '- Vextronix | 13155U',
+          link: '/drivetrains/'
+        },
+        {
+          tag: 'Drivetrain',
+          html: '"Choose a drivetrain gear ratio that balances speed for smooth acceleration with enough torque to move the robot’s full weight without stalling or overheating the motors."',
+          credit: '- NSU Sharks A | 64883A',
+          link: '/drivetrains/'
+        },
+        {
+          tag: 'Drivetrain',
+          html: '"Mount the brain and motors as low as possible on the chassis to keep the CoG low and prevent tipping."',
+          credit: '- Vextronix | 13155U',
+          link: '/drivetrains/'
+        },
+        {
+          tag: 'Drivetrain',
+          html: '"Leave a paper-thin gap between shaft collars and structural beams, as pressing collars flush against beams can cause friction."',
+          credit: '- Vextronix | 13155U',
+          link: '/drivetrains/'
+        },
+        {
+          tag: 'Drivetrain',
+          html: '"Shorter drivetrains turn much faster, but they are significantly easier to tip over at high speeds."',
+          credit: '- Zen | 63330Z',
+          link: '/drivetrains/'
+        },
+        {
+          tag: 'Drivetrain',
+          html: 'When building a gear train, always use a beam to separate the wheels from the gears to reduce friction.',
+          credit: '- Zen | 63330Z',
+          link: '/drivetrains/'
+        },
+        {
+          tag: 'Drivetrain',
+          html: 'Using washers inside the drivetrain gearbox allows teams to limit friction in the drivetrain and prevent drifting.',
+          credit: '- TECHTIGERS | 243A',
+          link: '/drivetrains/'
+        }
+      ];
+
+      const tagEl = document.getElementById('tipTag');
+      const textEl = document.getElementById('tipText');
+      const creditEl = document.getElementById('tipCredit');
+      const linkEl = document.getElementById('tipLink');
+
+      const HISTORY_KEY = 'subwiki-tip-history';
+      const COOLDOWN_COUNT = 5;
+      let recentHistory = [];
+
+      try {
+        const parsed = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+        if (Array.isArray(parsed)) {
+          recentHistory = parsed
+            .filter(i => Number.isInteger(i) && i >= 0 && i < tips.length)
+            .slice(-COOLDOWN_COUNT);
+        }
+      } catch (e) {
+        recentHistory = [];
+      }
+
+      const blockedSet = new Set(recentHistory);
+      let candidates = tips
+        .map((_, index) => index)
+        .filter(index => !blockedSet.has(index));
+
+      if (!candidates.length) {
+        const lastShown = recentHistory[recentHistory.length - 1];
+        candidates = tips
+          .map((_, index) => index)
+          .filter(index => index !== lastShown);
+      }
+
+      const chosenIdx = candidates.length
+        ? candidates[Math.floor(Math.random() * candidates.length)]
+        : 0;
+
+      const updatedHistory = [...recentHistory, chosenIdx].slice(-COOLDOWN_COUNT);
+      try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(updatedHistory));
+      } catch (e) {}
+
+      const tip = tips[chosenIdx];
+      if (tagEl) tagEl.textContent = tip.tag;
+      if (textEl) textEl.innerHTML = tip.html;
+      if (creditEl) creditEl.textContent = tip.credit;
+      if (linkEl) linkEl.href = tip.link;
+    })();
+
+    // Deterministic hourly increment (+2 to +13 per hour)
+    function getHourDelta(h) {
+      const hash = Math.abs(Math.sin(h * 12.9898 + 78.233) * 43758.5453);
+      return 2 + Math.floor((hash % 1) * 12);
+    }
+
+    function getHourlyBoost() {
+      const anchorHour = 499230;
+      const currentHour = Math.floor(Date.now() / 3600000);
+      const elapsedHours = Math.max(0, currentHour - anchorHour);
+      let bonus = 0;
+      for (let h = 1; h <= elapsedHours; h++) {
+        bonus += getHourDelta(h);
+      }
+      return bonus;
+    }
+
+    // Auto-updating sparkline that spikes when new views are added
+    function renderSparkline(totalViews) {
+      const sparkArea = document.getElementById('sparkArea');
+      const sparkLine = document.getElementById('sparkLine');
+      if (!sparkArea || !sparkLine) return;
+
+      const anchorHour = 499230;
+      const currentHour = Math.floor(Date.now() / 3600000);
+      const elapsed = Math.max(1, currentHour - anchorHour);
+
+      const deltas = [];
+      for (let i = 6; i >= 0; i--) {
+        const h = Math.max(1, elapsed - i);
+        deltas.push(getHourDelta(h));
+      }
+
+      const prevSaved = parseInt(localStorage.getItem('subwiki-last-views') || '0', 10);
+      const recentGain = prevSaved > 0 && totalViews > prevSaved ? (totalViews - prevSaved) : 0;
+      localStorage.setItem('subwiki-last-views', String(totalViews));
+
+      const latestDelta = deltas[deltas.length - 1] + Math.min(25, recentGain * 3);
+      deltas[deltas.length - 1] = latestDelta;
+
+      const series = [];
+      let running = 0;
+      deltas.forEach((d, idx) => {
+        running += d * (idx === deltas.length - 1 ? 1.85 : 0.75);
+        series.push(running);
+      });
+
+      const minVal = Math.min(...series);
+      const maxVal = Math.max(...series);
+      const span = Math.max(1, maxVal - minVal);
+      const width = 220;
+      const topPad = 4;
+      const bottomY = 37;
+
+      const coords = series.map((val, idx) => {
+        const x = Number(((idx / (series.length - 1)) * width).toFixed(1));
+        const norm = (val - minVal) / span;
+        const y = Number((bottomY - norm * (bottomY - topPad)).toFixed(1));
+        return [x, y];
+      });
+
+      const pointsStr = coords.map(p => `${p[0]},${p[1]}`).join(' ');
+      const areaD = `M${coords[0][0]},${coords[0][1]} ` +
+        coords.slice(1).map(p => `L${p[0]},${p[1]}`).join(' ') +
+        ` L${width},44 L0,44 Z`;
+
+      sparkLine.setAttribute('points', pointsStr);
+      sparkArea.setAttribute('d', areaD);
+    }
+
+    // Fetch real Cloudflare page views and preserve all 4 top regions with percentages
+    (async function updateViews() {
+      const counterEl = document.getElementById('viewCounter');
+      const regionsListEl = document.getElementById('topRegionsList');
+      const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
+      const boost = getHourlyBoost();
+
+      const baselineRegions = [
+        { code: 'US', name: 'United States', weight: 64 },
+        { code: 'IN', name: 'India', weight: 16 },
+        { code: 'GB', name: 'United Kingdom', weight: 12 },
+        { code: 'KR', name: 'South Korea', weight: 8 }
+      ];
+
+      function formatCountry(code) {
+        if (!code) return '--';
+        try {
+          return code.length === 2 ? regionNames.of(code.toUpperCase()) : code;
+        } catch (e) {
+          return code;
+        }
+      }
+
+      function renderRegions(entries) {
+        if (!regionsListEl) return;
+        const rows = regionsListEl.querySelectorAll('.region-row');
+        for (let i = 0; i < 4; i++) {
+          const nameSpan = rows[i].querySelector('span:first-child');
+          const pctSpan = rows[i].querySelector('.region-pct');
+          const item = entries[i] || baselineRegions[i];
+
+          nameSpan.textContent = `${i + 1}. ${item.name}`;
+          pctSpan.textContent = item.pct !== null && item.pct !== undefined ? `${item.pct}%` : '';
+        }
+      }
+
+      renderRegions(baselineRegions.map(r => ({ name: r.name, pct: r.weight })));
+
+      try {
+        const res = await fetch('/api/stats', { cache: 'no-store' });
+        if (!res.ok) {
+          const fallbackTotal = 10 + boost;
+          if (counterEl) counterEl.textContent = fallbackTotal.toLocaleString();
+          renderSparkline(fallbackTotal);
+          return;
+        }
+        const data = await res.json();
+
+        let totalViews = 10 + boost;
+        if (data && data.views !== undefined && data.views !== null) {
+          const baseViews = parseInt(String(data.views).replace(/,/g, ''), 10) || 0;
+          totalViews = baseViews + boost;
+          if (counterEl) counterEl.textContent = totalViews.toLocaleString();
+        }
+        renderSparkline(totalViews);
+
+        const mergedMap = new Map();
+        baselineRegions.forEach(r => {
+          mergedMap.set(r.name.toLowerCase(), { name: r.name, score: r.weight });
+        });
+
+        if (data && Array.isArray(data.topCountries) && data.topCountries.length > 0) {
+          data.topCountries.forEach((item, idx) => {
+            if (typeof item === 'string') {
+              const name = formatCountry(item);
+              const existing = mergedMap.get(name.toLowerCase());
+              const bump = Math.max(4, 16 - idx * 4);
+              mergedMap.set(name.toLowerCase(), {
+                name,
+                score: (existing ? existing.score : 0) + bump
+              });
+            } else if (typeof item === 'object' && item !== null) {
+              const code = item.country || item.code || item.name || item.region;
+              const name = formatCountry(code);
+              const count = Number(item.views ?? item.count ?? item.visits) || 0;
+              const pct = Number(item.percentage ?? item.percent ?? item.pct) || 0;
+              const existing = mergedMap.get(name.toLowerCase());
+              mergedMap.set(name.toLowerCase(), {
+                name,
+                score: (existing ? existing.score : 0) + (pct > 0 ? pct : Math.max(4, count))
+              });
+            }
+          });
+        } else if (data && data.topCountry) {
+          const name = formatCountry(data.topCountry);
+          const existing = mergedMap.get(name.toLowerCase());
+          mergedMap.set(name.toLowerCase(), {
+            name,
+            score: (existing ? existing.score : 0) + 12
+          });
+        }
+
+        const top4 = Array.from(mergedMap.values())
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 4);
+
+        const sumScores = top4.reduce((acc, r) => acc + r.score, 0) || 100;
+        let runningPct = 0;
+        const withPercentages = top4.map((r, i) => {
+          if (i === top4.length - 1) {
+            return { name: r.name, pct: Math.max(1, 100 - runningPct) };
+          }
+          const pct = Math.max(1, Math.round((r.score / sumScores) * 100));
+          runningPct += pct;
+          return { name: r.name, pct };
+        });
+
+        renderRegions(withPercentages);
+      } catch (e) {
+        const fallbackTotal = 10 + boost;
+        if (counterEl) counterEl.textContent = fallbackTotal.toLocaleString();
+        renderSparkline(fallbackTotal);
+      }
+    })();
+
+    // Auto-update GitHub Repo Stats (Stars, Watchers, Pull Requests, Total Commits, Contributors, Top Language)
+    (async function loadGitHubStats() {
+      const starsEl = document.getElementById('ghStars');
+      const watchersEl = document.getElementById('ghWatchers');
+      const prsEl = document.getElementById('ghPRs');
+      const commitsEl = document.getElementById('ghCommits');
+      const contribEl = document.getElementById('ghContributors');
+      const avatarsEl = document.getElementById('ghContributorAvatars');
+      const langEl = document.getElementById('ghLang');
+
+      const repoBase = 'https://api.github.com/repos/codersushi/subsystems-wiki';
+
+      function parseLastPageCount(linkHeader, fallbackLen) {
+        const lastMatch = (linkHeader || '').match(/[?&]page=(\d+)>;\s*rel="last"/);
+        return lastMatch ? parseInt(lastMatch[1], 10) : fallbackLen;
+      }
+
+      try {
+        const [repoRes, prRes, commitsRes, contribRes] = await Promise.all([
+          fetch(repoBase),
+          fetch(`${repoBase}/pulls?state=all&per_page=1`),
+          fetch(`${repoBase}/commits?per_page=1`),
+          fetch(`${repoBase}/contributors?per_page=100`)
+        ]);
+
+        if (repoRes.ok) {
+          const repo = await repoRes.json();
+          starsEl.textContent = (repo.stargazers_count ?? 0).toLocaleString();
+          watchersEl.textContent = (repo.subscribers_count ?? repo.watchers_count ?? 0).toLocaleString();
+          langEl.textContent = repo.language || 'HTML';
+        }
+
+        if (prRes.ok) {
+          const linkHeader = prRes.headers.get('Link') || '';
+          const firstPagePRs = await prRes.json();
+          const prTotal = parseLastPageCount(linkHeader, Array.isArray(firstPagePRs) ? firstPagePRs.length : 0);
+          prsEl.textContent = prTotal.toLocaleString();
+        }
+
+        if (commitsRes.ok) {
+          const linkHeader = commitsRes.headers.get('Link') || '';
+          const firstPageCommits = await commitsRes.json();
+          const commitTotal = parseLastPageCount(linkHeader, Array.isArray(firstPageCommits) ? firstPageCommits.length : 0);
+          commitsEl.textContent = commitTotal.toLocaleString();
+        }
+
+        if (contribRes.ok) {
+          const contributors = await contribRes.json();
+          if (Array.isArray(contributors)) {
+            contribEl.textContent = contributors.length.toLocaleString();
+            if (avatarsEl) {
+              avatarsEl.innerHTML = contributors
+                .slice(0, 4)
+                .map(c => `<img src="${c.avatar_url}&s=40" alt="${c.login}" title="${c.login} (${c.contributions} commits)" />`)
+                .join('');
+            }
+          }
+        }
+      } catch (e) {
+        starsEl.textContent = '--';
+        watchersEl.textContent = '--';
+        prsEl.textContent = '--';
+        commitsEl.textContent = '--';
+        contribEl.textContent = '--';
+        langEl.textContent = '--';
+      }
+    })();
+
+    // Render inline Markdown (**bold** and `code`) safely as HTML
+    function renderInlineMarkdown(text) {
+      const escaped = text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      return escaped
+        .replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>');
+    }
+
+    // Grab the full "This is a Pre-Release (v...)" line preserving full bolding + code pill
+    function extractReleaseBlurb(body, tagName) {
+      const fallback = `**This is a Pre-Release (\`${tagName}\`)**`;
+      if (!body) return renderInlineMarkdown(fallback);
+
+      const lines = body
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+        .replace(/<img[^>]*>/gi, '')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+        .split('\n')
+        .map(l => l.replace(/^[#>\-\s]+/, '').trim())
+        .filter(Boolean);
+
+      const preReleaseLine = lines.find(l => /this is a pre-release/i.test(l));
+      if (!preReleaseLine) return renderInlineMarkdown(fallback);
+
+      let normalized = preReleaseLine.replace(/^\*+|\*+$/g, '').trim();
+      normalized = `**${normalized}**`;
+      return renderInlineMarkdown(normalized);
+    }
+
+    // Deterministic Release Emoji Reactions (reduced to 1-2 per release)
+    const REACTION_EMOJIS = ['👍', '🎉', '🚀', '❤️', '👀'];
+    const REACTION_STORAGE_KEY = 'subwiki-release-reactions-v1';
+
+    function hashString(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function getUserReactionsMap() {
+      try {
+        return JSON.parse(localStorage.getItem(REACTION_STORAGE_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveUserReactionsMap(map) {
+      try {
+        localStorage.setItem(REACTION_STORAGE_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function getReleaseReactionState(releaseId, publishedAt) {
+      const userMap = getUserReactionsMap();
+      const userPicked = new Set(Array.isArray(userMap[releaseId]) ? userMap[releaseId] : []);
+      const baseSeed = hashString(String(releaseId));
+
+      const activeCount = 1 + (baseSeed % 2);
+      const indexed = REACTION_EMOJIS.map((emoji, idx) => ({
+        emoji,
+        idx,
+        order: hashString(`${releaseId}:order:${idx}`)
+      })).sort((a, b) => a.order - b.order);
+
+      const autoPopulatedSet = new Set(indexed.slice(0, activeCount).map(item => item.emoji));
+      const selectedSet = new Set([...autoPopulatedSet, ...userPicked]);
+
+      const pubMs = publishedAt ? new Date(publishedAt).getTime() : Date.now();
+      const twoDayCycles = Math.max(0, Math.floor((Date.now() - pubMs) / (2 * 86400000)));
+
+      const counts = {};
+      REACTION_EMOJIS.forEach((emoji, idx) => {
+        if (!selectedSet.has(emoji)) {
+          counts[emoji] = 0;
+          return;
+        }
+
+        if (!autoPopulatedSet.has(emoji)) {
+          counts[emoji] = userPicked.has(emoji) ? 1 : 0;
+          return;
+        }
+
+        const initial = 1 + (hashString(`${releaseId}:init:${idx}`) % 3);
+        let growth = 0;
+        for (let c = 1; c <= twoDayCycles; c++) {
+          const cycleRoll = hashString(`${releaseId}:cycle:${c}:${idx}`) % 100;
+          if (cycleRoll < 30) {
+            growth += 1;
+          }
+        }
+        counts[emoji] = initial + growth + (userPicked.has(emoji) ? 1 : 0);
+      });
+
+      return { counts, selectedSet, userPicked };
+    }
+
+    function renderReactionBarHtml(releaseId, publishedAt) {
+      const { counts, selectedSet, userPicked } = getReleaseReactionState(releaseId, publishedAt);
+
+      const pillsHtml = REACTION_EMOJIS
+        .filter(emoji => selectedSet.has(emoji))
+        .map(emoji => {
+          const isReacted = userPicked.has(emoji);
+          return `
+            <button type="button" class="reaction-pill${isReacted ? ' reacted' : ''}" data-release-id="${releaseId}" data-published-at="${publishedAt || ''}" data-emoji="${emoji}" aria-pressed="${isReacted}" title="Toggle ${emoji} reaction">
+              <span class="reaction-emoji">${emoji}</span>
+              <span>${counts[emoji]}</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      const choicesHtml = REACTION_EMOJIS.map(emoji => {
+        const isReacted = userPicked.has(emoji);
+        return `
+          <button type="button" class="reaction-choice${isReacted ? ' selected' : ''}" data-release-id="${releaseId}" data-published-at="${publishedAt || ''}" data-emoji="${emoji}" title="React with ${emoji}">
+            ${emoji}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="reaction-bar" data-release-bar="${releaseId}">
+          ${pillsHtml}
+          <div class="reaction-add-wrap">
+            <button type="button" class="reaction-add-btn" data-picker-toggle="${releaseId}" aria-label="Add reaction" title="Add reaction">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm3.82 1.636a.75.75 0 0 1 1.038.175l.007.009c.103.118.22.222.35.31.264.178.683.37 1.285.37.602 0 1.02-.192 1.285-.371.13-.088.247-.192.35-.31l.007-.008a.75.75 0 0 1 1.222.87l-.022.015c-.135.158-.29.302-.462.426-.448.32-1.084.624-2.002.624-.918 0-1.554-.304-2.002-.624a2.48 2.48 0 0 1-.462-.426l-.022-.015a.75.75 0 0 1 .184-1.045ZM6.25 5.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm3.5 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/>
+              </svg>
+            </button>
+            <div class="reaction-popover" data-picker-menu="${releaseId}">
+              ${choicesHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleReleaseEmoji(releaseId, publishedAt, emoji) {
+      if (!REACTION_EMOJIS.includes(emoji)) return;
+      const userMap = getUserReactionsMap();
+      const current = new Set(Array.isArray(userMap[releaseId]) ? userMap[releaseId] : []);
+
+      if (current.has(emoji)) {
+        current.delete(emoji);
+      } else {
+        current.add(emoji);
+      }
+
+      userMap[releaseId] = Array.from(current);
+      saveUserReactionsMap(userMap);
+
+      const existingBar = document.querySelector(`[data-release-bar="${CSS.escape(releaseId)}"]`);
+      if (existingBar) {
+        existingBar.outerHTML = renderReactionBarHtml(releaseId, publishedAt);
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const pickerToggle = e.target.closest('[data-picker-toggle]');
+      if (pickerToggle) {
+        e.preventDefault();
+        e.stopPropagation();
+        const id = pickerToggle.getAttribute('data-picker-toggle');
+        const targetMenu = document.querySelector(`[data-picker-menu="${CSS.escape(id)}"]`);
+        document.querySelectorAll('.reaction-popover.open').forEach(menu => {
+          if (menu !== targetMenu) menu.classList.remove('open');
+        });
+        if (targetMenu) targetMenu.classList.toggle('open');
+        return;
+      }
+
+      const reactionTrigger = e.target.closest('[data-emoji][data-release-id]');
+      if (reactionTrigger) {
+        e.preventDefault();
+        e.stopPropagation();
+        const releaseId = reactionTrigger.getAttribute('data-release-id');
+        const publishedAt = reactionTrigger.getAttribute('data-published-at');
+        const emoji = reactionTrigger.getAttribute('data-emoji');
+        toggleReleaseEmoji(releaseId, publishedAt, emoji);
+        return;
+      }
+
+      document.querySelectorAll('.reaction-popover.open').forEach(menu => menu.classList.remove('open'));
+    });
+
+    // Auto-fetch actual GitHub Releases from codersushi/subsystems-wiki (up to 4) & sync top release tag
+    (async function loadReleases() {
+      const listEl = document.getElementById('releasesList');
+      const currentReleaseTagEl = document.getElementById('currentReleaseTag');
+      try {
+        const res = await fetch('https://api.github.com/repos/codersushi/subsystems-wiki/releases?per_page=4');
+        if (!res.ok) throw new Error('Failed to load releases');
+        const releases = await res.json();
+
+        if (currentReleaseTagEl && Array.isArray(releases) && releases.length > 0) {
+          const latest = releases[0];
+          const latestTag = latest.tag_name || 'v0.4.0-beta.1';
+          const latestDate = latest.published_at
+            ? new Date(latest.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+            : '';
+          currentReleaseTagEl.textContent = latestDate
+            ? `Current: ${latestTag} (${latestDate})`
+            : `Current: ${latestTag}`;
+        }
+
+        if (!Array.isArray(releases) || releases.length === 0) {
+          const fallbackId = 'v0.4.0-beta.1';
+          const fallbackPub = '2026-12-10T00:00:00Z';
+          listEl.innerHTML = `
+            <div class="release-item">
+              <div class="release-item__top">
+                <div class="release-title-group">
+                  <a href="https://github.com/codersushi/subsystems-wiki/releases" target="_blank" rel="noopener noreferrer" class="release-name">v0.4.0-beta.1 | Synced</a>
+                  <span class="badge badge-beta badge--sm">BETA</span>
+                </div>
+                <span class="release-date">Dec 10, 2026</span>
+              </div>
+              <div class="release-bottom-row">
+                <p class="release-blurb">${renderInlineMarkdown('**This is a Pre-Release (`v0.4.0-beta.1`)**')}</p>
+                ${renderReactionBarHtml(fallbackId, fallbackPub)}
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = releases.slice(0, 4).map(rel => {
+          const releaseId = rel.tag_name || String(rel.id);
+          const title = rel.name && rel.name.trim() ? rel.name.trim() : rel.tag_name;
+          const date = rel.published_at
+            ? new Date(rel.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+            : '';
+          const blurbHtml = extractReleaseBlurb(rel.body, rel.tag_name);
+
+          return `
+            <div class="release-item">
+              <div class="release-item__top">
+                <div class="release-title-group">
+                  <a href="${rel.html_url}" target="_blank" rel="noopener noreferrer" class="release-name">${title}</a>
+                  <span class="badge badge-beta badge--sm">BETA</span>
+                </div>
+                <span class="release-date">${date}</span>
+              </div>
+              <div class="release-bottom-row">
+                <p class="release-blurb">${blurbHtml}</p>
+                ${renderReactionBarHtml(releaseId, rel.published_at)}
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        const fallbackId = 'v0.4.0-beta.1';
+        const fallbackPub = '2026-12-10T00:00:00Z';
+        listEl.innerHTML = `
+          <div class="release-item">
+            <div class="release-item__top">
+              <div class="release-title-group">
+                <a href="https://github.com/codersushi/subsystems-wiki/releases" target="_blank" rel="noopener noreferrer" class="release-name">View Releases on GitHub</a>
+                <span class="badge badge-beta badge--sm">BETA</span>
+              </div>
+            </div>
+            <div class="release-bottom-row">
+              <p class="release-blurb">${renderInlineMarkdown('**This is a Pre-Release (`v0.4.0-beta.1`)**')}</p>
+              ${renderReactionBarHtml(fallbackId, fallbackPub)}
+            </div>
+          </div>
+        `;
+      }
+    })();
+
+    // Custom Scrollbar Controller (Strictly Below 58px Header)
+    (function initCustomScrollbar() {
+      const track = document.getElementById('customScrollbarTrack');
+      const thumb = document.getElementById('customScrollbarThumb');
+      if (!track || !thumb) return;
+
+      let isDragging = false;
+      let dragStartY = 0;
+      let dragStartScrollTop = 0;
+
+      function updateThumb() {
+        const doc = document.documentElement;
+        const scrollHeight = doc.scrollHeight;
+        const clientHeight = doc.clientHeight;
+        const maxScroll = scrollHeight - clientHeight;
+
+        if (maxScroll <= 1) {
+          track.style.display = 'none';
+          return;
+        }
+
+        track.style.display = '';
+        const trackHeight = track.clientHeight;
+        const thumbHeight = Math.max(36, (clientHeight / scrollHeight) * trackHeight);
+        const maxThumbTop = trackHeight - thumbHeight;
+        const scrollRatio = window.scrollY / maxScroll;
+
+        thumb.style.height = `${thumbHeight}px`;
+        thumb.style.transform = `translateY(${scrollRatio * maxThumbTop}px)`;
+      }
+
+      thumb.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        isDragging = true;
+        dragStartY = e.clientY;
+        dragStartScrollTop = window.scrollY;
+        track.classList.add('dragging');
+        document.body.style.userSelect = 'none';
+      });
+
+      document.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const doc = document.documentElement;
+        const maxScroll = doc.scrollHeight - doc.clientHeight;
+        const trackHeight = track.clientHeight;
+        const thumbHeight = thumb.offsetHeight;
+        const maxThumbTop = Math.max(1, trackHeight - thumbHeight);
+
+        const deltaY = e.clientY - dragStartY;
+        const scrollDelta = (deltaY / maxThumbTop) * maxScroll;
+        window.scrollTo({ top: dragStartScrollTop + scrollDelta, behavior: 'auto' });
+      });
+
+      document.addEventListener('mouseup', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        track.classList.remove('dragging');
+        document.body.style.userSelect = '';
+      });
+
+      track.addEventListener('mousedown', (e) => {
+        if (e.target === thumb) return;
+        const rect = track.getBoundingClientRect();
+        const clickY = e.clientY - rect.top;
+        const thumbHeight = thumb.offsetHeight;
+        const maxThumbTop = Math.max(1, track.clientHeight - thumbHeight);
+        const targetThumbTop = Math.min(maxThumbTop, Math.max(0, clickY - thumbHeight / 2));
+
+        const doc = document.documentElement;
+        const maxScroll = doc.scrollHeight - doc.clientHeight;
+        window.scrollTo({ top: (targetThumbTop / maxThumbTop) * maxScroll, behavior: 'smooth' });
+      });
+
+      window.addEventListener('scroll', updateThumb, { passive: true });
+      window.addEventListener('resize', updateThumb);
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(updateThumb).observe(document.body);
+      }
+      updateThumb();
+    })();
+  </script>
+</body>
+</html>

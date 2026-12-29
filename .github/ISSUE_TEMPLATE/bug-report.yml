@@ -1,0 +1,59 @@
+name: Bug / Error Report
+description: Report a typo, broken link, outdated rule, inaccurate diagram, or site bug.
+type: "Bug"
+assignees: ["codersushi"]
+body:
+  - type: dropdown
+    id: issue-area
+    attributes:
+      label: What page is this issue related to?
+      description: Select the area or label that best matches this issue.
+      options:
+        - drivetrain
+        - homepage
+    validations:
+      required: true
+
+  - type: dropdown
+    id: issue-type
+    attributes:
+      label: Specific Problem
+      description: Pick the closest match.
+      options:
+        - Typo / Grammar
+        - Broken link or missing image
+        - Outdated rule / Info error
+        - Inaccurate diagram or gear ratio / math
+        - Layout / Visual bug (desktop)
+        - Mobile / Small screen issue
+        - Dark / Light mode contrast issue
+        - Loading screen / Performance issue
+        - Search or filter not working
+        - Other (please describe below)
+    validations:
+      required: true
+
+  - type: input
+    id: page
+    attributes:
+      label: What is the Page URL?
+      description: Paste the link to the page where you found this issue.
+      placeholder: e.g. https://subsystems-wiki.pages.dev/
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: What is the issue?
+      description: Describe what you noticed and what it should say or do instead. Screenshots are super helpful!
+      placeholder: Describe the issue here...
+    validations:
+      required: true
+
+  - type: textarea
+    id: fix
+    attributes:
+      label: How should we fix this? (Optional)
+      description: If you have a suggested fix or correction in mind, share it below.
+      placeholder: Share your idea here...
