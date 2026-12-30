@@ -582,9 +582,9 @@
     }
 
     .countdown-banner__tag {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 600;
       color: #ffe07d;
       background: #54431e;
       border: 1px solid #b88a24;
@@ -1212,10 +1212,14 @@
     }
     
     .badge--sm {
-      font-size: 0.58rem;
-      padding: 0.12rem 0.4rem;
+      font-size: 0.68rem;
+      padding: 0 0.48rem;
+      height: 1.35rem;
       border-radius: 4px;
-      line-height: 1.25;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     
     .status-dot {
@@ -1729,6 +1733,28 @@
         display: none;
       }
     }
+
+    /* Brighten all clickable elements by 15% on hover */
+    a,
+    button,
+    summary,
+    .status-card:not(.status-card--locked),
+    .reaction-pill,
+    .reaction-add-btn,
+    .reaction-choice {
+      transition: filter 0.15s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.15s ease, transform 0.16s ease;
+    }
+    
+    a:hover,
+    button:hover,
+    summary:hover,
+    a.status-card:hover,
+    .reaction-pill:hover,
+    .reaction-add-btn:hover,
+    .reaction-choice:hover {
+      filter: brightness(1.15);
+    }
+    
   </style>
 </head>
 <body class="is-loading">
