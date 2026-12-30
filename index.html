@@ -44,8 +44,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />  
+
   <style>
     :root {
       --primary: #4051b5;
@@ -525,9 +525,9 @@
 
     /* Official Release Countdown Banner (Solid) */
     .countdown-banner {
-      background: #332a17;
-      border: 1px solid #8a6820;
-      border-left: 4px solid #e3b341;
+      background: #423519;
+      border: 1px solid #a87e20;
+      border-left: 4px solid #f7c948;
       border-radius: 10px;
       padding: 0.95rem 1.2rem;
       margin-bottom: 2.25rem;
@@ -582,12 +582,12 @@
     }
 
     .countdown-banner__tag {
-      font-family: 'Fira Code', monospace;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.72rem;
-      font-weight: 600;
-      color: #f2cc60;
-      background: #42361c;
-      border: 1px solid #967123;
+      font-weight: 700;
+      color: #ffe07d;
+      background: #54431e;
+      border: 1px solid #b88a24;
       padding: 0.13rem 0.5rem;
       border-radius: 6px;
       line-height: 1.3;
@@ -628,8 +628,8 @@
     }
 
     .countdown-unit {
-      background: #3d321b;
-      border: 1px solid #8a6820;
+      background: #4f3f1d;
+      border: 1px solid #a87e20;
       border-radius: 8px;
       padding: 0.42rem 0.62rem;
       min-width: 56px;
@@ -646,10 +646,11 @@
     }
 
     .countdown-unit__num {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-variant-numeric: tabular-nums;
       font-size: 1.12rem;
       font-weight: 700;
-      color: #e3b341;
+      color: #f7c948;
       line-height: 1.15;
     }
 
@@ -1139,21 +1140,21 @@
 
     a.status-card {
       cursor: pointer;
-      background-color: var(--accent);
-      border-color: #6b82ff;
+      background-color: #34428c;
+      border-color: #4f62c2;
       color: #ffffff;
     }
     
     a.status-card .status-card__desc {
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.88);
     }
     
     a.status-card:hover {
-      background-color: #6179ff;
-      border-color: #8598ff;
+      background-color: #3f51b5;
+      border-color: #6b80e8;
       transform: translateY(-2px);
     }
-
+    
     /* Locked / Grayed-Out Card */
     .status-card--locked {
       opacity: 0.54;
@@ -1198,20 +1199,21 @@
 
     /* Flat Status Badges (No Dot, No Glow) */
     .badge {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.7rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
       font-weight: 700;
-      padding: 0.2rem 0.55rem;
-      border-radius: 5px;
+      padding: 0.22rem 0.58rem;
+      border-radius: 6px;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.05em;
+      line-height: 1.2;
     }
 
     .badge--sm {
-      font-size: 0.6rem;
-      padding: 0.1rem 0.38rem;
+      font-size: 0.58rem;
+      padding: 0.12rem 0.42rem;
       border-radius: 4px;
       line-height: 1.25;
     }
@@ -1221,15 +1223,15 @@
     }
 
     .badge-beta {
-      background: #f97316;
-      color: #18100a;
-      border: 1px solid #ea580c;
+      background: #2b2113;
+      color: #fbbf24;
+      border: 1px solid #92661a;
     }
-
+    
     .badge-idle {
-      background: #2c313d;
-      color: #cbd5e1;
-      border: 1px solid #424a5c;
+      background: #262b36;
+      color: #98a2b3;
+      border: 1px solid #3c4454;
     }
 
     /* Contribute Card (Top of GitHub Releases section) */
