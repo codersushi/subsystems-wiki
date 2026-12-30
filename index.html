@@ -525,9 +525,9 @@
 
     /* Official Release Countdown Banner (Solid) */
     .countdown-banner {
-      background: #6b4e16;
-      border: 1px solid #d99b26;
-      border-left: 4px solid #f5b72f;
+      background: #f4b400;
+      border: 1px solid #d99e00;
+      border-left: 5px solid #c28800;
       border-radius: 10px;
       padding: 0.95rem 1.2rem;
       margin-bottom: 2.25rem;
@@ -536,6 +536,7 @@
       justify-content: space-between;
       gap: 1.15rem;
       flex-wrap: wrap;
+      color: #1f1a0a;
     }
 
     [data-theme="light"] .countdown-banner {
@@ -565,8 +566,8 @@
       gap: 0.38rem;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.78rem;
-      font-weight: 700;
-      color: #ffe08a;
+      font-weight: 800;
+      color: #1f1a0a;
       letter-spacing: 0.01em;
     }
 
@@ -584,10 +585,10 @@
     .countdown-banner__tag {
       font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
       font-size: 0.72rem;
-      font-weight: 600;
-      color: #fff3cc;
-      background: #87631b;
-      border: 1px solid #e0a630;
+      font-weight: 700;
+      color: #1f1a0a;
+      background: #e0a300;
+      border: 1px solid #b58200;
       padding: 0.13rem 0.5rem;
       border-radius: 6px;
       line-height: 1.3;
@@ -600,20 +601,16 @@
     }
 
     .countdown-banner__text {
-      font-size: 0.91rem;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.42;
+      color: #1f1a0a;
     }
-
+    
     .countdown-banner__sub {
-      font-size: 0.81rem;
-      color: var(--text-muted);
+      color: #3d310c;
     }
-
+    
     .countdown-banner__sub strong {
-      color: #e3b341;
-      font-weight: 700;
+      color: #1f1a0a;
+      font-weight: 800;
     }
 
     [data-theme="light"] .countdown-banner__sub strong {
@@ -628,8 +625,8 @@
     }
 
     .countdown-unit {
-      background: #7d5b19;
-      border: 1px solid #d99b26;
+      background: #e0a300;
+      border: 1px solid #b58200;
       border-radius: 8px;
       padding: 0.42rem 0.62rem;
       min-width: 56px;
@@ -649,8 +646,8 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-variant-numeric: tabular-nums;
       font-size: 1.12rem;
-      font-weight: 700;
-      color: #ffe699;
+      font-weight: 800;
+      color: #1f1a0a;
       line-height: 1.15;
     }
 
@@ -664,12 +661,7 @@
     }
 
     .countdown-unit__label {
-      font-size: 0.64rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      margin-top: 0.13rem;
+      color: #3d310c;
     }
 
     /* Tip of the Day Card (Solid) */
@@ -1158,6 +1150,33 @@
       background-color: #262d40;
       border-color: #526cfe;
       transform: translateY(-2px);
+    }
+
+    [data-theme="light"] a.status-card {
+      background-color: #eef2ff;
+      border-color: #6366f1;
+      color: #181b22;
+    }
+    
+    [data-theme="light"] a.status-card .status-card__desc {
+      color: #4b5563;
+    }
+    
+    [data-theme="light"] a.status-card:hover {
+      background-color: #e0e7ff;
+      border-color: #4f46e5;
+    }
+    
+    [data-theme="light"] .badge-beta {
+      background: #e0e7ff;
+      color: #3730a3;
+      border-color: #a5b4fc;
+    }
+    
+    [data-theme="light"] .badge-idle {
+      background: #f1f5f9;
+      color: #475569;
+      border-color: #cbd5e1;
     }
     
     /* Locked / Grayed-Out Card */
