@@ -26,9 +26,9 @@
     })();
   </script>
   
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
-  <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap)" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -157,7 +157,7 @@
     }
 
     .loader-splash-text {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 0.88rem;
       font-weight: 600;
       letter-spacing: 0.03em;
@@ -1223,7 +1223,7 @@
       const tagEl = document.getElementById('currentReleaseTag');
       if (!tagEl) return;
       try {
-        const res = await fetch('[https://api.github.com/repos/codersushi/subsystems-wiki/releases?per_page=1](https://api.github.com/repos/codersushi/subsystems-wiki/releases?per_page=1)');
+        const res = await fetch('https://api.github.com/repos/codersushi/subsystems-wiki/releases?per_page=1');
         if (!res.ok) return;
         const releases = await res.json();
         if (Array.isArray(releases) && releases.length > 0) {
@@ -1266,17 +1266,25 @@
         return;
       }
 
-      window.addEventListener('load', () => {
+      let finished = false;
+
+      const maintenanceTimer = setTimeout(() => {
+        if (finished || !document.body.contains(loader)) return;
+        showMaintenanceScreen();
+      }, 5000);
+
+      setTimeout(() => {
+        finished = true;
+        clearTimeout(maintenanceTimer);
+        resetScrollToTop();
+        loader.classList.add('is-hidden');
+        document.body.classList.remove('is-loading');
+        requestAnimationFrame(resetScrollToTop);
         setTimeout(() => {
+          loader.remove();
           resetScrollToTop();
-          loader.classList.add('is-hidden');
-          document.body.classList.remove('is-loading');
-          setTimeout(() => {
-            loader.remove();
-            resetScrollToTop();
-          }, 400);
-        }, 250);
-      });
+        }, 300);
+      }, 1200);
     })();
 
     // Left / Right Arrow Keys Cycle Through Top Navigation Tabs
