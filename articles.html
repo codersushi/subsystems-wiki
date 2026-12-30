@@ -238,7 +238,7 @@
       opacity: 0.8;
     }
 
-    /* Right-Center Section Indicator Dots (from index (3).html) */
+    /* Right-Center Section Indicator Dots */
     .section-dots-nav {
       position: fixed;
       right: 1rem;
@@ -297,7 +297,7 @@
       }
     }
 
-    /* Bright Blue Circular Downward Next-Header Button (from index (3).html) */
+    /* Bright Blue Circular Downward Next-Header Button */
     .next-section-btn {
       position: fixed;
       bottom: 1.25rem;
@@ -542,7 +542,7 @@
       padding: 2rem 1.25rem 1.75rem;
     }
 
-    /* Page Header (Matched to main page scale) */
+    /* Page Header */
     .page-header {
       margin-bottom: 1.5rem;
     }
@@ -561,7 +561,7 @@
       max-width: 660px;
     }
 
-    /* Suggest a Guide Banner (Moved above Search Bar) */
+    /* Suggest a Guide Banner */
     .suggest-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -793,7 +793,7 @@
     }
 
     .topic-tag {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.72rem;
       font-weight: 500;
       color: var(--text-muted);
@@ -813,7 +813,7 @@
     }
 
     .card-meta {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.74rem;
       color: var(--text-muted);
     }
@@ -832,7 +832,7 @@
       flex-shrink: 0;
     }
 
-    /* Blinking Status Dots & Badges */
+    /* Blinking Status Dots & Badges (Matched to index.html) */
     @keyframes blinkPulse {
       0%, 100% {
         opacity: 1;
@@ -845,15 +845,17 @@
     }
 
     .badge {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.7rem;
       font-weight: 700;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
-      gap: 0.42rem;
+      gap: 0.4rem;
     }
 
     .status-dot {
@@ -867,8 +869,14 @@
 
     .badge-beta {
       background: rgba(249, 115, 22, 0.16);
-      color: #fb923c;
-      border: 1px solid rgba(249, 115, 22, 0.28);
+      color: #fdba74;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+    }
+
+    [data-theme="light"] .badge-beta {
+      background: #fff7ed;
+      color: #c2410c;
+      border-color: #fdba74;
     }
 
     .badge-beta .status-dot {
@@ -878,8 +886,14 @@
 
     .badge-idle {
       background: rgba(59, 130, 246, 0.16);
-      color: #60a5fa;
-      border: 1px solid rgba(59, 130, 246, 0.28);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    [data-theme="light"] .badge-idle {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #93c5fd;
     }
 
     .badge-idle .status-dot {
@@ -995,7 +1009,7 @@
       </p>
     </section>
 
-    <!-- Suggest a Topic Box (Moved above search bar) -->
+    <!-- Suggest a Topic Box -->
     <section aria-label="Suggest a guide">
       <div class="suggest-card">
         <div>
@@ -1559,3 +1573,4 @@
   </script>
 </body>
 </html>
+```[cite: 10]
