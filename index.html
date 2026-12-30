@@ -44,7 +44,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -174,7 +174,7 @@
     }
 
     .loader-splash-text {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 0.88rem;
       font-weight: 600;
       letter-spacing: 0.03em;
@@ -523,10 +523,10 @@
       border-color: var(--border-hover);
     }
 
-    /* Official Release Countdown Banner (GitHub Warning Flavor) */
+    /* Official Release Countdown Banner (Solid) */
     .countdown-banner {
-      background: rgba(210, 153, 34, 0.1);
-      border: 1px solid rgba(210, 153, 34, 0.38);
+      background: #221d12;
+      border: 1px solid #6b5119;
       border-left: 4px solid #d29922;
       border-radius: 10px;
       padding: 0.95rem 1.2rem;
@@ -582,12 +582,12 @@
     }
 
     .countdown-banner__tag {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 0.72rem;
       font-weight: 600;
       color: #e3b341;
-      background: rgba(210, 153, 34, 0.16);
-      border: 1px solid rgba(210, 153, 34, 0.35);
+      background: #332914;
+      border: 1px solid #7a5c1d;
       padding: 0.13rem 0.5rem;
       border-radius: 6px;
       line-height: 1.3;
@@ -628,8 +628,8 @@
     }
 
     .countdown-unit {
-      background: rgba(210, 153, 34, 0.08);
-      border: 1px solid rgba(210, 153, 34, 0.3);
+      background: #2b2416;
+      border: 1px solid #6b5119;
       border-radius: 8px;
       padding: 0.42rem 0.62rem;
       min-width: 56px;
@@ -646,7 +646,7 @@
     }
 
     .countdown-unit__num {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 1.12rem;
       font-weight: 700;
       color: #e3b341;
@@ -666,10 +666,10 @@
       margin-top: 0.13rem;
     }
 
-    /* Tip of the Day Card (GitHub Note Flavor Callout) */
+    /* Tip of the Day Card (Solid) */
     .tip-card {
-      background: rgba(31, 111, 235, 0.1);
-      border: 1px solid rgba(31, 111, 235, 0.38);
+      background: #141c2b;
+      border: 1px solid #234375;
       border-left: 4px solid #1f6feb;
       border-radius: 10px;
       padding: 0.95rem 1.2rem;
@@ -726,12 +726,12 @@
     }
 
     .topic-tag {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 0.72rem;
       font-weight: 600;
-      color: #4493f8;
-      background: rgba(31, 111, 235, 0.16);
-      border: 1px solid rgba(31, 111, 235, 0.35);
+      color: #79b8ff;
+      background: #1a2942;
+      border: 1px solid #2c528c;
       padding: 0.13rem 0.5rem;
       border-radius: 6px;
       line-height: 1.3;
@@ -767,14 +767,14 @@
       white-space: nowrap;
       padding: 0.55rem 1rem;
       font-size: 0.86rem;
-      background: rgba(31, 111, 235, 0.14);
-      border: 1px solid rgba(31, 111, 235, 0.35);
-      color: #79b8ff;
+      background: #1f3354;
+      border: 1px solid #30558f;
+      color: #e2eeff;
     }
 
     .tip-btn:hover {
-      background: rgba(31, 111, 235, 0.24);
-      border-color: rgba(31, 111, 235, 0.55);
+      background: #27416b;
+      border-color: #4672b8;
       color: #ffffff;
     }
 
@@ -963,7 +963,7 @@
     }
 
     .region-pct {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-muted);
@@ -1139,11 +1139,18 @@
 
     a.status-card {
       cursor: pointer;
+      background-color: var(--primary);
+      border-color: #5c6bc0;
+      color: #ffffff;
+    }
+
+    a.status-card .status-card__desc {
+      color: rgba(255, 255, 255, 0.88);
     }
 
     a.status-card:hover {
-      background-color: var(--bg-card-hover);
-      border-color: var(--border-hover);
+      background-color: var(--accent);
+      border-color: #7c90ff;
       transform: translateY(-2px);
     }
 
@@ -1189,28 +1196,17 @@
       flex-shrink: 0;
     }
 
-    /* Blinking Status Dots & Badges */
-    @keyframes blinkPulse {
-      0%, 100% {
-        opacity: 1;
-        transform: scale(1);
-      }
-      50% {
-        opacity: 0.25;
-        transform: scale(0.85);
-      }
-    }
-
+    /* Flat Status Badges (No Dot, No Glow) */
     .badge {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 0.7rem;
       font-weight: 700;
       padding: 0.2rem 0.55rem;
-      border-radius: 6px;
+      border-radius: 5px;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
-      gap: 0.42rem;
+      letter-spacing: 0.03em;
     }
 
     .badge--sm {
@@ -1221,34 +1217,19 @@
     }
 
     .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      display: inline-block;
-      flex-shrink: 0;
-      animation: blinkPulse 1.5s infinite ease-in-out;
+      display: none;
     }
 
     .badge-beta {
-      background: rgba(249, 115, 22, 0.16);
-      color: #fb923c;
-      border: 1px solid rgba(249, 115, 22, 0.28);
-    }
-
-    .badge-beta .status-dot {
-      background-color: #f97316;
-      box-shadow: 0 0 6px rgba(249, 115, 22, 0.75);
+      background: #f97316;
+      color: #18100a;
+      border: 1px solid #ea580c;
     }
 
     .badge-idle {
-      background: rgba(59, 130, 246, 0.16);
-      color: #60a5fa;
-      border: 1px solid rgba(59, 130, 246, 0.28);
-    }
-
-    .badge-idle .status-dot {
-      background-color: #3b82f6;
-      box-shadow: 0 0 6px rgba(59, 130, 246, 0.75);
+      background: #2c313d;
+      color: #cbd5e1;
+      border: 1px solid #424a5c;
     }
 
     /* Contribute Card (Top of GitHub Releases section) */
@@ -1383,7 +1364,7 @@
     }
 
     .release-date {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 0.76rem;
       color: var(--text-muted);
       flex-shrink: 0;
@@ -1409,7 +1390,7 @@
     }
 
     .release-blurb code {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 0.8rem;
       font-weight: 600;
       background-color: #161822;
@@ -1445,7 +1426,7 @@
       border-radius: 999px;
       padding: 0.16rem 0.52rem;
       font-size: 0.76rem;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-weight: 600;
       cursor: pointer;
       line-height: 1.25;
@@ -1462,14 +1443,14 @@
     }
 
     .reaction-pill.reacted {
-      background: rgba(82, 108, 254, 0.16);
-      border-color: rgba(82, 108, 254, 0.55);
-      color: #9aaaff;
+      background: #1f2a57;
+      border-color: #526cfe;
+      color: #c7d2ff;
     }
 
     [data-theme="light"] .reaction-pill.reacted {
-      background: rgba(63, 81, 181, 0.12);
-      border-color: rgba(63, 81, 181, 0.45);
+      background: #e6ebff;
+      border-color: #3f51b5;
       color: #3f51b5;
     }
 
@@ -1547,8 +1528,8 @@
     }
 
     .reaction-choice.selected {
-      background: rgba(82, 108, 254, 0.2);
-      border-color: rgba(82, 108, 254, 0.55);
+      background: #1f2a57;
+      border-color: #526cfe;
     }
 
     /* FAQ Accordion */
@@ -1590,7 +1571,7 @@
 
     details.faq-item summary::after {
       content: "+";
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 1.15rem;
       line-height: 1;
       color: var(--text-muted);
@@ -1623,65 +1604,6 @@
 
     details.faq-item p a:hover {
       text-decoration: underline;
-    }
-
-    /* Right-Center Section Indicator Dots */
-    .section-dots-nav {
-      position: fixed;
-      right: 1rem;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 90;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.45rem 0.35rem;
-      background: rgba(26, 29, 36, 0.72);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-    }
-
-    [data-theme="light"] .section-dots-nav {
-      background: rgba(255, 255, 255, 0.85);
-    }
-
-    .section-dot-btn {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      border: none;
-      padding: 0;
-      background-color: var(--text-muted);
-      opacity: 0.48;
-      cursor: pointer;
-      transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
-    }
-
-    .section-dot-btn:hover {
-      opacity: 0.85;
-      transform: scale(1.25);
-    }
-
-    .section-dot-btn.active {
-      background-color: #ffffff;
-      opacity: 1;
-      transform: scale(1.45);
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
-    }
-
-    [data-theme="light"] .section-dot-btn.active {
-      background-color: var(--primary);
-      box-shadow: 0 0 6px rgba(64, 81, 181, 0.35);
-    }
-
-    @media (max-width: 760px) {
-      .section-dots-nav {
-        right: 0.5rem;
-        gap: 0.5rem;
-        padding: 0.4rem 0.28rem;
-      }
     }
 
     /* Bright Blue Circular Downward Next-Header Button */
@@ -1868,9 +1790,6 @@
     <div class="custom-scrollbar-thumb" id="customScrollbarThumb"></div>
   </div>
 
-  <!-- Right-Center Section Indicator Dots -->
-  <nav class="section-dots-nav" id="sectionDotsNav" aria-label="Section navigation dots"></nav>
-
   <!-- Bright Blue Circular Downward Next-Header Arrow -->
   <button type="button" class="next-section-btn" id="nextSectionBtn" aria-label="Scroll to next section" title="Jump to next section">
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1892,7 +1811,7 @@
       <a href="/articles.html" class="btn btn-primary">Browse All Articles</a>
     </section>
 
-    <!-- Official Release Countdown Box (GitHub Warning Flavor) -->
+    <!-- Official Release Countdown Box -->
     <section class="countdown-banner" aria-label="Official Release Countdown">
       <div class="countdown-banner__info">
         <div class="countdown-banner__top">
@@ -2074,7 +1993,7 @@
         <a href="/drivetrains/" class="status-card">
           <div class="status-card__top">
             <span class="status-card__title">Drivetrains</span>
-            <span class="badge badge-beta"><span class="status-dot"></span>BETA</span>
+            <span class="badge badge-beta">BETA</span>
           </div>
           <p class="status-card__desc">Chassis geometry, gear ratios, wheel layouts, and drivetrain optimization.</p>
         </a>
@@ -2086,14 +2005,14 @@
               <svg class="lock-icon" viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z"/>
               </svg>
-              <span class="badge badge-idle"><span class="status-dot"></span>IDLE</span>
+              <span class="badge badge-idle">IDLE</span>
             </div>
           </div>
           <p class="status-card__desc">Roller geometry, rubber band tensioning, flap spacing, and game element acquisition.</p>
         </div>
       </div>
 
-      <!-- Tip of the Day (GitHub Note Flavor Callout with "Tip of the Day" Header) -->
+      <!-- Tip of the Day -->
       <div class="tip-card" aria-label="Tip of the Day">
         <div class="tip-card__body">
           <div class="tip-card__header">
@@ -2429,27 +2348,12 @@
       });
     }
 
-    // Section Indicator Dots & Downward Next-Header Navigation
+    // Downward Next-Header Navigation (Side dots removed)
     (function initSectionNavigation() {
       const sections = Array.from(document.querySelectorAll('section[data-nav-section]'));
-      const dotsNav = document.getElementById('sectionDotsNav');
       const nextBtn = document.getElementById('nextSectionBtn');
 
-      if (!sections.length || !dotsNav) return;
-
-      const dotButtons = sections.map((sec, idx) => {
-        const label = sec.getAttribute('data-nav-section') || `Section ${idx + 1}`;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'section-dot-btn';
-        btn.setAttribute('aria-label', `Jump to ${label}`);
-        btn.setAttribute('title', label);
-        btn.addEventListener('click', () => {
-          sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-        dotsNav.appendChild(btn);
-        return btn;
-      });
+      if (!sections.length) return;
 
       let activeIndex = -1;
 
@@ -2469,10 +2373,6 @@
         }
 
         activeIndex = currentIdx;
-
-        dotButtons.forEach((btn, idx) => {
-          btn.classList.toggle('active', idx === activeIndex);
-        });
 
         if (nextBtn) {
           const atLastSection = activeIndex >= sections.length - 1 || atBottom;
