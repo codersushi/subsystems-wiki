@@ -18,6 +18,44 @@ jobs:
           repo = os.environ["REPO"]
           webhook_url = os.environ["DISCORD_WEBHOOK_URL"]
 
+          def format_tables(text):
+              lines = text.splitlines()
+              out = []
+              table_buf = []
+
+              def flush_table(buf):
+                  if not buf:
+                      return
+                  rows = []
+                  for row in buf:
+                      if re.match(r'^\|\s*:?-+.*\|\s*$', row.strip()):
+                          continue
+                      cells = [c.strip().strip('`') for c in row.strip().strip('|').split('|')]
+                      rows.append(cells)
+                  if not rows:
+                      return
+                  col_count = max(len(r) for r in rows)
+                  for r in rows:
+                      r.extend([''] * (col_count - len(r)))
+                  widths = [max(len(r[i]) for r in rows) for i in range(col_count)]
+                  out.append("```")
+                  for idx, r in enumerate(rows):
+                      line = " | ".join(r[i].ljust(widths[i]) for i in range(col_count))
+                      out.append(line.rstrip())
+                      if idx == 0 and len(rows) > 1:
+                          out.append("-+-".join("-" * w for w in widths))
+                  out.append("```")
+
+              for line in lines:
+                  if re.match(r'^\s*\|.*\|\s*$', line):
+                      table_buf.append(line)
+                  else:
+                      flush_table(table_buf)
+                      table_buf = []
+                      out.append(line)
+              flush_table(table_buf)
+              return "\n".join(out)
+
           def clean_body(body):
               if not body:
                   return "No release notes provided.", None
@@ -28,13 +66,9 @@ jobs:
               body = re.sub(r'<[^>]+>', '', body)
               body = re.sub(r'!\[[^\]]*\]\([^)]*\)', '', body)
               body = re.sub(r'^>\s*\[!(\w+)\]\s*$', r'> **\1**', body, flags=re.MULTILINE)
+              body = re.sub(r'^>\s*$', '', body, flags=re.MULTILINE)
               body = re.sub(r'^---+\s*$', '', body, flags=re.MULTILINE)
-              body = re.sub(r'^\|\s*:?-+.*\|\s*$', '', body, flags=re.MULTILINE)
-
-              def clean_table_row(match):
-                  cells = [c.strip() for c in match.group(0).strip('|').split('|') if c.strip()]
-                  return "• " + " — ".join(cells) if cells else ""
-              body = re.sub(r'^\|.*\|\s*$', clean_table_row, body, flags=re.MULTILINE)
+              body = format_tables(body)
               body = re.sub(r'\n{3,}', '\n\n', body).strip()
 
               if len(body) > 4000:
@@ -50,23 +84,32 @@ jobs:
               releases = json.loads(resp.read().decode("utf-8"))
 
           for release in reversed(releases):
-              title = release.get("name") or release.get("tag_name")
+              tag = release.get("tag_name")
+              title = release.get("name") or tag
+              is_prerelease = release.get("prerelease", False)
+              color = 0xFFA500 if is_prerelease else 0x2EA043
+
               body, banner_url = clean_body(release.get("body"))
 
-              embed = {
+              embeds = []
+              if banner_url:
+                  embeds.append({
+                      "color": color,
+                      "image": {"url": banner_url},
+                  })
+
+              embeds.append({
                   "title": f"[{repo}] {title}",
                   "url": release.get("html_url"),
                   "description": body,
-                  "color": 0x2F81F7,
-                  "footer": {"text": f"Tag: {release.get('tag_name')}"},
+                  "color": color,
+                  "footer": {"text": f"Tag: {tag}"},
                   "timestamp": release.get("published_at"),
-              }
-              if banner_url:
-                  embed["image"] = {"url": banner_url}
+              })
 
               post_req = urllib.request.Request(
                   webhook_url,
-                  data=json.dumps({"embeds": [embed]}).encode("utf-8"),
+                  data=json.dumps({"embeds": embeds}).encode("utf-8"),
                   headers={"Content-Type": "application/json", "User-Agent": "GitHub-Actions"},
                   method="POST",
               )
