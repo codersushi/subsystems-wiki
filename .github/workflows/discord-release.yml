@@ -1,0 +1,48 @@
+name: Send Release to Discord
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post full release to Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+          TITLE: ${{ github.event.release.name }}
+          BODY: ${{ github.event.release.body }}
+          URL: ${{ github.event.release.html_url }}
+          PUBLISHED_AT: ${{ github.event.release.published_at }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request
+
+          title = os.environ["TITLE"] or os.environ["TAG"]
+          body = os.environ["BODY"] or "No release notes provided."
+          if len(body) > 4000:
+              body = body[:4000] + "\n\n... *(truncated — click the title to read more)*"
+
+          payload = {
+              "embeds": [{
+                  "title": f"[{os.environ['REPO']}] {title}",
+                  "url": os.environ["URL"],
+                  "description": body,
+                  "color": 0x2F81F7,
+                  "footer": {"text": f"Tag: {os.environ['TAG']}"},
+                  "timestamp": os.environ["PUBLISHED_AT"],
+              }]
+          }
+
+          req = urllib.request.Request(
+              os.environ["DISCORD_WEBHOOK_URL"],
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json", "User-Agent": "GitHub-Actions"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req) as resp:
+              print("Sent! Status:", resp.status)
+          EOF
