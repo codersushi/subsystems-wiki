@@ -61,13 +61,13 @@ jobs:
 
               body = re.sub(r'<[^>]+>', '', body)
               body = re.sub(r'!\[[^\]]*\]\([^)]*\)', '', body)
-              body = re.sub(r'^>\s*\[!(\w+)\]\s*$', r'**\1**', body, flags=re.MULTILINE)
+              body = re.sub(r'^>\s*\[!(\w+)\]\s*$', r'\n**\1**', body, flags=re.MULTILINE)
               body = re.sub(r'^\s*>\s?', '', body, flags=re.MULTILINE)
               body = re.sub(r'^---+\s*$', '', body, flags=re.MULTILINE)
               body = format_tables(body)
 
               body = "\n".join(line.rstrip() for line in body.splitlines())
-              body = re.sub(r'\n{2,}', '\n', body).strip()
+              body = re.sub(r'\n{3,}', '\n\n', body).strip()
 
               if len(body) > 4000:
                   body = body[:4000] + "\n... *(truncated)*"
