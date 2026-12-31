@@ -8,7 +8,7 @@ jobs:
   notify:
     runs-on: ubuntu-latest
     steps:
-      - name: Post full release to Discord
+      - name: Post clean release to Discord
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           REPO: ${{ github.repository }}
@@ -19,27 +19,54 @@ jobs:
           PUBLISHED_AT: ${{ github.event.release.published_at }}
         run: |
           python3 - <<'EOF'
-          import json, os, urllib.request
+          import json, os, re, urllib.request
 
           title = os.environ["TITLE"] or os.environ["TAG"]
           body = os.environ["BODY"] or "No release notes provided."
+
+          # 1. Grab the first <img src="..."> banner URL for the Discord embed image
+          img_match = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', body)
+          banner_url = img_match.group(1) if img_match else None
+
+          # 2. Remove HTML tags (like <img ... />)
+          body = re.sub(r'<[^>]+>', '', body)
+
+          # 3. Remove Markdown badge images (![alt](url))
+          body = re.sub(r'!\[[^\]]*\]\([^)]*\)', '', body)
+
+          # 4. Clean up GitHub alerts (> [!NOTE], > [!IMPORTANT], etc.)
+          body = re.sub(r'^>\s*\[!(\w+)\]\s*$', r'> **\1**', body, flags=re.MULTILINE)
+
+          # 5. Remove horizontal rules (---) and table separator lines (| :--- | :--- |)
+          body = re.sub(r'^---+\s*$', '', body, flags=re.MULTILINE)
+          body = re.sub(r'^\|\s*:?-+.*\|\s*$', '', body, flags=re.MULTILINE)
+
+          # 6. Turn remaining table rows into clean bullet points
+          def clean_table_row(match):
+              cells = [c.strip() for c in match.group(0).strip('|').split('|') if c.strip()]
+              return "• " + " — ".join(cells) if cells else ""
+          body = re.sub(r'^\|.*\|\s*$', clean_table_row, body, flags=re.MULTILINE)
+
+          # 7. Clean up extra blank lines
+          body = re.sub(r'\n{3,}', '\n\n', body).strip()
+
           if len(body) > 4000:
               body = body[:4000] + "\n\n... *(truncated — click the title to read more)*"
 
-          payload = {
-              "embeds": [{
-                  "title": f"[{os.environ['REPO']}] {title}",
-                  "url": os.environ["URL"],
-                  "description": body,
-                  "color": 0x2F81F7,
-                  "footer": {"text": f"Tag: {os.environ['TAG']}"},
-                  "timestamp": os.environ["PUBLISHED_AT"],
-              }]
+          embed = {
+              "title": f"[{os.environ['REPO']}] {title}",
+              "url": os.environ["URL"],
+              "description": body,
+              "color": 0x2F81F7,
+              "footer": {"text": f"Tag: {os.environ['TAG']}"},
+              "timestamp": os.environ["PUBLISHED_AT"],
           }
+          if banner_url:
+              embed["image"] = {"url": banner_url}
 
           req = urllib.request.Request(
               os.environ["DISCORD_WEBHOOK_URL"],
-              data=json.dumps(payload).encode("utf-8"),
+              data=json.dumps({"embeds": [embed]}).encode("utf-8"),
               headers={"Content-Type": "application/json", "User-Agent": "GitHub-Actions"},
               method="POST",
           )
