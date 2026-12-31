@@ -26,25 +26,21 @@ jobs:
               def flush_table(buf):
                   if not buf:
                       return
-                  rows = []
+                  data_rows = []
                   for row in buf:
                       if re.match(r'^\|\s*:?-+.*\|\s*$', row.strip()):
                           continue
-                      cells = [c.strip().strip('`') for c in row.strip().strip('|').split('|')]
-                      rows.append(cells)
-                  if not rows:
-                      return
-                  col_count = max(len(r) for r in rows)
-                  for r in rows:
-                      r.extend([''] * (col_count - len(r)))
-                  widths = [max(len(r[i]) for r in rows) for i in range(col_count)]
-                  out.append("```")
-                  for idx, r in enumerate(rows):
-                      line = " | ".join(r[i].ljust(widths[i]) for i in range(col_count))
-                      out.append(line.rstrip())
-                      if idx == 0 and len(rows) > 1:
-                          out.append("-+-".join("-" * w for w in widths))
-                  out.append("```")
+                      cells = [c.strip() for c in row.strip().strip('|').split('|') if c.strip()]
+                      if cells:
+                          data_rows.append(cells)
+                  if len(data_rows) > 1:
+                      data_rows = data_rows[1:]
+                  for cells in data_rows:
+                      if len(cells) >= 2:
+                          rest = " · ".join(cells[1:])
+                          out.append(f"• {cells[0]} — {rest}")
+                      else:
+                          out.append(f"• {cells[0]}")
 
               for line in lines:
                   if re.match(r'^\s*\|.*\|\s*$', line):
@@ -65,7 +61,20 @@ jobs:
 
               body = re.sub(r'<[^>]+>', '', body)
               body = re.sub(r'!\[[^\]]*\]\([^)]*\)', '', body)
-              body = re.sub(r'^>\s*\[!(\w+)\]\s*$', r'> **\1**', body, flags=re.MULTILINE)
+
+              def alert_replace(match):
+                  kind = match.group(1).upper()
+                  icons = {
+                      "IMPORTANT": "⚠️",
+                      "WARNING": "⚠️",
+                      "CAUTION": "🛑",
+                      "TIP": "💡",
+                      "NOTE": "ℹ️",
+                  }
+                  icon = icons.get(kind, "ℹ️")
+                  return f"> {icon} **{kind}**"
+              body = re.sub(r'^>\s*\[!(\w+)\]\s*$', alert_replace, body, flags=re.MULTILINE)
+
               body = re.sub(r'^>\s*$', '', body, flags=re.MULTILINE)
               body = re.sub(r'^---+\s*$', '', body, flags=re.MULTILINE)
               body = format_tables(body)
@@ -91,25 +100,23 @@ jobs:
 
               body, banner_url = clean_body(release.get("body"))
 
-              embeds = []
-              if banner_url:
-                  embeds.append({
+              payload = {
+                  "embeds": [{
+                      "title": f"[{repo}] {title}",
+                      "url": release.get("html_url"),
+                      "description": body,
                       "color": color,
-                      "image": {"url": banner_url},
-                  })
+                      "footer": {"text": f"Tag: {tag}"},
+                      "timestamp": release.get("published_at"),
+                  }]
+              }
 
-              embeds.append({
-                  "title": f"[{repo}] {title}",
-                  "url": release.get("html_url"),
-                  "description": body,
-                  "color": color,
-                  "footer": {"text": f"Tag: {tag}"},
-                  "timestamp": release.get("published_at"),
-              })
+              if banner_url:
+                  payload["content"] = banner_url
 
               post_req = urllib.request.Request(
                   webhook_url,
-                  data=json.dumps({"embeds": embeds}).encode("utf-8"),
+                  data=json.dumps(payload).encode("utf-8"),
                   headers={"Content-Type": "application/json", "User-Agent": "GitHub-Actions"},
                   method="POST",
               )
