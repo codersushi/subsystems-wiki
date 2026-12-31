@@ -20,44 +20,46 @@ jobs:
           PRERELEASE: ${{ github.event.release.prerelease }}
         run: |
           python3 - <<'EOF'
-          import json, os, re, urllib.request
+          import json, os, re, time, urllib.request
 
           repo = os.environ["REPO"]
           tag = os.environ["TAG"]
           title = os.environ["TITLE"] or tag
           body = os.environ["BODY"] or "No release notes provided."
+          url = os.environ["URL"]
+          webhook_url = os.environ["DISCORD_WEBHOOK_URL"]
           is_prerelease = os.environ.get("PRERELEASE", "false").lower() == "true"
 
-          # Orange for pre-release, green for full release
           color = 0xFFA500 if is_prerelease else 0x2EA043
 
-          # 1. Extract the first <img src="..."> banner URL
+          def post_discord(payload):
+              req = urllib.request.Request(
+                  webhook_url,
+                  data=json.dumps(payload).encode("utf-8"),
+                  headers={"Content-Type": "application/json", "User-Agent": "GitHub-Actions"},
+                  method="POST",
+              )
+              with urllib.request.urlopen(req) as resp:
+                  print("Sent! Status:", resp.status)
+
+          # 1. Extract banner image URL
           img_match = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', body)
           banner_url = img_match.group(1) if img_match else None
 
-          # 2. Remove HTML tags and Markdown badge images
+          # 2. Remove HTML tags and Markdown badges
           body = re.sub(r'<[^>]+>', '', body)
           body = re.sub(r'!\[[^\]]*\]\([^)]*\)', '', body)
 
-          # 3. Clean up GitHub alerts with subtle emojis
-          def alert_replace(match):
-              kind = match.group(1).upper()
-              icons = {
-                  "IMPORTANT": "⚠️",
-                  "WARNING": "⚠️",
-                  "CAUTION": "🛑",
-                  "TIP": "💡",
-                  "NOTE": "ℹ️",
-              }
-              icon = icons.get(kind, "ℹ️")
-              return f"> {icon} **{kind}**"
-          body = re.sub(r'^>\s*\[!(\w+)\]\s*$', alert_replace, body, flags=re.MULTILINE)
+          # 3. Clean GitHub alerts (no emojis, no blockquote gray bar)
+          body = re.sub(r'^>\s*\[!(\w+)\]\s*$', r'**\1**', body, flags=re.MULTILINE)
 
-          # 4. Remove empty blockquote lines and horizontal rules
-          body = re.sub(r'^>\s*$', '', body, flags=re.MULTILINE)
+          # 4. Strip all leading ">" blockquote markers so text isn't gray
+          body = re.sub(r'^\s*>\s?', '', body, flags=re.MULTILINE)
+
+          # 5. Remove horizontal rules
           body = re.sub(r'^---+\s*$', '', body, flags=re.MULTILINE)
 
-          # 5. Convert Markdown tables into clean bullet points (skips header & separator rows)
+          # 6. Convert Markdown tables to compact bullet points
           def format_tables(text):
               lines = text.splitlines()
               out = []
@@ -73,7 +75,6 @@ jobs:
                       cells = [c.strip() for c in row.strip().strip('|').split('|') if c.strip()]
                       if cells:
                           data_rows.append(cells)
-                  # Skip the first header row (e.g., Environment | Endpoint | ...)
                   if len(data_rows) > 1:
                       data_rows = data_rows[1:]
                   for cells in data_rows:
@@ -94,32 +95,39 @@ jobs:
               return "\n".join(out)
 
           body = format_tables(body)
-          body = re.sub(r'\n{3,}', '\n\n', body).strip()
+
+          # 7. Tighten spacing (remove extra blank lines)
+          body = "\n".join(line.rstrip() for line in body.splitlines())
+          body = re.sub(r'\n{2,}', '\n', body).strip()
 
           if len(body) > 4000:
-              body = body[:4000] + "\n\n... *(truncated — click the title to read more)*"
+              body = body[:4000] + "\n... *(truncated)*"
 
-          payload = {
+          # SEND 1: Banner image as its own embed (forces Discord to render it)
+          if banner_url:
+              post_discord({
+                  "embeds": [{
+                      "color": color,
+                      "image": {"url": banner_url},
+                  }]
+              })
+              time.sleep(0.5)
+
+          # SEND 2: Clean release notes embed
+          post_discord({
               "embeds": [{
                   "title": f"[{repo}] {title}",
-                  "url": os.environ["URL"],
+                  "url": url,
                   "description": body,
                   "color": color,
                   "footer": {"text": f"Tag: {tag}"},
                   "timestamp": os.environ["PUBLISHED_AT"],
               }]
-          }
+          })
+          time.sleep(0.5)
 
-          # Put banner in message content so it renders larger above the embed
-          if banner_url:
-              payload["content"] = banner_url
-
-          req = urllib.request.Request(
-              os.environ["DISCORD_WEBHOOK_URL"],
-              data=json.dumps(payload).encode("utf-8"),
-              headers={"Content-Type": "application/json", "User-Agent": "GitHub-Actions"},
-              method="POST",
-          )
-          with urllib.request.urlopen(req) as resp:
-              print("Sent! Status:", resp.status)
+          # SEND 3: Link to GitHub release
+          post_discord({
+              "content": f"Click [here]({url}) to view this release on GitHub."
+          })
           EOF
