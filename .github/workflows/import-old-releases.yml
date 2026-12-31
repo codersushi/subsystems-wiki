@@ -18,16 +18,6 @@ jobs:
           repo = os.environ["REPO"]
           webhook_url = os.environ["DISCORD_WEBHOOK_URL"]
 
-          def post_discord(payload):
-              req = urllib.request.Request(
-                  webhook_url,
-                  data=json.dumps(payload).encode("utf-8"),
-                  headers={"Content-Type": "application/json", "User-Agent": "GitHub-Actions"},
-                  method="POST",
-              )
-              with urllib.request.urlopen(req) as resp:
-                  print("Sent! Status:", resp.status)
-
           def format_tables(text):
               lines = text.splitlines()
               out = []
@@ -100,29 +90,39 @@ jobs:
 
               body, banner_url = clean_body(release.get("body"))
 
+              embeds = []
               if banner_url:
-                  post_discord({
-                      "embeds": [{
-                          "color": color,
-                          "image": {"url": banner_url},
-                      }]
-                  })
-                  time.sleep(0.5)
-
-              post_discord({
-                  "embeds": [{
-                      "title": f"[{repo}] {title}",
-                      "url": url,
-                      "description": body,
+                  embeds.append({
                       "color": color,
-                      "footer": {"text": f"Tag: {tag}"},
-                      "timestamp": release.get("published_at"),
-                  }]
-              })
-              time.sleep(0.5)
+                      "image": {"url": banner_url},
+                  })
 
-              post_discord({
-                  "content": f"Click [here]({url}) to view this release on GitHub."
+              embeds.append({
+                  "title": f"[{repo}] {title}",
+                  "url": url,
+                  "description": body,
+                  "color": color,
+                  "footer": {"text": f"Tag: {tag}"},
+                  "timestamp": release.get("published_at"),
               })
+
+              embeds.append({
+                  "description": f"Click [here]({url}) to view this release on GitHub.",
+                  "color": color,
+              })
+
+              payload = {
+                  "username": f"GitHub Releases • {tag}",
+                  "embeds": embeds,
+              }
+
+              post_req = urllib.request.Request(
+                  webhook_url,
+                  data=json.dumps(payload).encode("utf-8"),
+                  headers={"Content-Type": "application/json", "User-Agent": "GitHub-Actions"},
+                  method="POST",
+              )
+              with urllib.request.urlopen(post_req) as post_resp:
+                  print(f"Posted: {title} (Status {post_resp.status})")
               time.sleep(1.5)
           EOF
