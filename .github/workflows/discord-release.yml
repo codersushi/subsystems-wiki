@@ -17,56 +17,102 @@ jobs:
           BODY: ${{ github.event.release.body }}
           URL: ${{ github.event.release.html_url }}
           PUBLISHED_AT: ${{ github.event.release.published_at }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
         run: |
           python3 - <<'EOF'
           import json, os, re, urllib.request
 
-          title = os.environ["TITLE"] or os.environ["TAG"]
+          repo = os.environ["REPO"]
+          tag = os.environ["TAG"]
+          title = os.environ["TITLE"] or tag
           body = os.environ["BODY"] or "No release notes provided."
+          is_prerelease = os.environ.get("PRERELEASE", "false").lower() == "true"
 
-          # 1. Grab the first <img src="..."> banner URL for the Discord embed image
+          # Orange for pre-release, green for full release
+          color = 0xFFA500 if is_prerelease else 0x2EA043
+
+          # 1. Extract the first <img src="..."> banner URL
           img_match = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', body)
           banner_url = img_match.group(1) if img_match else None
 
-          # 2. Remove HTML tags (like <img ... />)
+          # 2. Remove HTML tags and Markdown badge images
           body = re.sub(r'<[^>]+>', '', body)
-
-          # 3. Remove Markdown badge images (![alt](url))
           body = re.sub(r'!\[[^\]]*\]\([^)]*\)', '', body)
 
-          # 4. Clean up GitHub alerts (> [!NOTE], > [!IMPORTANT], etc.)
+          # 3. Clean up GitHub alerts (> [!NOTE], > [!IMPORTANT])
           body = re.sub(r'^>\s*\[!(\w+)\]\s*$', r'> **\1**', body, flags=re.MULTILINE)
 
-          # 5. Remove horizontal rules (---) and table separator lines (| :--- | :--- |)
+          # 4. Remove empty blockquote lines (fixes stray ">" triangles)
+          body = re.sub(r'^>\s*$', '', body, flags=re.MULTILINE)
+
+          # 5. Remove horizontal rules (---)
           body = re.sub(r'^---+\s*$', '', body, flags=re.MULTILINE)
-          body = re.sub(r'^\|\s*:?-+.*\|\s*$', '', body, flags=re.MULTILINE)
 
-          # 6. Turn remaining table rows into clean bullet points
-          def clean_table_row(match):
-              cells = [c.strip() for c in match.group(0).strip('|').split('|') if c.strip()]
-              return "• " + " — ".join(cells) if cells else ""
-          body = re.sub(r'^\|.*\|\s*$', clean_table_row, body, flags=re.MULTILINE)
+          # 6. Convert Markdown tables into aligned code-block tables
+          def format_tables(text):
+              lines = text.splitlines()
+              out = []
+              table_buf = []
 
-          # 7. Clean up extra blank lines
+              def flush_table(buf):
+                  if not buf:
+                      return
+                  rows = []
+                  for row in buf:
+                      if re.match(r'^\|\s*:?-+.*\|\s*$', row.strip()):
+                          continue
+                      cells = [c.strip().strip('`') for c in row.strip().strip('|').split('|')]
+                      rows.append(cells)
+                  if not rows:
+                      return
+                  col_count = max(len(r) for r in rows)
+                  for r in rows:
+                      r.extend([''] * (col_count - len(r)))
+                  widths = [max(len(r[i]) for r in rows) for i in range(col_count)]
+                  out.append("```")
+                  for idx, r in enumerate(rows):
+                      line = " | ".join(r[i].ljust(widths[i]) for i in range(col_count))
+                      out.append(line.rstrip())
+                      if idx == 0 and len(rows) > 1:
+                          out.append("-+-".join("-" * w for w in widths))
+                  out.append("```")
+
+              for line in lines:
+                  if re.match(r'^\s*\|.*\|\s*$', line):
+                      table_buf.append(line)
+                  else:
+                      flush_table(table_buf)
+                      table_buf = []
+                      out.append(line)
+              flush_table(table_buf)
+              return "\n".join(out)
+
+          body = format_tables(body)
           body = re.sub(r'\n{3,}', '\n\n', body).strip()
 
           if len(body) > 4000:
               body = body[:4000] + "\n\n... *(truncated — click the title to read more)*"
 
-          embed = {
-              "title": f"[{os.environ['REPO']}] {title}",
+          # Build embeds (banner embed first so image appears at the top)
+          embeds = []
+          if banner_url:
+              embeds.append({
+                  "color": color,
+                  "image": {"url": banner_url},
+              })
+
+          embeds.append({
+              "title": f"[{repo}] {title}",
               "url": os.environ["URL"],
               "description": body,
-              "color": 0x2F81F7,
-              "footer": {"text": f"Tag: {os.environ['TAG']}"},
+              "color": color,
+              "footer": {"text": f"Tag: {tag}"},
               "timestamp": os.environ["PUBLISHED_AT"],
-          }
-          if banner_url:
-              embed["image"] = {"url": banner_url}
+          })
 
           req = urllib.request.Request(
               os.environ["DISCORD_WEBHOOK_URL"],
-              data=json.dumps({"embeds": [embed]}).encode("utf-8"),
+              data=json.dumps({"embeds": embeds}).encode("utf-8"),
               headers={"Content-Type": "application/json", "User-Agent": "GitHub-Actions"},
               method="POST",
           )
