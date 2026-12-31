@@ -20,7 +20,7 @@ jobs:
           PRERELEASE: ${{ github.event.release.prerelease }}
         run: |
           python3 - <<'EOF'
-          import json, os, re, time, urllib.request
+          import json, os, re, urllib.request
 
           repo = os.environ["REPO"]
           tag = os.environ["TAG"]
@@ -31,16 +31,6 @@ jobs:
           is_prerelease = os.environ.get("PRERELEASE", "false").lower() == "true"
 
           color = 0xFFA500 if is_prerelease else 0x2EA043
-
-          def post_discord(payload):
-              req = urllib.request.Request(
-                  webhook_url,
-                  data=json.dumps(payload).encode("utf-8"),
-                  headers={"Content-Type": "application/json", "User-Agent": "GitHub-Actions"},
-                  method="POST",
-              )
-              with urllib.request.urlopen(req) as resp:
-                  print("Sent! Status:", resp.status)
 
           # 1. Extract banner image URL
           img_match = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', body)
@@ -53,7 +43,7 @@ jobs:
           # 3. Clean GitHub alerts (no emojis, no blockquote gray bar)
           body = re.sub(r'^>\s*\[!(\w+)\]\s*$', r'**\1**', body, flags=re.MULTILINE)
 
-          # 4. Strip all leading ">" blockquote markers so text isn't gray
+          # 4. Strip all leading ">" blockquote markers
           body = re.sub(r'^\s*>\s?', '', body, flags=re.MULTILINE)
 
           # 5. Remove horizontal rules
@@ -96,38 +86,46 @@ jobs:
 
           body = format_tables(body)
 
-          # 7. Tighten spacing (remove extra blank lines)
+          # 7. Tighten spacing
           body = "\n".join(line.rstrip() for line in body.splitlines())
           body = re.sub(r'\n{2,}', '\n', body).strip()
 
           if len(body) > 4000:
               body = body[:4000] + "\n... *(truncated)*"
 
-          # SEND 1: Banner image as its own embed (forces Discord to render it)
+          # All 3 boxes bundled into ONE Discord message
+          embeds = []
           if banner_url:
-              post_discord({
-                  "embeds": [{
-                      "color": color,
-                      "image": {"url": banner_url},
-                  }]
-              })
-              time.sleep(0.5)
-
-          # SEND 2: Clean release notes embed
-          post_discord({
-              "embeds": [{
-                  "title": f"[{repo}] {title}",
-                  "url": url,
-                  "description": body,
+              embeds.append({
                   "color": color,
-                  "footer": {"text": f"Tag: {tag}"},
-                  "timestamp": os.environ["PUBLISHED_AT"],
-              }]
-          })
-          time.sleep(0.5)
+                  "image": {"url": banner_url},
+              })
 
-          # SEND 3: Link to GitHub release
-          post_discord({
-              "content": f"Click [here]({url}) to view this release on GitHub."
+          embeds.append({
+              "title": f"[{repo}] {title}",
+              "url": url,
+              "description": body,
+              "color": color,
+              "footer": {"text": f"Tag: {tag}"},
+              "timestamp": os.environ["PUBLISHED_AT"],
           })
+
+          embeds.append({
+              "description": f"Click [here]({url}) to view this release on GitHub.",
+              "color": color,
+          })
+
+          payload = {
+              "username": f"GitHub Releases • {tag}",
+              "embeds": embeds,
+          }
+
+          req = urllib.request.Request(
+              webhook_url,
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json", "User-Agent": "GitHub-Actions"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req) as resp:
+              print("Sent! Status:", resp.status)
           EOF
