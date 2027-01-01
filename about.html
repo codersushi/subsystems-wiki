@@ -772,6 +772,97 @@
       line-height: 1.5;
     }
 
+    /* Timeline Grid */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 760px) {
+      .timeline-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .timeline-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .timeline-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-hover);
+    }
+
+    .timeline-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .timeline-date {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .timeline-badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .timeline-badge--done {
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.42);
+    }
+
+    .timeline-badge--next {
+      color: #a5b4fc;
+      background: rgba(82, 108, 254, 0.16);
+      border: 1px solid rgba(82, 108, 254, 0.45);
+    }
+
+    [data-theme="light"] .timeline-badge--done {
+      color: #15803d;
+      background: #dcfce7;
+      border-color: #86efac;
+    }
+
+    [data-theme="light"] .timeline-badge--next {
+      color: #4338ca;
+      background: #e0e7ff;
+      border-color: #a5b4fc;
+    }
+
+    .timeline-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .timeline-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
     /* Credentials Grid */
     .credentials-grid {
       display: grid;
@@ -1145,6 +1236,42 @@
         <div class="info-card info-card--accent">
           <h3>Community Attribution</h3>
           <p>Whenever we reference a team, builder, or CAD designer's work, we make sure they get proper credit right on the article page.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="section" data-nav-section="Timeline" aria-labelledby="timeline-heading">
+      <div class="section-header">
+        <h2 id="timeline-heading">Where We Are</h2>
+      </div>
+
+      <div class="timeline-grid">
+        <div class="timeline-card">
+          <div class="timeline-card__top">
+            <span class="timeline-date">October 2026</span>
+            <span class="timeline-badge timeline-badge--done">Done</span>
+          </div>
+          <h3>Gauging Interest</h3>
+          <p>We reached out across robotics forums, Discord servers, and community spaces and discovered that most teams were struggling to find clear, reliable VEX IQ engineering information.</p>
+        </div>
+
+        <div class="timeline-card">
+          <div class="timeline-card__top">
+            <span class="timeline-date">December 2026</span>
+            <span class="timeline-badge timeline-badge--done">Done</span>
+          </div>
+          <h3>Homepage + Community</h3>
+          <p>Launched the Subsystems Alliance and finished the core Subsystems Wiki homepage, giving teams a central hub they can bookmark and share as a new engineering resource.</p>
+        </div>
+
+        <div class="timeline-card">
+          <div class="timeline-card__top">
+            <span class="timeline-date">May – June 2027</span>
+            <span class="timeline-badge timeline-badge--next">Next</span>
+          </div>
+          <h3>Planned Wiki Release</h3>
+          <p>Have the most common subsystem articles finished and ready before the start of the next competition season so teams can put them to use right away.</p>
         </div>
       </div>
     </section>
