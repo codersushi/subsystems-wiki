@@ -6,6 +6,8 @@
   <title>Contributing | Subsystems Wiki</title>
   <meta name="description" content="Learn how to suggest subsystems, report errors, and submit VEX IQ engineering guides to Subsystems Wiki." />
   <link rel="icon" type="image/svg+xml" href="/drivetrains/assets/favicon.svg" />
+  <meta property="og:site_name" content="Subsystems Wiki" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
   <link rel="prefetch" href="index.html">
   <link rel="prefetch" href="about.html">
   <link rel="prefetch" href="articles.html">
@@ -13,6 +15,13 @@
   <script>
     (function () {
       try {
+        if ('scrollRestoration' in history) {
+          history.scrollRestoration = 'manual';
+        }
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        window.scrollTo(0, 0);
         var saved = localStorage.getItem('subwiki-theme') || 'dark';
         document.documentElement.setAttribute('data-theme', saved);
       } catch (e) {}
@@ -21,7 +30,7 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -151,8 +160,10 @@
     }
 
     .loader-splash-text {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
       color: var(--text-muted);
       animation: loaderPulse 1.4s ease-in-out infinite;
     }
@@ -239,66 +250,7 @@
       opacity: 0.8;
     }
 
-    /* Right-Center Section Indicator Dots (from index (3).html) */
-    .section-dots-nav {
-      position: fixed;
-      right: 1rem;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 90;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.45rem 0.35rem;
-      background: rgba(26, 29, 36, 0.72);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-    }
-
-    [data-theme="light"] .section-dots-nav {
-      background: rgba(255, 255, 255, 0.85);
-    }
-
-    .section-dot-btn {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      border: none;
-      padding: 0;
-      background-color: var(--text-muted);
-      opacity: 0.48;
-      cursor: pointer;
-      transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
-    }
-
-    .section-dot-btn:hover {
-      opacity: 0.85;
-      transform: scale(1.25);
-    }
-
-    .section-dot-btn.active {
-      background-color: #ffffff;
-      opacity: 1;
-      transform: scale(1.45);
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
-    }
-
-    [data-theme="light"] .section-dot-btn.active {
-      background-color: var(--primary);
-      box-shadow: 0 0 6px rgba(64, 81, 181, 0.35);
-    }
-
-    @media (max-width: 760px) {
-      .section-dots-nav {
-        right: 0.5rem;
-        gap: 0.5rem;
-        padding: 0.4rem 0.28rem;
-      }
-    }
-
-    /* Bright Blue Circular Downward Next-Header Button (from index (3).html) */
+    /* Bright Blue Circular Downward Next-Header Button */
     .next-section-btn {
       position: fixed;
       bottom: 1.25rem;
@@ -664,7 +616,7 @@
       gap: 0.55rem;
       color: inherit;
       text-decoration: none;
-      transition: background-color 0.16s ease, border-color 0.16s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
     }
 
     a.info-card:hover {
@@ -672,24 +624,25 @@
       border-color: var(--border-hover);
     }
 
-    /* Darker, readable blue accent cards */
+    /* Matched to Drivetrains Card Design & Colors */
     .info-card--accent {
-      background: rgba(59, 130, 246, 0.14);
-      border: 1px solid rgba(59, 130, 246, 0.38);
-      color: var(--text);
+      background-color: #1f2433;
+      border: 1px solid #4051b5;
+      color: #eceff4;
     }
 
     a.info-card--accent:hover {
-      background: rgba(59, 130, 246, 0.22);
-      border-color: rgba(59, 130, 246, 0.58);
+      background-color: #262d40;
+      border-color: #526cfe;
+      transform: translateY(-2px);
     }
 
     .info-card.info-card--accent h3 {
-      color: #ffffff;
+      color: #eceff4;
     }
 
     .info-card.info-card--accent p {
-      color: rgba(236, 239, 244, 0.85);
+      color: #98a2b3;
     }
 
     [data-theme="light"] .info-card.info-card--accent h3 {
@@ -697,17 +650,18 @@
     }
 
     [data-theme="light"] .info-card.info-card--accent p {
-      color: #334155;
+      color: #4b5563;
     }
 
     [data-theme="light"] .info-card--accent {
-      background: #e6f0ff;
-      border-color: #99c2ff;
+      background-color: #eef2ff;
+      border-color: #6366f1;
+      color: #181b22;
     }
 
     [data-theme="light"] a.info-card--accent:hover {
-      background: #d6e6ff;
-      border-color: #6ea8fe;
+      background-color: #e0e7ff;
+      border-color: #4f46e5;
     }
 
     .info-card--disabled {
@@ -731,7 +685,7 @@
     }
 
     .badge-orange {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 0.68rem;
       font-weight: 600;
       color: #fdba74;
@@ -743,7 +697,7 @@
     }
 
     .badge-green {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 0.68rem;
       font-weight: 600;
       color: #86efac;
@@ -767,7 +721,7 @@
     }
 
     .badge-wip {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 0.68rem;
       font-weight: 700;
       color: #98a2b3;
@@ -812,7 +766,7 @@
     }
 
     .step-num {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 0.72rem;
       font-weight: 700;
       color: var(--tip-title);
@@ -836,7 +790,7 @@
 
     /* Inline code block (matches Overview release-blurb code format) */
     .inline-code {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 0.8rem;
       font-weight: 600;
       background-color: #161822;
@@ -938,6 +892,19 @@
       color: var(--text-muted);
       font-size: 0.84rem;
     }
+
+    /* Brighten all clickable elements by 15% on hover */
+    a,
+    button,
+    summary {
+      transition: filter 0.15s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.15s ease, transform 0.16s ease;
+    }
+
+    a:hover,
+    button:hover,
+    summary:hover {
+      filter: brightness(1.15);
+    }
   </style>
 </head>
 <body class="is-loading">
@@ -964,10 +931,7 @@
     <div class="custom-scrollbar-thumb" id="customScrollbarThumb"></div>
   </div>
 
-  <!-- Right-Center Section Indicator Dots (exact match to index (3).html) -->
-  <nav class="section-dots-nav" id="sectionDotsNav" aria-label="Section navigation dots"></nav>
-
-  <!-- Bright Blue Circular Downward Next-Header Arrow (exact match to index (3).html) -->
+  <!-- Bright Blue Circular Downward Next-Header Arrow -->
   <button type="button" class="next-section-btn" id="nextSectionBtn" aria-label="Scroll to next section" title="Jump to next section">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M12 5v14M6 13l6 6 6-6" />
@@ -1153,6 +1117,26 @@
   </footer>
 
   <script>
+    // Instantly reset scroll position to top behind the loading screen
+    function resetScrollToTop() {
+      try {
+        if ('scrollRestoration' in history) {
+          history.scrollRestoration = 'manual';
+        }
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      } catch (e) {
+        try { window.scrollTo(0, 0); } catch (err) {}
+      }
+    }
+
+    resetScrollToTop();
+    window.addEventListener('DOMContentLoaded', resetScrollToTop);
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) resetScrollToTop();
+    });
+
     // Custom Loading Screen: plays on fresh tab open, reload, or ?maintenance
     (function initPageLoader() {
       const loader = document.getElementById('pageLoader');
@@ -1187,13 +1171,25 @@
         return;
       }
 
-      window.addEventListener('load', () => {
+      let finished = false;
+
+      const maintenanceTimer = setTimeout(() => {
+        if (finished || !document.body.contains(loader)) return;
+        showMaintenanceScreen();
+      }, 5000);
+
+      setTimeout(() => {
+        finished = true;
+        clearTimeout(maintenanceTimer);
+        resetScrollToTop();
+        loader.classList.add('is-hidden');
+        document.body.classList.remove('is-loading');
+        requestAnimationFrame(resetScrollToTop);
         setTimeout(() => {
-          loader.classList.add('is-hidden');
-          document.body.classList.remove('is-loading');
-          setTimeout(() => loader.remove(), 400);
-        }, 250);
-      });
+          loader.remove();
+          resetScrollToTop();
+        }, 300);
+      }, 1200);
     })();
 
     // Left / Right Arrow Keys Cycle Through Top Navigation Tabs
@@ -1283,27 +1279,12 @@
       applyTheme(next);
     });
 
-    // Section Indicator Dots & Downward Next-Header Navigation (from index (3).html)
+    // Downward Next-Header Navigation (Side dots removed)
     (function initSectionNavigation() {
       const sections = Array.from(document.querySelectorAll('section[data-nav-section]'));
-      const dotsNav = document.getElementById('sectionDotsNav');
       const nextBtn = document.getElementById('nextSectionBtn');
 
-      if (!sections.length || !dotsNav) return;
-
-      const dotButtons = sections.map((sec, idx) => {
-        const label = sec.getAttribute('data-nav-section') || `Section ${idx + 1}`;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'section-dot-btn';
-        btn.setAttribute('aria-label', `Jump to ${label}`);
-        btn.setAttribute('title', label);
-        btn.addEventListener('click', () => {
-          sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-        dotsNav.appendChild(btn);
-        return btn;
-      });
+      if (!sections.length) return;
 
       let activeIndex = -1;
 
@@ -1323,10 +1304,6 @@
         }
 
         activeIndex = currentIdx;
-
-        dotButtons.forEach((btn, idx) => {
-          btn.classList.toggle('active', idx === activeIndex);
-        });
 
         if (nextBtn) {
           const atLastSection = activeIndex >= sections.length - 1 || atBottom;
