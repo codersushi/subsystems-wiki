@@ -31,7 +31,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -153,10 +153,10 @@
     }
 
     .loader-splash-text {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 0.9rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.88rem;
       font-weight: 600;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
       color: var(--text-muted);
       animation: loaderPulse 1.4s ease-in-out infinite;
     }
@@ -360,21 +360,21 @@
       max-width: 960px;
       width: 100%;
       margin: 0 auto;
-      padding: 3rem 1.25rem 3.5rem;
+      padding: 2rem 1.25rem 2.25rem;
       flex: 1;
     }
 
     /* Page Hero / Header */
     .contact-hero {
-      margin-bottom: 2.25rem;
+      margin-bottom: 1.5rem;
     }
 
     .contact-hero h1 {
-      font-size: clamp(2.2rem, 4.5vw, 3rem);
+      font-size: clamp(2.1rem, 4.4vw, 2.85rem);
       font-weight: 800;
       letter-spacing: -0.035em;
       line-height: 1.1;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.65rem;
       color: var(--text);
     }
 
@@ -387,18 +387,18 @@
     }
 
     .contact-hero p {
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: var(--text-muted);
-      line-height: 1.65;
+      line-height: 1.6;
       max-width: 640px;
     }
 
     /* Two-column layout for Email + Follow Us */
     .contact-grid {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 1.5rem;
-      margin-bottom: 2.25rem;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+      margin-bottom: 1.5rem;
     }
 
     @media (max-width: 720px) {
@@ -409,7 +409,7 @@
 
     /* Sections */
     .section {
-      margin-bottom: 2.25rem;
+      margin-bottom: 1.5rem;
     }
 
     .contact-grid .section {
@@ -417,29 +417,30 @@
     }
 
     .section-header {
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.65rem;
     }
 
     .section-header h2 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text);
     }
 
-    /* Clickable Email Box */
+    /* Clickable Email Box (no blurb text) */
     .email-card {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      justify-content: center;
+      gap: 0.85rem;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.35rem 1.45rem;
+      padding: 1.15rem 1.35rem;
       text-decoration: none;
       color: inherit;
       cursor: pointer;
-      height: calc(100% - 2.3rem);
+      height: calc(100% - 2.15rem);
       transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
     }
 
@@ -450,8 +451,8 @@
     }
 
     .email-icon-wrap {
-      width: 48px;
-      height: 48px;
+      width: 42px;
+      height: 42px;
       border-radius: 10px;
       background: rgba(82, 108, 254, 0.18);
       border: 1px solid rgba(124, 144, 255, 0.45);
@@ -469,27 +470,15 @@
     }
 
     .email-icon-wrap svg {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       fill: currentColor;
     }
 
-    .email-addresses {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-
     .email-title {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--text);
-    }
-
-    .email-sub {
-      font-size: 0.87rem;
-      color: var(--text-muted);
-      line-height: 1.45;
     }
 
     /* Follow Us Card */
@@ -497,12 +486,11 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.35rem 1.45rem;
+      padding: 1.15rem 1.35rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 0.8rem;
-      height: calc(100% - 2.3rem);
+      height: calc(100% - 2.15rem);
     }
 
     .social-actions {
@@ -518,7 +506,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.6rem;
-      padding: 0.78rem 1.15rem;
+      padding: 0.72rem 1.15rem;
       border-radius: 9px;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 700;
@@ -553,7 +541,7 @@
       color: #ffffff;
     }
 
-    /* Topics Grid (fills space cleanly) */
+    /* Topics Grid */
     .topics-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -570,10 +558,10 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.25rem 1.3rem;
+      padding: 1.1rem 1.2rem;
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      gap: 0.35rem;
       transition: background-color 0.16s ease, border-color 0.16s ease;
     }
 
@@ -594,48 +582,75 @@
       line-height: 1.5;
     }
 
-    /* Response Note Banner */
-    .note-card {
+    /* CTA Footer Strip (matching screenshot style) */
+    .cta-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
       border-radius: 12px;
-      padding: 1.15rem 1.35rem;
+      padding: 1.25rem 1.4rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem 1.5rem;
+      gap: 1rem;
     }
 
-    .note-card strong {
-      color: var(--text);
+    .cta-card h3 {
+      font-size: 1.05rem;
       font-weight: 700;
+      margin-bottom: 0.2rem;
+      color: var(--text);
     }
 
-    .note-card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    .note-link {
+    .cta-card p {
       font-size: 0.88rem;
-      font-weight: 600;
-      color: #60a5fa;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      white-space: nowrap;
+      color: var(--text-muted);
     }
 
-    [data-theme="light"] .note-link {
-      color: #2563eb;
+    .cta-actions {
+      display: inline-flex;
+      flex-shrink: 0;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.58rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #6179ff;
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-hover);
     }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 1.35rem 1.25rem;
+      padding: 1.2rem 1.25rem;
       text-align: center;
       color: var(--text-muted);
       font-size: 0.84rem;
@@ -745,10 +760,7 @@
               <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
             </svg>
           </div>
-          <div class="email-addresses">
-            <span class="email-title">Send Email</span>
-            <span class="email-sub">Opens Gmail with both maintainers already added.</span>
-          </div>
+          <span class="email-title">Send Email</span>
         </a>
       </section>
 
@@ -811,13 +823,16 @@
       </div>
     </section>
 
-    <!-- Response Note -->
+    <!-- Student-run team CTA card (formatted like your screenshot) -->
     <section class="section" aria-label="Response time note">
-      <div class="note-card">
-        <p>
-          <strong>Student-run team:</strong> We usually reply fastest on Discord, and check emails as often as we can between school and robotics meetings.
-        </p>
-        <a href="/contributing.html" class="note-link">Read the Contributing Guide &rarr;</a>
+      <div class="cta-card">
+        <div>
+          <h3>Student-run team</h3>
+          <p>We usually reply fastest on Discord, and check emails as often as we can between school and robotics meetings.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="/contributing.html" class="btn btn-primary">Contribute</a>
+        </div>
       </div>
     </section>
 
