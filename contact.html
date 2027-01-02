@@ -70,6 +70,7 @@
       padding: 0;
     }
 
+    /* Hide native scrollbar so only the custom overlay scrollbar renders */
     html {
       scroll-behavior: smooth;
       scrollbar-width: none;
@@ -106,18 +107,14 @@
     .page-loader {
       position: fixed;
       inset: 0;
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 28px 28px;
+      background: var(--bg);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1.15rem;
+      gap: 1.1rem;
       z-index: 9999;
-      transition: opacity 0.28s ease, visibility 0.28s ease;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
     }
 
     .page-loader.is-hidden {
@@ -170,7 +167,7 @@
       50% { opacity: 1; }
     }
 
-    /* Header */
+    /* Condensed Single-Bar Header */
     .md-header {
       background-color: var(--header-bg);
       color: var(--header-text);
@@ -330,6 +327,12 @@
       text-decoration: none;
       font-size: 0.92rem;
       font-weight: 500;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mobile-nav__link:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
     }
 
     .mobile-nav__link.active {
@@ -355,29 +358,26 @@
       }
     }
 
-    /* Main Container */
+    /* Main Container (matched to articles.html) */
     .container {
-      max-width: 960px;
+      max-width: 1020px;
       width: 100%;
       margin: 0 auto;
-      padding: 3rem 1.25rem 3rem;
+      padding: 2rem 1.25rem 1.75rem;
       flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
     }
 
-    /* Page Hero / Header */
+    /* Page Header (matched to articles.html) */
     .contact-hero {
-      margin-bottom: 2.25rem;
+      margin-bottom: 1.5rem;
     }
 
     .contact-hero h1 {
-      font-size: clamp(2.1rem, 4.4vw, 2.85rem);
+      font-size: clamp(1.85rem, 3.6vw, 2.35rem);
       font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.1;
-      margin-bottom: 0.65rem;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.55rem;
       color: var(--text);
     }
 
@@ -386,10 +386,9 @@
     }
 
     .contact-hero p {
-      font-size: 1rem;
+      font-size: 1.05rem;
       color: var(--text-muted);
-      line-height: 1.6;
-      max-width: 640px;
+      max-width: 660px;
     }
 
     /* Two-column layout for Email + Follow Us */
@@ -397,7 +396,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1.25rem;
-      margin-bottom: 2.25rem;
+      margin-bottom: 2rem;
     }
 
     @media (max-width: 720px) {
@@ -408,7 +407,7 @@
 
     /* Sections */
     .section {
-      margin-bottom: 2.25rem;
+      margin-bottom: 2rem;
     }
 
     .section:last-child {
@@ -424,13 +423,13 @@
     }
 
     .section-header h2 {
-      font-size: 1.2rem;
+      font-size: 1.3rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text);
     }
 
-    /* Clickable Email Box (no blurb text) */
+    /* Clickable Email Box (hover matched to articles.html) */
     .email-card {
       display: flex;
       align-items: center;
@@ -444,13 +443,12 @@
       color: inherit;
       cursor: pointer;
       height: calc(100% - 2.25rem);
-      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.15s ease, filter 0.15s ease;
     }
 
     .email-card:hover {
       background: var(--bg-card-hover);
-      border-color: var(--accent);
-      transform: translateY(-2px);
+      border-color: var(--border-hover);
     }
 
     .email-icon-wrap {
@@ -517,12 +515,7 @@
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: transform 0.16s ease, filter 0.15s ease;
-    }
-
-    .btn-social:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.12);
+      transition: background-color 0.16s ease, border-color 0.16s ease, filter 0.15s ease;
     }
 
     .btn-social svg {
@@ -589,8 +582,8 @@
     .cta-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.35rem 1.5rem;
+      border-radius: 10px;
+      padding: 1.15rem 1.4rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -601,7 +594,7 @@
     .cta-card h3 {
       font-size: 1.05rem;
       font-weight: 700;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.2rem;
       color: var(--text);
     }
 
@@ -621,13 +614,13 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.62rem 1.15rem;
+      padding: 0.58rem 1.1rem;
       border-radius: 8px;
       font-weight: 600;
       font-size: 0.88rem;
       text-decoration: none;
       cursor: pointer;
-      transition: background-color 0.16s ease, border-color 0.16s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, filter 0.15s ease;
     }
 
     .btn-primary {
@@ -639,36 +632,27 @@
       background: #6179ff;
     }
 
-    .btn-secondary {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    .btn-secondary:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--border-hover);
-    }
-
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 1.2rem 1.25rem;
+      padding: 1.35rem 1.25rem;
       text-align: center;
       color: var(--text-muted);
       font-size: 0.84rem;
       margin-top: auto;
     }
 
-    /* Brighten clickable elements on hover */
+    /* Brighten all clickable elements by 15% on hover (matched to articles.html) */
     a,
-    button {
+    button,
+    summary {
       transition: filter 0.15s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.15s ease, transform 0.16s ease;
     }
 
     a:hover,
-    button:hover {
-      filter: brightness(1.12);
+    button:hover,
+    summary:hover {
+      filter: brightness(1.15);
     }
   </style>
 </head>
@@ -962,4 +946,3 @@
   </script>
 </body>
 </html>
-```[cite: 10, 11]
