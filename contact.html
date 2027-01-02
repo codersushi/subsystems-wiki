@@ -167,6 +167,49 @@
       50% { opacity: 1; }
     }
 
+    /* Custom Overlay Scrollbar strictly below the 58px header */
+    .custom-scrollbar {
+      position: fixed;
+      top: calc(58px + 12px);
+      bottom: 12px;
+      right: 4px;
+      width: 8px;
+      z-index: 999;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .custom-scrollbar.is-visible {
+      opacity: 1;
+    }
+
+    .custom-scrollbar-thumb {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      border-radius: 999px;
+      background-color: #ffffff;
+      opacity: 0.9;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .custom-scrollbar-thumb:hover {
+      opacity: 1;
+    }
+
+    [data-theme="light"] .custom-scrollbar-thumb {
+      background-color: #181b22;
+      opacity: 0.55;
+    }
+
+    [data-theme="light"] .custom-scrollbar-thumb:hover {
+      opacity: 0.8;
+    }
+
     /* Condensed Single-Bar Header */
     .md-header {
       background-color: var(--header-bg);
@@ -673,6 +716,11 @@
     <div class="loader-splash-text" id="loaderText">Initializing Subsystems Wiki...</div>
   </div>
 
+  <!-- Custom Overlay Scrollbar -->
+  <div class="custom-scrollbar" id="customScrollbar" aria-hidden="true">
+    <div class="custom-scrollbar-thumb" id="customScrollbarThumb"></div>
+  </div>
+
   <!-- Condensed Single-Row Header -->
   <header class="md-header">
     <div class="md-header__inner">
@@ -942,6 +990,87 @@
         const nextIdx = (currentIdx + step + tabLinks.length) % tabLinks.length;
         window.location.href = tabLinks[nextIdx].href;
       });
+    })();
+
+    // Custom Overlay Scrollbar Logic
+    (function initCustomScrollbar() {
+      const track = document.getElementById('customScrollbar');
+      const thumb = document.getElementById('customScrollbarThumb');
+      if (!track || !thumb) return;
+
+      let hideTimer = null;
+      let isDragging = false;
+      let startY = 0;
+      let startScrollTop = 0;
+
+      function updateScrollbar() {
+        const docHeight = document.documentElement.scrollHeight;
+        const winHeight = window.innerHeight;
+        const maxScroll = docHeight - winHeight;
+
+        if (maxScroll <= 1) {
+          track.classList.remove('is-visible');
+          return;
+        }
+
+        const trackHeight = track.clientHeight;
+        const thumbHeight = Math.max((winHeight / docHeight) * trackHeight, 36);
+        const maxThumbTop = trackHeight - thumbHeight;
+        const scrollRatio = window.scrollY / maxScroll;
+
+        thumb.style.height = `${thumbHeight}px`;
+        thumb.style.transform = `translateY(${scrollRatio * maxThumbTop}px)`;
+      }
+
+      window.updateCustomScrollbar = updateScrollbar;
+
+      function showScrollbar() {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (maxScroll <= 1) return;
+        updateScrollbar();
+        track.classList.add('is-visible');
+        clearTimeout(hideTimer);
+        if (!isDragging) {
+          hideTimer = setTimeout(() => {
+            track.classList.remove('is-visible');
+          }, 900);
+        }
+      }
+
+      window.addEventListener('scroll', showScrollbar, { passive: true });
+      window.addEventListener('resize', updateScrollbar);
+
+      thumb.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        isDragging = true;
+        startY = e.clientY;
+        startScrollTop = window.scrollY;
+        clearTimeout(hideTimer);
+        track.classList.add('is-visible');
+      });
+
+      document.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const docHeight = document.documentElement.scrollHeight;
+        const winHeight = window.innerHeight;
+        const trackHeight = track.clientHeight;
+        const thumbHeight = thumb.offsetHeight;
+        const maxThumbTop = Math.max(trackHeight - thumbHeight, 1);
+        const maxScroll = docHeight - winHeight;
+        const deltaY = e.clientY - startY;
+        const scrollDelta = (deltaY / maxThumbTop) * maxScroll;
+        window.scrollTo({ top: startScrollTop + scrollDelta, behavior: 'instant' });
+      });
+
+      document.addEventListener('mouseup', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        hideTimer = setTimeout(() => {
+          track.classList.remove('is-visible');
+        }, 900);
+      });
+
+      updateScrollbar();
     })();
   </script>
 </body>
